@@ -1,0 +1,4 @@
+interface:
+  display_name: "ROBOTLIFE 开发规范"
+  short_description: "按 ROBOTLIFE 项目约定控制改动范围、验证行为并交接任务"
+  default_prompt: "使用 $robotlife-dev 审查 ROBOTLIFE 当前改动，指出越界依赖和缺少验证的行为。"
