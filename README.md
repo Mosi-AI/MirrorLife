@@ -62,32 +62,42 @@
 
 <table>
   <tr>
-    <td width="50%" align="center"><a href="docs/media/lounge.png"><img src="docs/media/lounge-motion.webp" width="100%" alt="一层客厅靠窗的沙发、茶几与画作"></a></td>
-    <td width="50%" align="center"><a href="docs/media/suite.webp"><img src="docs/media/suite-motion.webp" width="100%" alt="二层主卧的落地窗、阅读椅和床头灯"></a></td>
+    <td width="50%" align="center"><a href="docs/media/lounge-motion.webp"><img src="docs/media/lounge-motion.webp" width="100%" alt="一层客厅靠窗的沙发、茶几与画作"></a></td>
+    <td width="50%" align="center"><a href="docs/media/suite-motion.webp"><img src="docs/media/suite-motion.webp" width="100%" alt="二层主卧的落地窗、阅读椅和床头灯"></a></td>
   </tr>
 </table>
 
 二层的两间次卧都朝南。一间把望远镜放在窗边，另一间给画架留了一角。走到书房，桌上的建筑沙盘里还能找到刚刚经过的庭院。
 
-[![从左上起依次为放望远镜的次卧、画架旁的次卧、书房和住宅沙盘](docs/media/study-motion.webp)](docs/house/upper-2.webp)
+[![从左上起依次为放望远镜的次卧、画架旁的次卧、书房和住宅沙盘](docs/media/study-motion.webp)](docs/media/study-motion.webp)
 
 ## 看得见的家电，藏在墙里的管线
 
-[![左侧是厨房里的机器人、炉灶与咖啡机，右侧是地下一层的水电气总控](docs/media/home-motion.webp)](docs/media/home.webp)
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="docs/media/kitchen-motion.webp"><img src="docs/media/kitchen-motion.webp" width="100%" alt="一层厨房的提壶演示"></a></td>
+    <td width="50%" align="center"><a href="docs/media/utility-motion.webp"><img src="docs/media/utility-motion.webp" width="100%" alt="地下一层的水电气总控"></a></td>
+  </tr>
+</table>
 
 在地下一层，可以统一管理全屋的电路、水路和燃气，查看各项用量。咖啡机、洗衣机、灶具和电动窗帘都受这套系统影响。停电时，增压泵停转，水龙头的水流也会变小。
 
 ## 留点时间一起玩
 
-[![两台机器人隔网打乒乓球，另一侧是琴房里的钢琴演奏](docs/media/leisure-motion.webp)](docs/media/leisure.webp)
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="docs/media/rally-motion.webp"><img src="docs/media/rally-motion.webp" width="100%" alt="两台机器人隔网对打"></a></td>
+    <td width="50%" align="center"><a href="docs/media/piano-motion.webp"><img src="docs/media/piano-motion.webp" width="100%" alt="栖雪坐在三角钢琴前演奏"></a></td>
+  </tr>
+</table>
 
 到了地下二层，可以约朋友打台球、下象棋、围坐打麻将。想安静一会儿，就去私人影院看场电影，或到茶席边坐坐。
 
-[![地下二层四个视角，左上为私人影院，右上为自动麻将桌，左下为茶席，右下为台球室](docs/media/play-motion.webp)](docs/house/deep-3.webp)
+[![地下二层四个视角，左上为私人影院，右上为自动麻将桌，左下为茶席，右下为台球室](docs/media/play-motion.webp)](docs/media/play-motion.webp)
 
 走廊另一头是室内泳池。冬天庭院的泳池结了冰，这里依然能游泳。
 
-[![室内泳池上方的柔光顶与池畔起伏的石材墙面](docs/media/pool-motion.webp)](docs/media/pool.webp)
+[![室内泳池上方的柔光顶与池畔起伏的石材墙面](docs/media/pool-motion.webp)](docs/media/pool-motion.webp)
 
 ## 从一个家，到一座城
 

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="52" viewBox="0 0 136 52">
+  <title>项目主页</title>
+  <rect x="3" y="4" width="130" height="44" rx="22" fill="#0c3831" stroke="#87988d" stroke-opacity=".42"/>
+  <g transform="translate(21 14)"><path d="M4 12 12 5l8 7M6.5 11v9h11v-9M11 20v-5h2v5" fill="none" stroke="#ff924d" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <text x="53" y="31.5" fill="#fffaf2" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600">项目主页</text>
+</svg>
