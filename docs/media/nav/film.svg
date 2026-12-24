@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="52" viewBox="0 0 136 52">
+  <title>住宅短片</title>
+  <rect x="3" y="4" width="130" height="44" rx="22" fill="#f1f2e9" stroke="#87988d" stroke-opacity=".42"/>
+  <g transform="translate(21 14)"><path d="M3 5h13v14H3ZM16 10l5-3v10l-5-3" fill="none" stroke="#a8491b" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <text x="53" y="31.5" fill="#123e35" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600">住宅短片</text>
+</svg>

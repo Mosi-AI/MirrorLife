@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f1">
+  <title>RobotLife · 和机器人住进同一个家</title>
+  <meta name="description" content="走进 RobotLife 的数字住宅，沿 68 个视角探索四季、家庭生活与人机协作。">
+  <link rel="icon" href="media/mark.png">
+  <link rel="preload" as="image" href="media/site/autumn.webp">
+  <link rel="stylesheet" href="home.css">
+  <script src="home.js" defer></script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></symbol>
+</svg>
+<a class="skip" href="#main">跳到正文</a>
+<header>
+  <a class="brand" href="#top"><img src="media/robotlife.png" alt="RobotLife" width="2200" height="520"></a>
+  <nav aria-label="首页导航">
+    <a href="#seasons">四季庭院</a><a href="#spaces">空间导览</a><a href="#life">生活片段</a><a href="#future">项目愿景</a>
+  </nav>
+  <a class="pill ink" href="house/index.html">进入住宅 <svg aria-hidden="true"><use href="#ne"/></svg></a>
+</header>
+<main id="main">
+  <section class="hero" id="seasons" aria-label="庭院的四季与昼夜">
+    <img id="landscape" alt="落日照亮庭院的红叶和木格栅" width="1920" height="1080" fetchpriority="high" src="media/site/autumn.webp">
+    <div class="intro">
+      <h1>和机器人<br>住进同一个家<span>。</span></h1>
+      <p>一座数字住宅，探索人与机器人共同生活的未来。</p>
+      <a class="pill cream" data-film="四季与昼夜" href="media/seasons-day.mp4">
+        <svg aria-hidden="true"><use href="#play"/></svg> 观看四季短片 <span>00:20</span>
+      </a>
+    </div>
+    <div class="seasons">
+      <p aria-live="polite" aria-atomic="true" id="time">秋日傍晚 <span>17:13</span></p>
+      <div class="switcher" role="group" aria-label="选择季节与时间">
+        <button aria-label="春日清晨" data-time="07:07" data-scene="春晨的树影落在草坪和檐廊上" aria-pressed="false"><img src="media/site/spring.webp" alt="" width="1920" height="1080" fetchpriority="low"><span>春</span></button>
+        <button aria-label="夏日正午" data-time="12:18" data-scene="夏日阳光下的草坪和花园小路" aria-pressed="false"><img src="media/site/summer.webp" alt="" width="1920" height="1080" fetchpriority="low"><span>夏</span></button>
+        <button aria-label="秋日傍晚" data-time="17:13" data-scene="落日照亮庭院的红叶和木格栅" aria-pressed="true"><img src="media/site/autumn.webp" alt="" width="1920" height="1080" fetchpriority="low"><span>秋</span></button>
+        <button aria-label="冬日入夜" data-time="19:14" data-scene="冬夜檐灯照亮了庭院的积雪" aria-pressed="false"><img src="media/site/winter.webp" alt="" width="1920" height="1080" fetchpriority="low"><span>冬</span></button>
+      </div>
+    </div>
+  </section>
+  <section class="chapter" id="spaces">
+    <div class="chapter-heading">
+      <div><p class="eyebrow">住宅导览</p><h2>从庭院到屋顶</h2></div>
+      <p>沿着平面图走进这座占地约 1,687 ㎡ 的家。<br>穿过客厅，坐上电梯，去地下二层游一场泳。</p>
+    </div>
+    <div class="gallery">
+      <a href="house/index.html#ground/4"><img loading="lazy" src="media/site/living.webp" width="1440" height="810" alt="落地窗旁的沙发和茶几">
+        <span><small>1F</small>客厅</span><svg aria-hidden="true"><use href="#ne"/></svg></a>
+      <a href="house/index.html#upper/1"><img loading="lazy" src="media/site/bedroom.webp" width="1440" height="810" alt="阳光透过薄纱窗帘洒进卧室">
+        <span><small>2F</small>主卧</span><svg aria-hidden="true"><use href="#ne"/></svg></a>
+      <a href="house/index.html#deep/8"><img loading="lazy" src="media/site/pool.webp" width="1440" height="810" alt="室内泳池与起伏的石材墙面">
+        <span><small>B2</small>室内泳池</span><svg aria-hidden="true"><use href="#ne"/></svg></a>
+    </div>
+    <div class="more"><a class="pill ink" href="house/index.html">浏览全部 68 个视角 <svg aria-hidden="true"><use href="#ne"/></svg></a><a href="media/a-02.png" class="text-link">查看建筑图纸 <svg aria-hidden="true"><use href="#ne"/></svg></a></div>
+  </section>
+  <section id="life" class="chapter">
+    <div class="chapter-heading">
+      <div><p class="eyebrow">生活片段</p><h2>机器人的一天</h2></div>
+      <a class="text-link" href="media/simulation.mp4" data-film="住宅交互演示"><svg aria-hidden="true"><use href="#play"/></svg> 观看交互演示</a>
+    </div>
+    <div class="gallery films">
+      <a data-film="草坪上的四足机器人" href="media/site/meadow.mp4"><img loading="lazy" src="media/site/dog.webp" width="1440" height="810" alt="四足机器人走在草坪上">
+        <span>草坪上的四足机器人</span><svg aria-hidden="true"><use href="#play"/></svg></a>
+      <a data-film="厨房里提起一壶水" href="media/site/kettle.mp4"><img loading="lazy" src="media/site/robot.webp" width="1440" height="810" alt="机器人在灶台前提起铜壶">
+        <span>厨房里提起一壶水</span><svg aria-hidden="true"><use href="#play"/></svg></a>
+      <a data-film="两台机器人的乒乓球赛" href="media/site/rally.mp4"><img loading="lazy" src="media/site/play.webp" width="1440" height="810" alt="两台机器人隔着球网对打">
+        <span>两台机器人的乒乓球赛</span><svg aria-hidden="true"><use href="#play"/></svg></a>
+    </div>
+  </section>
+  <section id="future">
+    <div><p class="eyebrow">项目愿景</p><h2>从一个家，到一座城</h2></div>
+    <div><p>如果一个机器人和一家人共同生活一年，它会学到什么？</p>
+    <p>我们希望这里的居民有自己的作息、爱好和记忆，昨天的相处会改变今天的选择。玩家可以通过游戏和 VR 走进这个世界，研究者也能反复观察机器人如何融入一家的日常。</p>
+    <p>下一步，我们希望和社区一起，让一个个家庭连成街区和城市。</p>
+    <a class="text-link" href="media/residence.mp4" data-film="走进这个家"><svg aria-hidden="true"><use href="#play"/></svg> 看住宅短片</a></div>
+  </section>
+</main>
+<footer><img src="media/robotlife.png" alt="RobotLife" width="2200" height="520"><a class="text-link" href="#top">回到顶部 <svg aria-hidden="true"><use href="#up"/></svg></a></footer>
+<dialog aria-labelledby="film-title">
+  <div class="bar"><strong id="film-title"></strong><button aria-label="关闭视频"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <video controls playsinline muted preload="none" aria-labelledby="film-title"></video>
+  <p id="failed" hidden>暂时无法播放，<a>打开视频文件</a></p>
+</dialog>
+</body>
+</html>

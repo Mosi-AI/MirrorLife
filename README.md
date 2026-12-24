@@ -1,17 +1,15 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/mark-on-dark.png">
-    <img src="docs/media/mark.png" width="74" alt="项目标志">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/robotlife-on-dark.png">
+    <img src="docs/media/robotlife.png" width="320" alt="RobotLife">
   </picture>
 </p>
 
 <p align="center"><strong>当机器人走进家里，生活会变成什么样？</strong></p>
 <p align="center">
-  <a href="docs/media/seasons-day.mp4">四季与昼夜 · 20 秒</a>　·　<a href="docs/media/residence.mp4">走进这个家</a>　·　<a href="#tour">按楼层参观</a>　·　<a href="docs/media/simulation.mp4">观看交互演示</a>
+  <a href="docs/media/seasons-day.mp4"><img src="docs/media/nav/seasons.svg" alt="四季短片" width="132" height="50"></a><a href="#tour"><img src="docs/media/nav/walk.svg" alt="住宅导览" width="132" height="50"></a><a href="docs/media/residence.mp4"><img src="docs/media/nav/film.svg" alt="住宅短片" width="132" height="50"></a><a href="docs/media/simulation.mp4"><img src="docs/media/nav/activity.svg" alt="交互演示" width="132" height="50"></a>
 </p>
-<p align="center">
-  <a href="https://huggingface.co/datasets/umiskky/RobotLife-Assets"><img src="docs/media/hf-logo.svg" alt="Hugging Face" width="23" height="23" align="absmiddle"> 3D 资产库</a>（coming soon）
-</p>
+<p align="center"><img src="docs/media/hf-logo.svg" alt="Hugging Face" width="20" height="20" align="absmiddle">　3D 资产库 · 即将开放</p>
 
 [![同一座住宅，从春日清晨到冬夜亮灯，点开观看 20 秒短片](docs/media/seasons-day.webp)](docs/media/seasons-day.mp4)
 
@@ -37,7 +35,7 @@
   <a href="docs/media/a-02.png"><img src="docs/media/a-02.png" width="760" alt="住宅建筑图 A-02，含庭院总平面、南立面与二层平面"></a>
 </p>
 
-<p align="center"><a href="docs/media/a-02.png">A-02　庭院总平面 · 南立面 · 二层平面</a></p>
+<p align="center">A-02　庭院总平面 · 南立面 · 二层平面</p>
 
 ### 按楼层参观
 
@@ -45,16 +43,16 @@
 
 <table>
   <tr>
-    <td width="50%" align="center"><a href="docs/house/garden.md"><img src="docs/house/garden.svg" width="100%" alt="庭院平面图"><br><strong>庭院</strong></a><br>草坪、泳池与水景</td>
-    <td width="50%" align="center"><a href="docs/house/ground.md"><img src="docs/house/ground.svg" width="100%" alt="一层平面图"><br><strong>一层</strong></a><br>客餐厅、长辈套房与家政区</td>
+    <td width="50%" align="center"><a href="docs/house/garden.md"><img src="docs/house/garden.svg" width="100%" alt="庭院平面图"></a><br><strong>庭院</strong><br>草坪、泳池与水景</td>
+    <td width="50%" align="center"><a href="docs/house/ground.md"><img src="docs/house/ground.svg" width="100%" alt="一层平面图"></a><br><strong>一层</strong><br>客餐厅、长辈套房与家政区</td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/house/upper.md"><img src="docs/house/upper.svg" width="100%" alt="二层平面图"><br><strong>二层</strong></a><br>卧室、书房与南廊</td>
-    <td width="50%" align="center"><a href="docs/house/roof.md"><img src="docs/house/roof.svg" width="100%" alt="屋顶平面图"><br><strong>屋顶</strong></a><br>露天餐桌与观景区</td>
+    <td width="50%" align="center"><a href="docs/house/upper.md"><img src="docs/house/upper.svg" width="100%" alt="二层平面图"></a><br><strong>二层</strong><br>卧室、书房与南廊</td>
+    <td width="50%" align="center"><a href="docs/house/roof.md"><img src="docs/house/roof.svg" width="100%" alt="屋顶平面图"></a><br><strong>屋顶</strong><br>露天餐桌与观景区</td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/house/lower.md"><img src="docs/house/lower.svg" width="100%" alt="地下一层平面图"><br><strong>地下一层</strong></a><br>车库、工坊与设备间</td>
-    <td width="50%" align="center"><a href="docs/house/deep.md"><img src="docs/house/deep.svg" width="100%" alt="地下二层平面图"><br><strong>地下二层</strong></a><br>运动、影音与休闲</td>
+    <td width="50%" align="center"><a href="docs/house/lower.md"><img src="docs/house/lower.svg" width="100%" alt="地下一层平面图"></a><br><strong>地下一层</strong><br>车库、工坊与设备间</td>
+    <td width="50%" align="center"><a href="docs/house/deep.md"><img src="docs/house/deep.svg" width="100%" alt="地下二层平面图"></a><br><strong>地下二层</strong><br>运动、影音与休闲</td>
   </tr>
 </table>
 
@@ -94,3 +92,5 @@
 ## 从一个家，到一座城
 
 下一步，我们希望居民拥有自己的记忆、爱好和作息，让物资配送、能源消耗和四季更替贯穿一年。我们也期待和开源社区一起，逐步把一个个家庭连接成街区与城市。
+
+关注 [Hugging Face 资产库](https://huggingface.co/datasets/umiskky/RobotLife-Assets) 的开放进度。
