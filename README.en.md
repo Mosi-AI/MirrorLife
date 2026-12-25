@@ -1,0 +1,133 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e759437c-00e2-4019-a9a3-f561168ef5bc">
+    <img src="https://github.com/user-attachments/assets/33b016f4-d9b7-4dd8-98af-76f5c37e074b" width="345" alt="MirrorLife">
+  </picture>
+</p>
+
+<p align="center"><strong>A Living World for Humans and Robots.</strong></p>
+<p align="center"><a href="README.md" lang="zh-CN">简体中文</a> · <strong>English</strong></p>
+
+<p align="center">
+  <a href="docs/media/seasons-day.mp4"><kbd> Seasons </kbd></a>
+  <a href="#tour"><kbd> House tour </kbd></a>
+  <a href="docs/media/residence.mp4"><kbd> Walkthrough </kbd></a>
+  <a href="docs/media/simulation.mp4"><kbd> Interactions </kbd></a>
+</p>
+
+**Yesterday, you beat your robot with a backspin serve. When you log back in a few days later, will it still work?**
+
+We’re building MirrorLife, a persistent world where people can take part, robots can learn from experience, and digital residents can make plans of their own.
+
+Our first world is a home. We want players to make breakfast with a robot and researchers to run that same morning a thousand times.
+
+[![Watch the courtyard change from spring dawn to winter night in 20 seconds](https://github.com/user-attachments/assets/65efbbd0-bb00-43c2-b7a4-7b6278a4ddbc)](docs/media/seasons-day.mp4)
+
+<p align="center"><sub>From spring dawn to winter night · Select an animation to open the 4K original</sub></p>
+
+## ✨ Key Features
+
+### 🖐️ Interactive World
+
+We estimate that **80%** of the objects in the residential prototype are interactive. Picking up a kettle, filling it, and heating the water are actions a robot can combine to make tea or prepare breakfast.
+
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="docs/media/kitchen-motion.webp"><img src="https://github.com/user-attachments/assets/28dba4d5-10dc-4791-9ade-8ea1f3d9981a" width="100%" alt="Lifting the kettle in the kitchen · 4K"></a></td>
+    <td width="50%" align="center"><a href="docs/media/utility-motion.webp"><img src="https://github.com/user-attachments/assets/2cbba25b-d1c5-4780-a544-7926f3c60e0c" width="100%" alt="Water, power and gas controls · 4K"></a></td>
+  </tr>
+</table>
+
+During a simulated power outage, the basement booster pump stopped. Water flow dropped from **7.32 to 4.64 litres per minute**. The robot had to wait longer to fill the same kettle.
+
+### ⚛️ Physics-Based Simulation
+
+Could you return that backspin serve by opening the paddle face two more degrees? We want a player to try one swing in VR and a researcher to test thousands of swings in parallel on a GPU.
+
+<p align="center">
+  <a href="docs/media/site/rally.mp4"><img src="https://github.com/user-attachments/assets/47ba4d31-1a45-4223-b6d6-723124402242" width="760" alt="Two robots playing table tennis · Watch in 4K"></a>
+</p>
+
+### 🤖 Embodied Agents
+
+Imagine your robot reviewing yesterday’s match after you log off. It asks Qixue to help it practise returning backspin. She agrees, once she’s finished working on a tricky bar of music.
+
+<p align="center">
+  <a href="docs/media/piano-motion.webp"><img src="https://github.com/user-attachments/assets/8d113148-4f17-4574-b363-692216cb2ce8" width="760" alt="Qixue practising at the piano · 4K"></a>
+</p>
+
+A few days later you serve the same ball. This time the robot sends it straight to your backhand. **You logged off. Life went on.**
+
+## 🧩 Architecture
+
+The residential prototype runs on **Unreal Engine 5 and C++**. Pixel Streaming 2 and WebRTC let people interact with it in a browser. Our goal is for players and robot training systems to share the same world state and physics.
+
+[![The current streaming stack and five planned layers, from user interaction to world state](https://github.com/user-attachments/assets/b10639be-1fd8-43b2-9140-5948adc66d33)](docs/media/world-architecture.svg)
+
+<details>
+<summary>🏓 From planning practice to landing a return</summary>
+
+Each resident will have an independent agent harness. A language model will use long-term memory to plan a practice session. During a rally, a vision-language-action model and a control policy will use visual, tactile and joint observations to adjust footwork and paddle angle. The simulated landing point will give the robot feedback for its next swing.
+
+We plan to describe assets, spatial relationships and physical properties in OpenUSD, then use Newton and NVIDIA Warp to accelerate dynamics and parallel simulation. Each degree of freedom will have a single solver responsible for updating it.
+
+</details>
+
+## 🏡 The First World
+
+The house and grounds cover about **1,687 m²**. A five-stop lift connects two basement levels, two floors above ground and a rooftop terrace.
+
+[![One courtyard in spring morning light, at summer noon, at autumn dusk and on a winter night](https://github.com/user-attachments/assets/7b82ab86-e3bf-43c8-9f60-301b74175849)](docs/media/seasons-grid.webp)
+
+<a id="tour" name="tour"></a>
+
+<details>
+<summary>🗺️ <strong>House tour</strong> · 6 areas, 68 viewpoints</summary>
+
+Select an area to see its floor plan and numbered views. Furniture and planting positions are approximate. The room guides are in Chinese.
+
+| Area | Spaces | In motion |
+| --- | --- | --- |
+| [Garden](docs/house/garden.md) | Lawn, pool and water features | [Seasons](docs/media/seasons-grid.webp) |
+| [Ground floor](docs/house/ground.md) | Living and dining rooms, guest suite and laundry | [Living room](docs/house/ground.md#lounge) |
+| [Upper floor](docs/house/upper.md) | Bedrooms, study and south gallery | [Bedroom](docs/house/upper.md#suite) · [Study](docs/house/upper.md#study) |
+| [Roof](docs/house/roof.md) | Outdoor dining and lookout | — |
+| [B1](docs/house/lower.md) | Garage, workshop and utilities | [Utilities](docs/media/utility-motion.webp) |
+| [B2](docs/house/deep.md) | Sports, cinema and recreation | [Games](docs/house/deep.md#play) · [Pool](docs/house/deep.md#pool) |
+
+📐 [Drawing A-02 · Plans and south elevation](docs/media/a-02.png) · The footprint is about **240 m²** on the ground floor and **160 m²** upstairs.
+
+</details>
+
+## 🤝 Human–Robot Interaction
+
+We moved the same cup of coffee **6.4 cm** sideways in the simulation. A slow movement spilled nothing. A quick movement spilled about **24 ml**.
+
+We want people to demonstrate steady wrist movements with motion capture and force-feedback gloves. Researchers could then restore the moment the cup was lifted, swap control policies and compare completion times and spillage.
+
+## 🚀 Getting Started
+
+Download and extract this repository. Open `docs/index.html` in a browser for the showcase, or `docs/house/index.html` for the [house tour](#tour). Select a room number, use the arrow keys to change views and click an image to enlarge it.
+
+The showcase, tour and [motion previews](docs/media/preview/) work offline. Live control requires a running UE5 instance.
+
+**Films** · [Four seasons in 20 seconds](docs/media/seasons-day.mp4) · [Home walkthrough](docs/media/residence.mp4) · [Interactions](docs/media/simulation.mp4)
+
+**Robot demos** · [Quadruped on the lawn](docs/media/site/meadow.mp4) · [Lifting a kettle](docs/media/site/kettle.mp4) · [Table tennis](docs/media/site/rally.mp4)
+
+## 🧭 Roadmap
+
+| Stage | Scope |
+| --- | --- |
+| Available | Residential prototype with seasons, day and night, connected appliances, browser interaction and a 68-view tour. |
+| In progress | Object contact, liquids, fabrics, character motion and force-feedback glove design. |
+| Next | Shared observation and action interfaces, VR and exoskeleton teleoperation, state restoration and parallel evaluation of robot bodies and control policies. |
+| Longer term | Residents continue living while players are offline. Memories, relationships, weather and the flow of supplies shape what happens next. |
+
+## 📦 Assets & Community
+
+Three skills capture our workflows for [development and verification](.agents/skills/robotlife-dev/SKILL.md), [realistic scenes](.agents/skills/afterlight/SKILL.md) and [digital characters](.agents/skills/humanoit-character/SKILL.md). We plan to release creation tools, asset specifications and simulation interfaces in stages.
+
+<p><a href="https://huggingface.co/datasets/umiskky/RobotLife-Assets">Hugging Face · MirrorLife 3D Assets</a> · In preparation</p>
+
+**A home is the starting point.** Bring a room, a robot or an everyday task worth repeating. We’d like to build neighbourhoods and cities together, extending the world to schools, hospitals and factories.

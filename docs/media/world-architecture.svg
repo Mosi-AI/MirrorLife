@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1052" width="1080" height="1052" role="img" aria-labelledby="title desc">
-  <title id="title">RobotLife 五层目标架构</title>
+  <title id="title">MirrorLife 五层目标架构</title>
   <desc id="desc">人类与 AI 智能体进入同一个世界。用户交互、智能体决策、感知与控制、物理仿真、世界状态五层协作。动作向下传递，观测与反馈向上返回。UE5 与 C++ 负责场景运行和渲染。</desc>
   <defs>
     <style>

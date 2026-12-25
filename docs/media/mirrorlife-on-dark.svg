@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 104" width="3660" height="624" role="img" aria-label="MirrorLife">
+<title>MirrorLife</title>
+<g id="mirror">
+  <circle cx="54" cy="16" r="11.5" fill="#FF793C"/>
+  <g>
+    <path fill="#FFF9EC" d="M6 91V20Q6 7 16 11L51 38V58L28 43V85L14 95Q6 100 6 91Z"/>
+    <path fill="#AEDBCB" d="M28 43V85L51 68V38Z"/>
+    <path fill="#68B8AA" d="M28 43L51 38V53Z"/>
+  </g>
+  <g transform="translate(108 0) scale(-1 1)">
+    <path fill="#FFF9EC" d="M6 91V20Q6 7 16 11L51 38V58L28 43V85L14 95Q6 100 6 91Z"/>
+    <path fill="#AEDBCB" d="M28 43V85L51 68V38Z"/>
+    <path fill="#68B8AA" d="M28 43L51 38V53Z"/>
+  </g>
+</g>
+<g id="wordmark" fill="#FFF9EC" fill-rule="evenodd" transform="translate(123 1)">
+  <path transform="translate(0 0)" d="M0 88V16H17L39 53L61 16H78V88H62V42L41 76H36L16 42V88Z"/>
+  <path transform="translate(89 0)" d="M1 35H16V88H1Z M8.5 10A9.1 9.1 0 1 1 8.49 28.2A9.1 9.1 0 0 1 8.5 10Z"/>
+  <path transform="translate(116 0)" d="M0 88V35H14.5V44C18 37 24 33 34 34V49C22 47 15 53 15 64V88Z"/>
+  <path transform="translate(157 0)" d="M0 88V35H14.5V44C18 37 24 33 34 34V49C22 47 15 53 15 64V88Z"/>
+  <path transform="translate(194 0)" d="M29 33.5C45.5 33.5 58 45.1 58 61.5C58 77.9 45.5 89.5 29 89.5C12.5 89.5 0 77.9 0 61.5C0 45.1 12.5 33.5 29 33.5ZM29 46.7C20.7 46.7 15.2 53 15.2 61.5C15.2 70 20.7 76.3 29 76.3C37.3 76.3 42.8 70 42.8 61.5C42.8 53 37.3 46.7 29 46.7Z"/>
+  <path transform="translate(260 0)" d="M0 88V35H14.5V44C18 37 24 33 34 34V49C22 47 15 53 15 64V88Z"/>
+  <path transform="translate(303 0)" d="M0 16H16.5V73.5H48V88H0Z"/>
+  <path transform="translate(358 0)" d="M1 35H16V88H1Z M8.5 10A9.1 9.1 0 1 1 8.49 28.2A9.1 9.1 0 0 1 8.5 10Z"/>
+  <path transform="translate(381 0)" d="M9 88V47H0V35H9V31C9 17 16 9.5 31.3 9.5Q36 9.5 40 10.6V23Q36.5 22.2 33.5 22.2C27 22.2 24 25.1 24 31V35H39V47H24V88Z"/>
+  <path transform="translate(423 0)" d="M54 66H15C16.3 73.5 22 77.6 30 77.6C36 77.6 40.1 75.3 43.2 72L52 80.1C47 86.2 39.6 89.5 29.6 89.5C11.5 89.5 0 77.9 0 61.5C0 45.6 11.4 33.5 27.9 33.5C45.4 33.5 56.6 46 54 66ZM15 56.2H40C39.2 49.8 34.6 45.2 27.7 45.2C21.2 45.2 16.7 49.2 15 56.2Z"/>
+</g>
+</svg>

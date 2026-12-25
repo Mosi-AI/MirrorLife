@@ -1,12 +1,13 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e0ebe4e6-5def-44ca-8c12-ede976d8ae21">
-    <img src="https://github.com/user-attachments/assets/30d60001-57da-434c-b862-cf4de0680fea" width="320" alt="RobotLife">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e759437c-00e2-4019-a9a3-f561168ef5bc">
+    <img src="https://github.com/user-attachments/assets/33b016f4-d9b7-4dd8-98af-76f5c37e074b" width="345" alt="MirrorLife">
   </picture>
 </p>
 
 <p align="center"><strong>A Living World for Humans and Robots.</strong></p>
 <p align="center">人类与机器人共同生活、学习和演化的世界</p>
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md" lang="en">English</a></p>
 
 <p align="center">
   <a href="docs/media/seasons-day.mp4"><kbd>　四季短片　</kbd></a>
@@ -17,7 +18,7 @@
 
 **昨天，你靠一记下旋球赢了机器人。几天后再上线，这一招还管用吗？**
 
-我们正在构建一个持续演化的世界，让人类参与其中，让机器人从经验中学习，让智能体自主安排生活。
+我们正在构建 MirrorLife，一个持续演化的世界，让人类参与其中，让机器人从经验中学习，让智能体自主安排生活。
 
 第一站是一栋住宅。我们希望玩家能和机器人一起准备早餐，研究者能让同一个清晨重来上千次。
 
@@ -62,7 +63,7 @@
 
 住宅原型由 **UE5 和 C++** 驱动，通过 Pixel Streaming 2 和 WebRTC 支持浏览器实时交互。我们的目标是让游戏与机器人训练共享世界状态和物理规则。
 
-[![查看五层架构图 · 用户交互、智能体决策、感知与控制、物理仿真、世界状态](https://github.com/user-attachments/assets/96468410-89bb-48e8-ab5d-92359f24830c)](docs/media/world-architecture.svg)
+[![查看五层架构图 · 用户交互、智能体决策、感知与控制、物理仿真、世界状态](https://github.com/user-attachments/assets/b10639be-1fd8-43b2-9140-5948adc66d33)](docs/media/world-architecture.svg)
 
 <details>
 <summary>🏓 从练球计划到回球落点</summary>
@@ -128,6 +129,6 @@
 
 我们把开发经验整理成三套 Skill，涵盖[项目开发与验证](.agents/skills/robotlife-dev/SKILL.md)、[写实场景搭建](.agents/skills/afterlight/SKILL.md)和[数字人制作](.agents/skills/humanoit-character/SKILL.md)。后续将逐步开放制作工具、资产规范和仿真接口。
 
-<p><a href="https://huggingface.co/datasets/umiskky/RobotLife-Assets">Hugging Face · RobotLife 3D 资产库</a>　筹备中</p>
+<p><a href="https://huggingface.co/datasets/umiskky/RobotLife-Assets">Hugging Face · MirrorLife 3D 资产库</a>　筹备中</p>
 
 **住宅是起点。** 欢迎带来一个房间、一种机器人，或一项值得反复测试的日常任务。从家到学校、医院和工厂，我们希望沿着居民的生活轨迹，一起建起社区和城市。

@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>走进这个家 · 住宅导览</title>
+<title>MirrorLife · 住宅导览</title>
+<link rel="icon" href="../media/mirrorlife-mark.svg">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--ink:#173d35;--paper:#f8f5ee;--light:#eee9dd;--line:#dddacd;--accent:#b2461c}
@@ -50,7 +51,7 @@ dialog button{color:white;background:#152b26}
 @media(max-width:960px){header{align-items:flex-start;flex-direction:column;gap:10px}nav{width:100%}nav a{padding:7px 12px}.rooms{grid-template-columns:repeat(3,minmax(0,1fr))}.floor small{display:none}.tools{gap:6px}.row strong{font-size:18px}.rooms button{padding:9px}}
 @media(max-width:730px){body{padding-top:10px}.brand{font-size:19px}header{padding-bottom:8px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}nav a{padding:5px 3px;text-align:center;font-size:14px}.floor{margin:17px 0 13px}p{font-size:14px}main{display:flex;flex-direction:column;gap:16px}.rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:16px 0}.rooms button{font-size:14px;gap:7px}.row strong{font-size:16px}.row{gap:6px;padding-top:8px}.foot{gap:10px}.counter{font-size:12px}.tools button{width:44px;height:44px}.expand{font-size:12px}}
 </style>
-<header><a class="brand" href="../index.html" aria-label="返回 RobotLife 首页"><img src="../media/robotlife.png" alt="RobotLife"></a><nav aria-label="楼层"></nav></header>
+<header><a class="brand" href="../index.html" aria-label="返回 MirrorLife 首页"><img src="../media/mirrorlife.svg" alt="MirrorLife"></a><nav aria-label="楼层"></nav></header>
 <section class="floor"><div><h1 id="title"></h1><p id="desc"></p></div><small id="info"></small></section>
 <main>
 <div><button class="frame" id="photo" aria-label="放大当前实景"><img alt=""><span class="expand">放大 ↗</span></button>
@@ -109,7 +110,7 @@ function show(){
  $('#current').textContent=name;
  $('#bigLabel').textContent=f.label+' · '+name;
  $('.counter').textContent=two(i+1)+' / '+two(f.rooms.length);
- document.title=f.label+' · '+name+' | 住宅导览';
+ document.title=f.label+' · '+name+' | MirrorLife 住宅导览';
 }
 function jump(i){
  i=(i+level.rooms.length)%level.rooms.length;

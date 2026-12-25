@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 104" width="648" height="624" role="img" aria-label="MirrorLife">
+<title>MirrorLife</title>
+<g id="mirror">
+  <circle cx="54" cy="16" r="11.5" fill="#FF793C"/>
+  <g>
+    <path fill="#0C403B" d="M6 91V20Q6 7 16 11L51 38V58L28 43V85L14 95Q6 100 6 91Z"/>
+    <path fill="#197768" d="M28 43V85L51 68V38Z"/>
+    <path fill="#59AC96" d="M28 43L51 38V53Z"/>
+  </g>
+  <g transform="translate(108 0) scale(-1 1)">
+    <path fill="#0C403B" d="M6 91V20Q6 7 16 11L51 38V58L28 43V85L14 95Q6 100 6 91Z"/>
+    <path fill="#197768" d="M28 43V85L51 68V38Z"/>
+    <path fill="#59AC96" d="M28 43L51 38V53Z"/>
+  </g>
+</g>
+</svg>
