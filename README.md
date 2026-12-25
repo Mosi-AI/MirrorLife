@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/robotlife-on-dark.png">
-    <img src="docs/media/robotlife.png" width="320" alt="RobotLife">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e0ebe4e6-5def-44ca-8c12-ede976d8ae21">
+    <img src="https://github.com/user-attachments/assets/30d60001-57da-434c-b862-cf4de0680fea" width="320" alt="RobotLife">
   </picture>
 </p>
 
@@ -21,7 +21,7 @@
 
 第一站是一栋住宅。我们希望玩家能和机器人一起准备早餐，研究者能让同一个清晨重来上千次。
 
-[![春晨到冬夜，观看 20 秒短片](docs/media/preview/seasons-day.webp)](docs/media/seasons-day.mp4)
+[![春晨到冬夜，观看 20 秒短片](https://github.com/user-attachments/assets/65efbbd0-bb00-43c2-b7a4-7b6278a4ddbc)](docs/media/seasons-day.mp4)
 
 <p align="center"><sub>从春日清晨到冬夜亮灯 · 点击动图查看 4K 原片</sub></p>
 
@@ -33,8 +33,8 @@
 
 <table>
   <tr>
-    <td width="50%" align="center"><a href="docs/media/kitchen-motion.webp"><img src="docs/media/preview/kitchen-motion.webp" width="100%" alt="厨房提壶 · 4K 动图"></a></td>
-    <td width="50%" align="center"><a href="docs/media/utility-motion.webp"><img src="docs/media/preview/utility-motion.webp" width="100%" alt="水电气总控 · 4K 动图"></a></td>
+    <td width="50%" align="center"><a href="docs/media/kitchen-motion.webp"><img src="https://github.com/user-attachments/assets/28dba4d5-10dc-4791-9ade-8ea1f3d9981a" width="100%" alt="厨房提壶 · 4K 动图"></a></td>
+    <td width="50%" align="center"><a href="docs/media/utility-motion.webp"><img src="https://github.com/user-attachments/assets/2cbba25b-d1c5-4780-a544-7926f3c60e0c" width="100%" alt="水电气总控 · 4K 动图"></a></td>
   </tr>
 </table>
 
@@ -45,7 +45,7 @@
 拍面再打开两度，能接住这记下旋球吗？我们希望玩家能在 VR 里试一拍，研究者能在 GPU 上并行测试上千种挥拍动作。
 
 <p align="center">
-  <a href="docs/media/site/rally.mp4"><img src="docs/media/preview/rally-motion.webp" width="760" alt="两台机器人隔网对打 · 观看 4K 短片"></a>
+  <a href="docs/media/site/rally.mp4"><img src="https://github.com/user-attachments/assets/47ba4d31-1a45-4223-b6d6-723124402242" width="760" alt="两台机器人隔网对打 · 观看 4K 短片"></a>
 </p>
 
 ### 🤖 具身智能体 <sub>Embodied Agents</sub>
@@ -53,7 +53,7 @@
 想象一下，你下线后，机器人复盘了昨天的比赛，约栖雪陪它练习接下旋球。栖雪答应了，但想先弹完昨天没练熟的那一小节。
 
 <p align="center">
-  <a href="docs/media/piano-motion.webp"><img src="docs/media/preview/piano-motion.webp" width="760" alt="栖雪在琴房演奏 · 查看 4K 动图"></a>
+  <a href="docs/media/piano-motion.webp"><img src="https://github.com/user-attachments/assets/8d113148-4f17-4574-b363-692216cb2ce8" width="760" alt="栖雪在琴房演奏 · 查看 4K 动图"></a>
 </p>
 
 几天后你再发同样的球，它已经能把球送回你的反手位。**你离开了游戏，但世界仍在继续。**
@@ -62,7 +62,7 @@
 
 住宅原型由 **UE5 和 C++** 驱动，通过 Pixel Streaming 2 和 WebRTC 支持浏览器实时交互。我们的目标是让游戏与机器人训练共享世界状态和物理规则。
 
-[![查看五层架构图 · 用户交互、智能体决策、感知与控制、物理仿真、世界状态](docs/media/world-architecture.svg)](docs/media/world-architecture.svg)
+[![查看五层架构图 · 用户交互、智能体决策、感知与控制、物理仿真、世界状态](https://github.com/user-attachments/assets/96468410-89bb-48e8-ab5d-92359f24830c)](docs/media/world-architecture.svg)
 
 <details>
 <summary>🏓 从练球计划到回球落点</summary>
@@ -77,7 +77,7 @@
 
 住宅和庭院占地约 **1,687 ㎡**，地上、地下各两层，五站电梯直达屋顶露台。同一座庭院，从春晨到冬夜。
 
-[![同一机位拍下春日清晨、夏日正午、秋日傍晚和亮灯后的冬夜](docs/media/preview/seasons-grid.webp)](docs/media/seasons-grid.webp)
+[![同一机位拍下春日清晨、夏日正午、秋日傍晚和亮灯后的冬夜](https://github.com/user-attachments/assets/7b82ab86-e3bf-43c8-9f60-301b74175849)](docs/media/seasons-grid.webp)
 
 <a id="tour" name="tour"></a>
 
@@ -109,7 +109,7 @@
 
 下载并解压仓库后，用浏览器打开 `docs/index.html` 进入展示站，或打开 `docs/house/index.html` 直接看[住宅导览](#tour)。点击房间编号选景，按左右方向键切换，点击画面放大。
 
-展示站和导览可离线使用。实时操控需要连接运行中的 UE5 实例。
+展示站、导览和[动图预览](docs/media/preview/)均可离线使用。实时操控需要连接运行中的 UE5 实例。
 
 **住宅短片**　[四季与昼夜 · 20 秒](docs/media/seasons-day.mp4) · [走进这个家](docs/media/residence.mp4) · [交互演示](docs/media/simulation.mp4)
 

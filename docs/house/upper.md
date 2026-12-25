@@ -24,7 +24,7 @@
 
 ## 🛏️ 二层主卧
 
-[![主卧的落地窗、阅读椅和床头灯 · 查看 4K 动图](../media/preview/suite-motion.webp)](../media/suite-motion.webp)
+[![主卧的落地窗、阅读椅和床头灯 · 查看 4K 动图](https://github.com/user-attachments/assets/591d4537-a2c0-4a46-bee5-d7fd4f84eeaf)](../media/suite-motion.webp)
 
 <a id="study" name="study"></a>
 
@@ -32,7 +32,7 @@
 
 两间次卧的窗边，一间架着望远镜，另一间摆着画架。书房的沙盘里，还有刚才经过的庭院。
 
-[![两间次卧、书房和住宅沙盘 · 查看 4K 动图](../media/preview/study-motion.webp)](../media/study-motion.webp)
+[![两间次卧、书房和住宅沙盘 · 查看 4K 动图](https://github.com/user-attachments/assets/1f8732f6-f3df-47c5-a37c-2c41a3f4d98a)](../media/study-motion.webp)
 
 ---
 

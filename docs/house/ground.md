@@ -28,7 +28,7 @@
 
 ## 🛋️ 窗边的客厅
 
-[![客厅靠窗的沙发、茶几与画作 · 查看 4K 动图](../media/preview/lounge-motion.webp)](../media/lounge-motion.webp)
+[![客厅靠窗的沙发、茶几与画作 · 查看 4K 动图](https://github.com/user-attachments/assets/657f76a3-49c0-4063-9264-dcbfd8393129)](../media/lounge-motion.webp)
 
 ---
 

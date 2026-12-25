@@ -28,7 +28,7 @@
 
 ## 🎬 地下二层的周末
 
-[![私人影院、自动麻将桌、茶席与台球室 · 查看 4K 动图](../media/preview/play-motion.webp)](../media/play-motion.webp)
+[![私人影院、自动麻将桌、茶席与台球室 · 查看 4K 动图](https://github.com/user-attachments/assets/b4f38b52-c4eb-4aad-bbbd-2d0315e83085)](../media/play-motion.webp)
 
 <a id="pool" name="pool"></a>
 
@@ -36,7 +36,7 @@
 
 冬天庭院的泳池结了冰，走廊尽头的室内泳池依然开放。
 
-[![柔光顶与池畔的石材墙面 · 查看 4K 动图](../media/preview/pool-motion.webp)](../media/pool-motion.webp)
+[![柔光顶与池畔的石材墙面 · 查看 4K 动图](https://github.com/user-attachments/assets/4cca065c-136d-4b82-9a2d-d68d439a4762)](../media/pool-motion.webp)
 
 ---
 
