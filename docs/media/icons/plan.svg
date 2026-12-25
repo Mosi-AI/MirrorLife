@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <title>查看建筑图 A-02</title>
+  <rect x=".5" y=".5" width="35" height="35" rx="10" fill="#f2f3e9" stroke="#d6e0d5"/>
+  <g transform="translate(1.8 1.8) scale(.9)" stroke="#103e35" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 7H29V29H7ZM16 7v9h13M7 21h6m8-5v6"/>
+    <path stroke="#d55a1a" stroke-width="3" d="M7 12V7h5"/>
+  </g>
+</svg>

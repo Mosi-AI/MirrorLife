@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <title>万物可交互</title>
+  <rect x=".5" y=".5" width="35" height="35" rx="10" fill="#f2f3e9" stroke="#d6e0d5"/>
+  <g transform="translate(1.8 1.8) scale(.9)" stroke="#103e35" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 15 30 21.9l-7.2 2.2L20 31Z" fill="#103e35"/>
+    <path stroke="#d55a1a" d="M14 5v4M6 8l3.2 3.1M4 16h4m-1.5 8 3.2-3M22.3 7.6l-3 3.4"/>
+  </g>
+</svg>

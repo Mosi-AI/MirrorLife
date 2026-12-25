@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <title>住宅导览</title>
+  <rect x=".5" y=".5" width="35" height="35" rx="10" fill="#f2f3e9" stroke="#d6e0d5"/>
+  <g transform="translate(1.8 1.8) scale(.9)" stroke="#103e35" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m5 10 8.5-3.5L22 10l9-3.5V26l-9 3.5-8.5-3.5L5 29.5ZM13.5 7v19m8.5-4.5v8"/>
+    <path stroke="#f2f3e9" fill="#d55a1a" d="M28.5 12.5C28.5 17.3 22 23 22 23s-6.5-5.7-6.5-10.5a6.5 6.5 0 1 1 13 0Z"/>
+    <circle cx="22" cy="12.5" r="2.2" fill="#f2f3e9" stroke="none"/>
+  </g>
+</svg>

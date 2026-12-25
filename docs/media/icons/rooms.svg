@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <title>从客厅到书房</title>
+  <rect x=".5" y=".5" width="35" height="35" rx="10" fill="#f2f3e9" stroke="#d6e0d5"/>
+  <g transform="translate(1.8 1.8) scale(.9)" stroke="#103e35" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 16v-4a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v4M18 7v9"/>
+    <path d="M5 18.5a3 3 0 0 1 6 0V21h14v-2.5a3 3 0 0 1 6 0V24a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3ZM9 27v2m18-2v2"/>
+    <path stroke="#d55a1a" d="M14 17h8"/>
+  </g>
+</svg>

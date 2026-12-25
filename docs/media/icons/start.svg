@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <title>快速体验</title>
+  <rect x=".5" y=".5" width="35" height="35" rx="11" fill="#0e4239" stroke="#43746a"/>
+  <g transform="translate(1.8 1.8) scale(.9)" stroke="#fffdf4" fill="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11.6 20.7C14 13.5 21.2 6.2 29 7c.6 8.4-6.6 15-13.6 17.6ZM15 14H9l-3 5 6.5.5M22 21v6l-5 3-.5-6.4"/>
+    <circle cx="22.2" cy="13.8" r="2.1" fill="#0e4239" stroke="none"/>
+    <path fill="#ff914b" stroke="none" d="M12.4 24C8.5 21.5 6.2 26 5.5 30.5c4.3-.6 9.5-3 6.9-6.5Z"/>
+  </g>
+</svg>
