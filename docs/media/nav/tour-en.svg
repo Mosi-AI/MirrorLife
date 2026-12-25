@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="68">
+  <title>Tour</title>
+  <style>
+    svg { color: #135f54 }
+    text { font: 600 15px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif }
+    @media (prefers-color-scheme: dark) { svg { color: #a0dcca } }
+    @media (max-width: 88px) { text { font-size: 13px } }
+    @media (max-width: 64px) { text { font-size: 12px } }
+  </style>
+  <svg x="50%" y="6" overflow="visible">
+    <g transform="translate(-16)" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M2.5 13.25 14 4a3.3 3.3 0 0 1 4 0l11.5 9.25M6 11.5v13a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-13"/><path fill="#ff833f" stroke="none" d="M12.5 26.5V18q0-3.5 3.5-3.5t3.5 3.5v8.5z"/>
+    </g>
+  </svg>
+  <text x="50%" y="58" fill="currentColor" text-anchor="middle">Tour</text>
+</svg>

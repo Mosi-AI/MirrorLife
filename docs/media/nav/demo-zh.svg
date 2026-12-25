@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="68">
+  <title>交互演示</title>
+  <style>
+    svg { color: #135f54 }
+    text { font: 600 15px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif }
+    @media (prefers-color-scheme: dark) { svg { color: #a0dcca } }
+    @media (max-width: 88px) { text { font-size: 13px } }
+    @media (max-width: 64px) { text { font-size: 12px } }
+  </style>
+  <svg x="50%" y="6" overflow="visible">
+    <g transform="translate(-16)" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M10 14a7.25 7.25 0 1 1 11.5 0"/><path d="M12.9 19.1v-8a2.65 2.65 0 0 1 5.3 0v5l6.45 1.35c1.95.45 2.55 1.7 2.15 3.8l-1 5a2.7 2.7 0 0 1-2.6 2.15H13a3.3 3.3 0 0 1-2.5-1.2l-5.2-6.4c-1.8-2.25 1-5.25 3.4-3.5l4.2 3.2z"/><circle cx="15.5" cy="10.9" r="2.2" fill="#ff833f" stroke="none"/>
+    </g>
+  </svg>
+  <text x="50%" y="58" fill="currentColor" text-anchor="middle">交互演示</text>
+</svg>

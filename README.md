@@ -5,15 +5,14 @@
   </picture>
 </p>
 
-<p align="center"><strong>A Living World for Humans and Robots.</strong></p>
-<p align="center">人类与机器人共同生活、学习和演化的世界</p>
+<p align="center"><strong>A Living World for Humans and Robots.</strong><br>人类与机器人共同生活、学习和演化的世界</p>
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md" lang="en">English</a></p>
 
 <p align="center">
-  <a href="docs/media/residence.mp4"><kbd>　项目预告　</kbd></a>
-  <a href="#tour"><kbd>　住宅导览　</kbd></a>
-  <a href="docs/media/seasons-day.mp4"><kbd>　四季短片　</kbd></a>
-  <a href="docs/media/simulation.mp4"><kbd>　交互演示　</kbd></a>
+  <a href="docs/media/residence.mp4"><img src="https://github.com/user-attachments/assets/2ce4fe18-28fe-467a-9709-e0ba6f2b7159" width="23%" height="68" alt="项目预告"></a>
+  <a href="#tour"><img src="https://github.com/user-attachments/assets/5005cff8-52c2-452e-91f9-b68a4c085c3d" width="23%" height="68" alt="住宅导览"></a>
+  <a href="docs/media/seasons-day.mp4"><img src="https://github.com/user-attachments/assets/3a3518b6-bcd2-489f-a785-2bfbb8f9f701" width="23%" height="68" alt="四季短片"></a>
+  <a href="docs/media/simulation.mp4"><img src="https://github.com/user-attachments/assets/4e5a9256-2c75-4df7-9d81-17ba73e83611" width="23%" height="68" alt="交互演示"></a>
 </p>
 
 **昨天，你靠一记下旋球赢了机器人。几天后再上线，这一招还管用吗？**
@@ -133,4 +132,14 @@
 
 <p><a href="https://huggingface.co/datasets/umiskky/RobotLife-Assets">Hugging Face · MirrorLife 3D 资产库</a>　筹备中</p>
 
-**住宅是起点。** 欢迎带来一个房间、一种机器人，或一项值得反复测试的日常任务。从家到学校、医院和工厂，我们希望沿着居民的生活轨迹，一起建起社区和城市。
+**住宅是起点。** 从家到学校、医院和工厂，我们希望和大家一起，把这些地方连成社区，建成城市。
+
+## 🌱 欢迎成为贡献者 <sub>Contributors</sub>
+
+**如果家里有人在午睡，扫地机器人该先打扫哪间房？**
+
+欢迎[给机器人出道题](https://github.com/Mosi-AI/MirrorLife/issues/new)。在 Issue 里写下一个生活场景，说说你希望机器人怎么做，怎样才算做得好。
+
+也可以通过 [Pull Request](https://github.com/Mosi-AI/MirrorLife/pulls) 贡献 3D 模型、交互代码、测试用例或文档。第一次参与，可以从修正住宅导览里的一处标注开始。
+
+感谢每一位为 MirrorLife 提出建议、参与测试和提交改动的朋友。 [查看贡献者 →](https://github.com/Mosi-AI/MirrorLife/graphs/contributors)

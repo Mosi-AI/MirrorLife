@@ -9,10 +9,10 @@
 <p align="center"><a href="README.md" lang="zh-CN">简体中文</a> · <strong>English</strong></p>
 
 <p align="center">
-  <a href="docs/media/residence.mp4"><kbd> Trailer </kbd></a>
-  <a href="#tour"><kbd> House tour </kbd></a>
-  <a href="docs/media/seasons-day.mp4"><kbd> Seasons </kbd></a>
-  <a href="docs/media/simulation.mp4"><kbd> Interactions </kbd></a>
+  <a href="docs/media/residence.mp4"><img src="https://github.com/user-attachments/assets/1641b128-d9b2-4e92-aca4-876dbbdac9ad" width="23%" height="68" alt="Trailer"></a>
+  <a href="#tour"><img src="https://github.com/user-attachments/assets/86ead5c5-2acc-4ecd-a8d0-4f7dbe4b8d28" width="23%" height="68" alt="House tour"></a>
+  <a href="docs/media/seasons-day.mp4"><img src="https://github.com/user-attachments/assets/3aee1a6c-7e13-456e-8239-45bd14d70079" width="23%" height="68" alt="Seasons"></a>
+  <a href="docs/media/simulation.mp4"><img src="https://github.com/user-attachments/assets/005ee16d-af38-487c-9c7a-58468e3d7683" width="23%" height="68" alt="Interactions"></a>
 </p>
 
 **Yesterday, you beat your robot with a backspin serve. When you log back in a few days later, will it still work?**
@@ -132,4 +132,14 @@ Three skills capture our workflows for [development and verification](.agents/sk
 
 <p><a href="https://huggingface.co/datasets/umiskky/RobotLife-Assets">Hugging Face · MirrorLife 3D Assets</a> · In preparation</p>
 
-**A home is the starting point.** Bring a room, a robot or an everyday task worth repeating. We’d like to build neighbourhoods and cities together, extending the world to schools, hospitals and factories.
+**A home is the starting point.** Together, we hope to build schools, hospitals and factories, then connect them into neighbourhoods and cities.
+
+## 🌱 Become a contributor
+
+**Someone is taking a nap. Which room should the robot vacuum clean first?**
+
+Give MirrorLife an everyday challenge in an [issue](https://github.com/Mosi-AI/MirrorLife/issues/new). Describe the situation, what you’d like the robot to do and how you’d tell if it got it right.
+
+We welcome [pull requests](https://github.com/Mosi-AI/MirrorLife/pulls) for 3D models, interactions, tests and documentation. Correcting a room label in the house tour is a great first contribution.
+
+Thank you to everyone who shares ideas, tests the world and contributes changes. [Meet the contributors →](https://github.com/Mosi-AI/MirrorLife/graphs/contributors)
