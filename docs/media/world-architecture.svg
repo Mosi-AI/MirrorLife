@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1052" width="1080" height="1052" role="img" aria-labelledby="title desc">
+  <title id="title">RobotLife 五层目标架构</title>
+  <desc id="desc">人类与 AI 智能体进入同一个世界。用户交互、智能体决策、感知与控制、物理仿真、世界状态五层协作。动作向下传递，观测与反馈向上返回。UE5 与 C++ 负责场景运行和渲染。</desc>
+  <defs>
+    <style>
+      text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#103b33}
+      .entry{font-size:27px;font-weight:700;fill:#fffdf6}
+      .role{font-size:22px;fill:#d6e8df}
+      .name{font-size:27px;font-weight:700}
+      .en{font-size:20px;fill:#506760}
+      .tech{font-size:25px;font-weight:550}
+      .index{font:600 22px "Segoe UI",Arial,sans-serif;fill:#9a431c}
+      .side{font-size:20px;font-weight:600}
+      .link{stroke:#a5b9ad;stroke-width:3;fill:none}
+    </style>
+  </defs>
+  <rect fill="#f8f7f0" width="1080" height="1052" rx="22"/>
+  <text x="98" y="55" class="name">住宅原型</text>
+  <text x="982" y="55" text-anchor="end" class="en">已实现 · 浏览器实时交互</text>
+  <rect x="98" y="76" width="884" height="66" fill="#f6e6d7" rx="14"/>
+  <text x="540" y="117" text-anchor="middle" class="tech">浏览器　↔　WebRTC · Pixel Streaming 2　↔　UE5 · C++</text>
+  <text x="98" y="198" class="name">五层目标架构</text>
+  <text x="982" y="198" text-anchor="end" class="en">规划中 · 共享世界状态与物理规则</text>
+  <g transform="translate(0 196)">
+  <g class="link">
+    <path d="M315 137v22h450v-22M540 159v26M540 285v12m0 100v12m0 100v12m0 100v12"/>
+  </g>
+  <g fill="#103b33">
+    <rect x="98" y="27" width="431" height="111" rx="16"/>
+    <rect x="551" y="27" width="431" height="111" rx="16"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="entry" x="313" y="76">人类玩家</text>
+    <text class="role" x="313" y="113">Web · VR · 动捕 · 遥操作</text>
+    <text class="entry" x="767" y="76">AI 智能体</text>
+    <text class="role" x="767" y="113">LLM · VLA · RL</text>
+  </g>
+  <path d="M532 175h16l-8 10z" fill="#69877c"/>
+  <g fill="#fffefa" stroke="#d2ddd4" stroke-width="1.5">
+    <rect x="98" y="185" width="884" height="100" rx="14"/>
+    <rect x="98" y="297" width="884" height="100" rx="14"/>
+    <rect x="98" y="409" width="884" height="100" rx="14"/>
+    <rect x="98" y="521" width="884" height="100" rx="14"/>
+    <rect x="98" y="633" width="884" height="100" rx="14"/>
+  </g>
+  <g transform="translate(0 185)">
+    <text class="index" x="125" y="58">05</text>
+    <text class="name" x="190" y="46">用户交互层</text>
+    <text class="en" x="190" y="76">User Interaction</text>
+    <path d="M475 22v56" stroke="#d0dbd2" stroke-width="2"/>
+    <text class="tech" x="513" y="59">Pixel Streaming 2 · WebRTC</text>
+  </g>
+  <g transform="translate(0 297)">
+    <text class="index" x="125" y="58">04</text>
+    <text class="name" x="190" y="46">智能体决策层</text>
+    <text class="en" x="190" y="76">Agent Decision-Making</text>
+    <path d="M475 22v56" stroke="#d0dbd2" stroke-width="2"/>
+    <text class="tech" x="513" y="59">Agent Harness · 记忆与规划</text>
+  </g>
+  <g transform="translate(0 409)">
+    <text class="index" x="125" y="58">03</text>
+    <text class="name" x="190" y="46">感知与控制层</text>
+    <text class="en" x="190" y="76">Perception &amp; Control</text>
+    <path d="M475 22v56" stroke="#d0dbd2" stroke-width="2"/>
+    <text class="tech" x="513" y="59">视觉 · 触觉 · 动作策略</text>
+  </g>
+  <g transform="translate(0 521)">
+    <text class="index" x="125" y="58">02</text>
+    <text class="name" x="190" y="46">物理仿真层</text>
+    <text class="en" x="190" y="76">Physics Simulation</text>
+    <path d="M475 22v56" stroke="#d0dbd2" stroke-width="2"/>
+    <text class="tech" x="513" y="59">Newton · NVIDIA Warp</text>
+  </g>
+  <g transform="translate(0 633)">
+    <text class="index" x="125" y="58">01</text>
+    <text class="name" x="190" y="46">世界状态层</text>
+    <text class="en" x="190" y="76">World State</text>
+    <path d="M475 22v56" stroke="#d0dbd2" stroke-width="2"/>
+    <text class="tech" x="513" y="59">OpenUSD · 资产 · 时间与资源</text>
+  </g>
+  <g stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#c25824" d="M62 206v195m0 116v195m-9-11 9 11 9-11"/>
+    <path stroke="#397463" d="M1018 712V517m0-116V206m-9 11 9-11 9 11"/>
+  </g>
+  <g class="side" text-anchor="middle">
+    <text x="62" y="454" fill="#9a431c">动<tspan x="62" dy="27">作</tspan></text>
+    <text x="1018" y="454">观<tspan x="1018" dy="27">测</tspan></text>
+  </g>
+  <rect x="98" y="758" width="884" height="72" fill="#e2ece3" rx="14"/>
+  <text class="tech" x="540" y="803" text-anchor="middle">Unreal Engine 5 · C++ · 实时渲染与场景运行</text>
+  </g>
+</svg>
