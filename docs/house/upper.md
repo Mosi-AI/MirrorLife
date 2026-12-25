@@ -32,7 +32,7 @@
 
 两间次卧的窗边，一间架着望远镜，另一间摆着画架。书房的沙盘里，还有刚才经过的庭院。
 
-[![两间次卧、书房和住宅沙盘 · 查看 4K 动图](https://github.com/user-attachments/assets/1f8732f6-f3df-47c5-a37c-2c41a3f4d98a)](../media/study-motion.webp)
+[![两间次卧、书房和住宅沙盘 · 查看 4K 动图](https://github.com/user-attachments/assets/1ffd5254-9f81-4f31-b9f4-41be3ac4805a)](../media/study-motion.webp)
 
 ---
 

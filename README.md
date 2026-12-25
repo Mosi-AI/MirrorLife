@@ -10,9 +10,9 @@
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md" lang="en">English</a></p>
 
 <p align="center">
-  <a href="docs/media/seasons-day.mp4"><kbd>　四季短片　</kbd></a>
+  <a href="docs/media/residence.mp4"><kbd>　项目预告　</kbd></a>
   <a href="#tour"><kbd>　住宅导览　</kbd></a>
-  <a href="docs/media/residence.mp4"><kbd>　住宅短片　</kbd></a>
+  <a href="docs/media/seasons-day.mp4"><kbd>　四季短片　</kbd></a>
   <a href="docs/media/simulation.mp4"><kbd>　交互演示　</kbd></a>
 </p>
 
@@ -22,9 +22,9 @@
 
 第一站是一栋住宅。我们希望玩家能和机器人一起准备早餐，研究者能让同一个清晨重来上千次。
 
-[![春晨到冬夜，观看 20 秒短片](https://github.com/user-attachments/assets/65efbbd0-bb00-43c2-b7a4-7b6278a4ddbc)](docs/media/seasons-day.mp4)
+[![《再挤一挤》预告，跟着机器狗走进客厅，拍一张全家福](https://github.com/user-attachments/assets/b06d9c8f-94a2-4370-a088-a5955b1e2755)](docs/media/residence.mp4)
 
-<p align="center"><sub>从春日清晨到冬夜亮灯 · 点击动图查看 4K 原片</sub></p>
+<p align="center"><sub><a href="docs/media/residence.mp4">《再挤一挤》 · 点击观看 4K 预告片</a></sub></p>
 
 ## ✨ 核心特点 <sub>Key Features</sub>
 
@@ -34,8 +34,8 @@
 
 <table>
   <tr>
-    <td width="50%" align="center"><a href="docs/media/kitchen-motion.webp"><img src="https://github.com/user-attachments/assets/28dba4d5-10dc-4791-9ade-8ea1f3d9981a" width="100%" alt="厨房提壶 · 4K 动图"></a></td>
-    <td width="50%" align="center"><a href="docs/media/utility-motion.webp"><img src="https://github.com/user-attachments/assets/2cbba25b-d1c5-4780-a544-7926f3c60e0c" width="100%" alt="水电气总控 · 4K 动图"></a></td>
+    <td width="50%" align="center"><a href="docs/media/kitchen-motion.webp"><img src="https://github.com/user-attachments/assets/dc73de50-6d4e-4c8f-87db-8784357aa076" width="100%" alt="机器人把铜壶放上灶台 · 4K 动图"></a></td>
+    <td width="50%" align="center"><a href="docs/media/utility-motion.webp"><img src="https://github.com/user-attachments/assets/7ccd0f7d-5968-476a-a7bf-b510cf7d5012" width="100%" alt="水电气总控 · 4K 动图"></a></td>
   </tr>
 </table>
 
@@ -46,7 +46,7 @@
 拍面再打开两度，能接住这记下旋球吗？我们希望玩家能在 VR 里试一拍，研究者能在 GPU 上并行测试上千种挥拍动作。
 
 <p align="center">
-  <a href="docs/media/site/rally.mp4"><img src="https://github.com/user-attachments/assets/47ba4d31-1a45-4223-b6d6-723124402242" width="760" alt="两台机器人隔网对打 · 观看 4K 短片"></a>
+  <a href="docs/media/site/rally.mp4"><img src="https://github.com/user-attachments/assets/084ce812-99f4-41f9-b05e-05fcd8c614e0" width="760" alt="两台机器人隔网对打 · 观看 4K 短片"></a>
 </p>
 
 ### 🤖 具身智能体 <sub>Embodied Agents</sub>
@@ -54,7 +54,7 @@
 想象一下，你下线后，机器人复盘了昨天的比赛，约栖雪陪它练习接下旋球。栖雪答应了，但想先弹完昨天没练熟的那一小节。
 
 <p align="center">
-  <a href="docs/media/piano-motion.webp"><img src="https://github.com/user-attachments/assets/8d113148-4f17-4574-b363-692216cb2ce8" width="760" alt="栖雪在琴房演奏 · 查看 4K 动图"></a>
+  <a href="docs/media/piano-motion.webp"><img src="https://github.com/user-attachments/assets/57038f56-4dc3-4334-abfe-aaccaff245f7" width="760" alt="栖雪在琴房演奏 · 查看 4K 动图"></a>
 </p>
 
 几天后你再发同样的球，它已经能把球送回你的反手位。**你离开了游戏，但世界仍在继续。**
@@ -78,12 +78,14 @@
 
 住宅和庭院占地约 **1,687 ㎡**，地上、地下各两层，五站电梯直达屋顶露台。同一座庭院，从春晨到冬夜。
 
-[![同一机位拍下春日清晨、夏日正午、秋日傍晚和亮灯后的冬夜](https://github.com/user-attachments/assets/7b82ab86-e3bf-43c8-9f60-301b74175849)](docs/media/seasons-grid.webp)
+[![春晨到冬夜，观看 20 秒短片](https://github.com/user-attachments/assets/65efbbd0-bb00-43c2-b7a4-7b6278a4ddbc)](docs/media/seasons-day.mp4)
 
 <a id="tour" name="tour"></a>
 
 <details>
 <summary>🗺️ <strong>住宅导览</strong> · 6 个区域，68 个视角</summary>
+
+[![同一机位拍下春日清晨、夏日正午、秋日傍晚和亮灯后的冬夜](https://github.com/user-attachments/assets/7b82ab86-e3bf-43c8-9f60-301b74175849)](docs/media/seasons-grid.webp)
 
 点击区域查看平面图和编号实景。家具与植被位置仅作示意。
 
@@ -112,9 +114,9 @@
 
 展示站、导览和[动图预览](docs/media/preview/)均可离线使用。实时操控需要连接运行中的 UE5 实例。
 
-**住宅短片**　[四季与昼夜 · 20 秒](docs/media/seasons-day.mp4) · [走进这个家](docs/media/residence.mp4) · [交互演示](docs/media/simulation.mp4)
+**住宅短片**　[四季与昼夜 · 20 秒](docs/media/seasons-day.mp4) · [《再挤一挤》预告](docs/media/residence.mp4) · [交互演示](docs/media/simulation.mp4)
 
-**机器人演示**　[草坪上的四足机器人](docs/media/site/meadow.mp4) · [在厨房提壶](docs/media/site/kettle.mp4) · [乒乓球对打](docs/media/site/rally.mp4)
+**机器人演示**　[草坪上的四足机器人](docs/media/site/meadow.mp4) · [放壶与点火](docs/media/site/kettle.mp4) · [乒乓球对打](docs/media/site/rally.mp4)
 
 ## 🧭 发展路线 <sub>Roadmap</sub>
 

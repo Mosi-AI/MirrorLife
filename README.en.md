@@ -9,9 +9,9 @@
 <p align="center"><a href="README.md" lang="zh-CN">简体中文</a> · <strong>English</strong></p>
 
 <p align="center">
-  <a href="docs/media/seasons-day.mp4"><kbd> Seasons </kbd></a>
+  <a href="docs/media/residence.mp4"><kbd> Trailer </kbd></a>
   <a href="#tour"><kbd> House tour </kbd></a>
-  <a href="docs/media/residence.mp4"><kbd> Walkthrough </kbd></a>
+  <a href="docs/media/seasons-day.mp4"><kbd> Seasons </kbd></a>
   <a href="docs/media/simulation.mp4"><kbd> Interactions </kbd></a>
 </p>
 
@@ -21,9 +21,9 @@ We’re building MirrorLife, a persistent world where people can take part, robo
 
 Our first world is a home. We want players to make breakfast with a robot and researchers to run that same morning a thousand times.
 
-[![Watch the courtyard change from spring dawn to winter night in 20 seconds](https://github.com/user-attachments/assets/65efbbd0-bb00-43c2-b7a4-7b6278a4ddbc)](docs/media/seasons-day.mp4)
+[![A Little Closer trailer. Follow the robot dog inside for a family portrait with Qixue and the robots.](https://github.com/user-attachments/assets/b06d9c8f-94a2-4370-a088-a5955b1e2755)](docs/media/residence.mp4)
 
-<p align="center"><sub>From spring dawn to winter night · Select an animation to open the 4K original</sub></p>
+<p align="center"><sub><a href="docs/media/residence.mp4">A Little Closer · Watch the trailer in 4K</a></sub></p>
 
 ## ✨ Key Features
 
@@ -33,8 +33,8 @@ We estimate that **80%** of the objects in the residential prototype are interac
 
 <table>
   <tr>
-    <td width="50%" align="center"><a href="docs/media/kitchen-motion.webp"><img src="https://github.com/user-attachments/assets/28dba4d5-10dc-4791-9ade-8ea1f3d9981a" width="100%" alt="Lifting the kettle in the kitchen · 4K"></a></td>
-    <td width="50%" align="center"><a href="docs/media/utility-motion.webp"><img src="https://github.com/user-attachments/assets/2cbba25b-d1c5-4780-a544-7926f3c60e0c" width="100%" alt="Water, power and gas controls · 4K"></a></td>
+    <td width="50%" align="center"><a href="docs/media/kitchen-motion.webp"><img src="https://github.com/user-attachments/assets/dc73de50-6d4e-4c8f-87db-8784357aa076" width="100%" alt="Setting the kettle on the stove · 4K"></a></td>
+    <td width="50%" align="center"><a href="docs/media/utility-motion.webp"><img src="https://github.com/user-attachments/assets/7ccd0f7d-5968-476a-a7bf-b510cf7d5012" width="100%" alt="Water, power and gas controls · 4K"></a></td>
   </tr>
 </table>
 
@@ -45,7 +45,7 @@ During a simulated power outage, the basement booster pump stopped. Water flow d
 Could you return that backspin serve by opening the paddle face two more degrees? We want a player to try one swing in VR and a researcher to test thousands of swings in parallel on a GPU.
 
 <p align="center">
-  <a href="docs/media/site/rally.mp4"><img src="https://github.com/user-attachments/assets/47ba4d31-1a45-4223-b6d6-723124402242" width="760" alt="Two robots playing table tennis · Watch in 4K"></a>
+  <a href="docs/media/site/rally.mp4"><img src="https://github.com/user-attachments/assets/084ce812-99f4-41f9-b05e-05fcd8c614e0" width="760" alt="Two robots playing table tennis · Watch in 4K"></a>
 </p>
 
 ### 🤖 Embodied Agents
@@ -53,7 +53,7 @@ Could you return that backspin serve by opening the paddle face two more degrees
 Imagine your robot reviewing yesterday’s match after you log off. It asks Qixue to help it practise returning backspin. She agrees, once she’s finished working on a tricky bar of music.
 
 <p align="center">
-  <a href="docs/media/piano-motion.webp"><img src="https://github.com/user-attachments/assets/8d113148-4f17-4574-b363-692216cb2ce8" width="760" alt="Qixue practising at the piano · 4K"></a>
+  <a href="docs/media/piano-motion.webp"><img src="https://github.com/user-attachments/assets/57038f56-4dc3-4334-abfe-aaccaff245f7" width="760" alt="Qixue practising at the piano · 4K"></a>
 </p>
 
 A few days later you serve the same ball. This time the robot sends it straight to your backhand. **You logged off. Life went on.**
@@ -77,12 +77,14 @@ We plan to describe assets, spatial relationships and physical properties in Ope
 
 The house and grounds cover about **1,687 m²**. A five-stop lift connects two basement levels, two floors above ground and a rooftop terrace.
 
-[![One courtyard in spring morning light, at summer noon, at autumn dusk and on a winter night](https://github.com/user-attachments/assets/7b82ab86-e3bf-43c8-9f60-301b74175849)](docs/media/seasons-grid.webp)
+[![Watch the courtyard change from spring dawn to winter night in 20 seconds](https://github.com/user-attachments/assets/65efbbd0-bb00-43c2-b7a4-7b6278a4ddbc)](docs/media/seasons-day.mp4)
 
 <a id="tour" name="tour"></a>
 
 <details>
 <summary>🗺️ <strong>House tour</strong> · 6 areas, 68 viewpoints</summary>
+
+[![One courtyard in spring morning light, at summer noon, at autumn dusk and on a winter night](https://github.com/user-attachments/assets/7b82ab86-e3bf-43c8-9f60-301b74175849)](docs/media/seasons-grid.webp)
 
 Select an area to see its floor plan and numbered views. Furniture and planting positions are approximate. The room guides are in Chinese.
 
@@ -111,9 +113,9 @@ Download and extract this repository. Open `docs/index.html` in a browser for th
 
 The showcase, tour and [motion previews](docs/media/preview/) work offline. Live control requires a running UE5 instance.
 
-**Films** · [Four seasons in 20 seconds](docs/media/seasons-day.mp4) · [Home walkthrough](docs/media/residence.mp4) · [Interactions](docs/media/simulation.mp4)
+**Films** · [Four seasons in 20 seconds](docs/media/seasons-day.mp4) · [A Little Closer trailer](docs/media/residence.mp4) · [Interactions](docs/media/simulation.mp4)
 
-**Robot demos** · [Quadruped on the lawn](docs/media/site/meadow.mp4) · [Lifting a kettle](docs/media/site/kettle.mp4) · [Table tennis](docs/media/site/rally.mp4)
+**Robot demos** · [Quadruped on the lawn](docs/media/site/meadow.mp4) · [Setting down the kettle and lighting the burner](docs/media/site/kettle.mp4) · [Table tennis](docs/media/site/rally.mp4)
 
 ## 🧭 Roadmap
 
