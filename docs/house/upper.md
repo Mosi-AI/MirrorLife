@@ -20,6 +20,20 @@
 
 [![09 电梯　·　10 楼梯转角　·　11 南向外廊　·　12 东侧屋顶花园](upper-3.webp)](upper-3.webp)
 
+<a id="suite" name="suite"></a>
+
+## 🛏️ 二层主卧
+
+[![主卧的落地窗、阅读椅和床头灯 · 查看 4K 动图](../media/preview/suite-motion.webp)](../media/suite-motion.webp)
+
+<a id="study" name="study"></a>
+
+## 🔭 从次卧到书房
+
+两间次卧的窗边，一间架着望远镜，另一间摆着画架。书房的沙盘里，还有刚才经过的庭院。
+
+[![两间次卧、书房和住宅沙盘 · 查看 4K 动图](../media/preview/study-motion.webp)](../media/study-motion.webp)
+
 ---
 
 [总平面与南立面](../media/a-02.png)　·　[交互导览](index.html#upper)（下载后用浏览器打开）　·　[下一站，屋顶 →](roof.md)

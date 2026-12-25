@@ -24,6 +24,20 @@
 
 [![13 象棋室　·　14 琴房前厅　·　15 琴房　·　16 三角钢琴](deep-4.webp)](deep-4.webp)
 
+<a id="play" name="play"></a>
+
+## 🎬 地下二层的周末
+
+[![私人影院、自动麻将桌、茶席与台球室 · 查看 4K 动图](../media/preview/play-motion.webp)](../media/play-motion.webp)
+
+<a id="pool" name="pool"></a>
+
+## 🏊 室内泳池
+
+冬天庭院的泳池结了冰，走廊尽头的室内泳池依然开放。
+
+[![柔光顶与池畔的石材墙面 · 查看 4K 动图](../media/preview/pool-motion.webp)](../media/pool-motion.webp)
+
 ---
 
 [总平面与南立面](../media/a-02.png)　·　[交互导览](index.html#deep)（下载后用浏览器打开）　·　[下一站，庭院 →](garden.md)

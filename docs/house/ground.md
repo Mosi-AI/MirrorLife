@@ -24,6 +24,12 @@
 
 [![13 泳池更衣间　·　14 客卫　·　15 落地窗边　·　16 檐下会客区](ground-4.webp)](ground-4.webp)
 
+<a id="lounge" name="lounge"></a>
+
+## 🛋️ 窗边的客厅
+
+[![客厅靠窗的沙发、茶几与画作 · 查看 4K 动图](../media/preview/lounge-motion.webp)](../media/lounge-motion.webp)
+
 ---
 
 [总平面与南立面](../media/a-02.png)　·　[交互导览](index.html#ground)（下载后用浏览器打开）　·　[下一站，二层 →](upper.md)
