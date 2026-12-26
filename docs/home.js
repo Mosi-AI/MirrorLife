@@ -83,15 +83,6 @@ if ('IntersectionObserver' in window) {
     if (!entry.isIntersecting && feature !== document.pictureInPictureElement && !document.fullscreenElement) feature.pause()
   })
   playback.observe(feature)
-  const arrivals = new IntersectionObserver(entries => {
-    for (const {target,isIntersecting} of entries) {
-      if (isIntersecting) {
-        target.classList.add('in-view')
-        arrivals.unobserve(target)
-      }
-    }
-  })
-  for (const element of document.querySelectorAll('[data-arrive]')) arrivals.observe(element)
 }
 
 const seasons = document.querySelectorAll('.switcher button')

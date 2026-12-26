@@ -2,7 +2,7 @@
 @font-face{font-family:'Ma Shan Zheng';src:url('media/type/mashanzheng-400.woff2') format('woff2');font-weight:400;font-display:swap}
 :root{
   --bg:#fafcfb;--surface:#e5efe7;--ink:#0c3834;--deep:#092d29;--accent:#ff935b;
-  --white:#fff;--frame:clamp(24px,2.3vw,48px);--block:clamp(120px,12.5vw,244px);
+  --white:#fff;--frame:clamp(24px,2.3vw,48px);
   --body:clamp(17px,1.27vw,21px);--large:clamp(46px,5.4vw,106px);--medium:clamp(26px,2.45vw,52px);--label:16px;
   --ease:cubic-bezier(.21,.68,.28,1);
   font:400 var(--body)/1.58 Archivo,'PingFang SC','Microsoft YaHei',sans-serif;
@@ -60,76 +60,61 @@ body:has(.screening) header,.screening .still,.screening .title,.screening .down
 #close-film:hover,.bar button:hover{color:var(--ink);background:var(--accent)}
 #feature-error{position:absolute;z-index:6;top:40%;left:10%;right:10%;margin:auto;text-align:center;padding:1em;background:var(--deep)}
 #feature-error a,#failed a, .colophon p a{text-decoration:underline;text-underline-offset:.18em}
-.welcome{display:grid;align-items:start;grid-template-columns:repeat(12,minmax(0,1fr));padding:var(--block) var(--frame);row-gap:4vw}
-.invitation{grid-column:2/7;grid-row:1;z-index:1}
-.invitation h2{font-size:clamp(56px,7.8vw,150px);line-height:1.07;white-space:nowrap;margin-bottom:.48em;margin-top:-.06em}
-.invitation p{max-width:25em;width:84%}
-.invitation p+p{margin-top:1em}
-.invitation .action{margin:2.1em 0 .8em}
-.invitation small{display:block}
-.host{grid-column:7/13;grid-row:1/3;margin-top:8vw}
-.host img{aspect-ratio:.91;object-position:54% 40%}
-.album{grid-column:3/6;grid-row:2}
-.album img{aspect-ratio:1.42}
-#seasons{position:relative;min-height:94svh;display:grid;align-items:center;grid-template-columns:repeat(12,1fr);padding:var(--frame);background:var(--deep);isolation:isolate}
-#landscape{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-position:55% 53%}
-.season-panel{grid-column:2/6;background:var(--ink);color:white;padding:clamp(28px,3.4vw,68px);max-width:535px}
-.season-panel h2{font-size:clamp(29px,3.3vw,59px);margin-bottom:1.2em}
-#time{font-size:var(--body);display:flex;justify-content:space-between;align-items:baseline}
-#time span{font-variant-numeric:tabular-nums;font-size:var(--medium)}
-.switcher{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));margin:20px 0 3.6vw;gap:9px}
-.switcher button{display:grid;gap:10px;justify-items:center;font-size:var(--label)}
-.switcher img{aspect-ratio:.81}
-.switcher button[aria-pressed=true] img{outline:2px solid var(--bg);outline-offset:-2px}
-.switcher button[aria-pressed=true] span{color:var(--accent)}
-.switcher button:hover{transform:translateY(-5px)}
-.short{background:var(--bg);color:var(--ink);min-height:56px;justify-content:center;gap:.72em;font-size:var(--label)}
-.spaces,#life,#future{padding:var(--block) var(--frame) 0}
-.lead{display:grid;grid-template-columns:7fr 5fr;align-items:end;margin:0 0 clamp(46px,5.4vw,94px)}
-.lead p{max-width:26em;width:94%;justify-self:end}
-.rooms{display:grid;grid-template-columns:repeat(12,1fr);align-items:start;gap:0}
-.room:nth-child(1){grid-column:2/6}
-.room:nth-child(2){grid-column:7/13;margin-top:10vw}
-.room:nth-child(3){grid-column:1/8;margin-top:8vw}
-.room:nth-child(1) img{aspect-ratio:1.06}
-.room:nth-child(3) img{aspect-ratio:1.9}
-figcaption{padding:14px 0;justify-content:space-between}
-.room,.moment{display:block}
-.room:hover,.moment:hover{text-decoration:none}
-.room img,.moment img{transition:transform .52s var(--ease)}
-.room:hover img,.moment:hover img{transform:translateY(-6px)}
-.guide{grid-column:9/13;align-self:center;display:grid;justify-items:start;gap:1em}
-.guide a:not(.action){min-height:46px}
-#life{margin-bottom:var(--block)}
-.people{display:grid;grid-template-columns:7fr 5fr}
-.piano img{height:100%;aspect-ratio:1.52;object-position:48% 52%}
-.game{padding:clamp(32px,5vw,94px);background:var(--surface);display:flex;flex-direction:column;justify-content:center}
-.game p{margin:1.35em 0;max-width:22em}
-kbd{font:600 1em Archivo,sans-serif}
-.game a,.more-film{min-height:48px;width:fit-content}
-.movies{grid-column:1/-1;display:flex;gap:var(--frame);margin-top:var(--frame)}
-.moment{flex:1}
-.moment img{aspect-ratio:16/9}
-.moment figcaption{justify-content:start}
-.more-film{grid-column:1/-1;justify-self:center;margin-top:2.1vw}
-.open{background:var(--ink);color:var(--bg);display:grid;grid-template-columns:7fr 5fr;align-items:center;padding:var(--block) var(--frame)}
-.open p{margin-top:1.8em;max-width:25em;width:88%}
-.links{display:grid;gap:20px;justify-self:end;width:90%}
-.links a{justify-content:space-between;min-height:48px;font-size:var(--medium);line-height:1.3}
-.links a:hover{color:var(--accent);text-decoration:none}
-#future{padding-bottom:clamp(56px,7vw,114px)}
-#future .lead h2{font-size:clamp(42px,4.8vw,110px)}
-#future>img{width:100%;aspect-ratio:2.08;object-position:50% 44%}
-.signature,footer{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.signature{padding-top:clamp(32px,3.8vw,72px)}
-.initiators h3{font-size:var(--label);color:#4b655e;line-height:1.5;letter-spacing:0}
-.initiators ul{display:flex;flex-wrap:wrap;gap:5px 1.16em;list-style:none;margin:9px 0 0;padding:0;font-size:clamp(18px,1.55vw,28px);line-height:1.45}
-.initiators li{white-space:nowrap}
-@media(min-width:741px) and (max-width:920px){.signature{align-items:end}.initiators ul{display:grid;grid-template-columns:repeat(3,max-content)}}
-.signature .action{flex:none}
-footer{padding:25px var(--frame);background:var(--deep);color:var(--white);font-size:var(--label)}
+/* The feature is full bleed. The story and its navigation share a reading measure. */
+.story,footer{width:min(768px,100% - 2 * var(--frame));margin-inline:auto}
+.story{--space:72px;--gutter:14px;font-size:18px;line-height:1.78;color:#233f3a;padding-block:var(--space)}
+.story section{scroll-margin-top:32px}
+.story section+section{margin-top:var(--space)}
+.story h2,.story h3{color:var(--ink);line-height:1.36;letter-spacing:0;font-weight:600}
+.story h2{font-size:31px}
+#invite{font-size:36px}
+.story p{max-width:37em}
+.lead p{text-wrap:balance}
+.story h2+p,.invitation p+p,.game p{margin-top:12px}
+.story a{color:var(--ink);font-size:16px;line-height:1.5}
+.story .action{color:white;min-height:46px;padding:10px 18px;gap:10px}
+.story .action:hover{color:var(--deep)}
+.story svg{width:16px;height:16px}
+.story :is(.short,.moment,.more-film) svg{width:13px;height:13px;fill:currentColor;stroke:none}
+.welcome{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px var(--gutter)}
+.invitation{grid-column:1/-1}
+.join,.guide,.links,.signature,.season-head,.season-panel,footer{display:flex;align-items:center;flex-wrap:wrap}
+.join{margin-top:20px;gap:6px 16px}
+.join small,.short time,#time{color:#536963;font-size:15px}
+.season-head,.season-panel,.signature,footer{justify-content:space-between}
+.season-head{gap:4px 12px;margin-bottom:20px;align-items:baseline}
+#time,.short time{font-variant-numeric:tabular-nums}
+#time span{margin-left:5px}
+.season-panel{gap:8px 24px;margin-top:12px}
+.switcher{display:flex;gap:6px}
+.switcher button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:6px 12px 6px 6px;min-height:46px;font-size:16px;line-height:1.4}
+.switcher img{width:50px;height:32px}
+.switcher button:hover{background:var(--surface)}
+.switcher button[aria-pressed=true]{background:var(--ink);color:white}
+.short,.more-film,.guide a,.links a,.game a{min-height:44px;gap:7px}
+.short:hover{background:none;text-decoration:underline}
+.lead{margin-bottom:22px}
+.rooms,.movies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter)}
+.room figcaption{justify-content:space-between}
+.story figcaption{font-size:15px;gap:7px;min-height:40px;padding-block:8px}
+.guide{grid-column:1/-1;gap:8px 24px}
+.people{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:22px 28px}
+.game h3{font-size:22px}
+.game p{font-size:16px}
+.game a{width:fit-content;margin-top:6px}
+.keys{white-space:nowrap}
+kbd{font:500 .9em Archivo,sans-serif;color:var(--ink);background:var(--surface);padding:2px 6px}
+.movies,.more-film{grid-column:1/-1}
+.more-film{width:fit-content;margin-top:-16px}
+.open{background:var(--surface);padding:30px 32px 20px}
+.links{gap:0 26px;margin-top:12px}
+.links a,.game a{font-weight:600}
+.signature{gap:18px;margin-top:24px}
+.initiators h3{font-size:16px}
+.initiators ul{display:flex;gap:1px 13px;flex-wrap:wrap;margin:6px 0 0;padding:0;list-style:none;font-size:15px;color:#486059}
+footer{background:var(--deep);color:white;min-height:76px;padding:12px 24px;font-size:15px}
 footer a{display:flex;align-items:center;min-height:44px}
-footer img{width:clamp(128px,11vw,172px)}
+footer img{width:126px}
 #languages{display:none}
 .screening #languages{display:flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;background:var(--deep);color:white;font-size:var(--label);position:absolute;left:var(--frame);top:var(--frame);z-index:7}
 .screening.immersive :is(#languages,#close-film):not(:focus-visible):not(:hover){opacity:0;pointer-events:none}
@@ -140,32 +125,21 @@ footer img{width:clamp(128px,11vw,172px)}
 .colophon h2{font-size:var(--medium);line-height:1.4;margin:1.7em 0 .6em}
 .colophon p+p{margin-top:1em}
 .colophon p a{text-decoration:underline;text-underline-offset:.15em}
-dialog{background:var(--deep);color:#fff;border:none;width:min(1100px,94vw);padding:0;max-height:95svh}
+dialog{background:var(--deep);color:#fff;border:none;width:min(820px,94vw);padding:0;max-height:95svh}
 dialog::backdrop{background:#03150fdb}
 body:has(dialog[open]){overflow:hidden}
 .bar{padding:8px 10px 8px 22px;justify-content:space-between}
 dialog video{display:block;width:100%;max-height:calc(95svh - 68px);aspect-ratio:16/9;background:#000}
 #failed{padding:16px}
 @media(max-width:1050px){
-  .invitation{grid-column:1/7}
-  .album{grid-column:2/6}
-  .season-panel{grid-column:1/6}
-  .lead{grid-template-columns:57% 43%}
-  .lead h2{font-size:5.45vw}
-  .lead p{width:100%}
   .visit{padding:10px 18px;min-height:48px}
   header{gap:24px}
   .brand img{width:154px}
-  .open{grid-template-columns:55% 45%}
-  .links{width:98%}
-  .people{grid-template-columns:55% 45%}
-  .game{padding:3vw}
-  .switcher{margin-bottom:34px}
   .title{top:18%}
   .title h1{font-size:min(16vw,18svh)}
 }
 @media(max-width:740px){
-  :root{--frame:18px;--block:94px;--body:17px;--large:clamp(34px,9vw,55px);--medium:clamp(24px,6.2vw,40px)}
+  :root{--frame:18px;--body:17px;--large:clamp(34px,9vw,55px);--medium:clamp(24px,6.2vw,40px)}
   header{padding-top:max(12px,env(safe-area-inset-top));gap:14px}
   .brand img{width:clamp(119px,33vw,160px)}
   .visit{padding:8px 13px;min-height:44px;gap:5px}
@@ -177,59 +151,58 @@ dialog video{display:block;width:100%;max-height:calc(95svh - 68px);aspect-ratio
   .title p{font-size:var(--label);margin-top:18px;letter-spacing:.04em}
   .still img{object-position:54% 56%}
   #film{min-height:490px}
-  #start-film{bottom:max(34px,9svh);right:var(--frame);justify-content:center;gap:12px;background:var(--bg);color:var(--ink);height:60px;font-size:var(--body)}
+  #start-film{bottom:max(63px,9svh);right:var(--frame);justify-content:center;gap:12px;background:var(--bg);color:var(--ink);height:60px;font-size:var(--body)}
   .play-disc{width:25px;background:transparent}.play-disc svg{width:84%;height:84%}
   #start-film:is(:hover,:focus-visible) .play-disc{background:transparent}
   .download{bottom:max(9px,calc(4svh - 25px));right:var(--frame);left:var(--frame);justify-content:center;height:46px;gap:6px;font-size:var(--label)}
-  .welcome{row-gap:34px;grid-template-columns:1fr}
-  .invitation{grid-area:1/1;margin:0}
-  .invitation h2{font-size:clamp(48px,12.4vw,82px);margin-bottom:26px}
-  .invitation p{width:100%}
-  .invitation .action{margin-top:28px}
-  .host{grid-area:2/1;margin:0 0 0 13%}
-  .host img{aspect-ratio:.94}
-  .album{grid-area:3/1;width:64%;margin-top:-14%}
-  #seasons{min-height:100svh;display:flex;align-items:end;padding-top:58svh}
-  #landscape{object-position:43% center}
-  .season-panel{width:100%;padding:26px 21px;margin:auto auto 0}
-  .season-panel h2{font-size:var(--medium);margin-bottom:20px}
-  .switcher{gap:12px;margin:14px 0 20px}
-  .switcher button{gap:6px}
-  .switcher img{aspect-ratio:1.16}
-  .short{min-height:48px}
-  .lead{display:grid;grid-template-columns:1fr;gap:24px;margin-bottom:40px}
-  .lead h2,#future .lead h2{font-size:var(--large)}
-  .lead p{justify-self:start}
-  .rooms{display:flex;flex-direction:column;gap:45px}
-  .room:nth-child(1){width:76%}
-  .room:nth-child(2){margin:0 0 0 auto;width:90%}
-  .room:nth-child(3){width:100%;margin:0}
-  .room:nth-child(2) img,.room:nth-child(3) img{aspect-ratio:1.22}
-  .guide{gap:10px;justify-items:center}
-  .people{display:block}
-  .game{padding:36px 23px}
-  .game p{margin:18px 0 12px}
-  .movies{display:grid;gap:32px;margin-top:54px}
-  .moment:nth-child(1){width:85%}
-  .moment:nth-child(2){width:78%;margin-left:auto}
-  .more-film{margin:24px auto 0}
-  .open{display:block}
-  .open p{margin-top:22px;width:100%}
-  .links{width:100%;margin-top:40px;gap:16px}
-  .links a{font-size:var(--medium)}
-  #future>img{aspect-ratio:1.55}
-  .signature{flex-direction:column;align-items:start;gap:26px}
-  .initiators ul{display:grid;grid-template-columns:1fr 1fr;gap:5px 25px}
-  footer{padding:16px var(--frame)}
+.story{--space:54px;--gutter:10px;font-size:17px}
+.story h2{font-size:27px}
+#invite{font-size:31px}
+.join small{font-size:14px}
+.people{gap:16px 20px}
+.game h3{font-size:20px}
+.game p{margin-top:8px}
+.open{padding:24px 22px 14px}
+.links{gap:0 18px}
+.initiators{flex-basis:100%}
+}
+@media(max-width:660px){
+.people{grid-template-columns:minmax(0,1fr)}
+.season-panel{display:block}
+.switcher{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.switcher button{padding:4px;gap:5px}
+.switcher img{width:min(9vw,50px);height:30px}
+.short{width:fit-content;margin:6px auto 0}
+.rooms,.movies{grid-template-columns:minmax(0,1fr);gap:12px}
+.room figure,.moment figure{display:grid;grid-template-columns:min(37%,176px) 1fr;align-items:center;gap:16px}
+.story figcaption{font-size:16px}
+.guide{margin-top:8px;gap:4px 16px}
+.more-film{margin-top:0}
+.game{margin-block:4px}
+.links{align-items:stretch;flex-direction:column;margin-top:14px}
+.links a{justify-content:space-between;font-weight:400}
+}
+@media(max-width:480px){
+.story{--space:48px}
+.story h2{font-size:24px}
+#invite{font-size:28px}
+.season-head,.lead{margin-bottom:16px}
+#time{font-size:14px}
+.join{align-items:flex-start;flex-direction:column;gap:10px}
+.welcome{row-gap:18px}
+.guide a,.signature .action{font-size:15px}
+.guide .action{padding-inline:12px}
+.open{padding:20px 18px 12px}
+footer{padding-inline:16px;min-height:68px}
 }
 @media(max-aspect-ratio:7/10){.still img{object-position:50% center}}
 @media(max-width:365px){
   :root{--frame:16px}
   header{gap:9px}
   .brand img{width:106px}
-  #start-film{bottom:58px}
-  .visit{padding:7px 11px}
-  .season-panel{padding:22px 16px}
+    .visit{padding:7px 11px}
+.room figure,.moment figure{gap:10px}
+.story figcaption,.join small{font-size:14px}
 }
 @media(max-height:580px) and (orientation:landscape){
   #film{min-height:100svh}
@@ -245,12 +218,8 @@ dialog video{display:block;width:100%;max-height:calc(95svh - 68px);aspect-ratio
   .still img{animation:settle 1.4s var(--ease) backwards}
   .title h1,.title p,#start-film{animation:arrive .75s var(--ease) backwards}
   .title h1{animation-delay:.12s}.title p{animation-delay:.21s}#start-film{animation-delay:.29s}
-  [data-arrive].in-view>*{animation:arrive .82s var(--ease) backwards}
-  [data-arrive].in-view>:nth-child(2){animation-delay:.075s}
-  [data-arrive].in-view>:nth-child(3){animation-delay:.15s}
-  [data-arrive].in-view>:nth-child(n+4){animation-delay:.225s}
 }
 @keyframes shutter{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
 @keyframes settle{from{transform:scale(1.09)}to{transform:scale(1)}}
-@keyframes arrive{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes arrive{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::after{transition:none!important;animation:none!important}}

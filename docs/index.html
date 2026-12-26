@@ -23,8 +23,8 @@
   <link rel="preload" as="image" href="media/site/niangao.webp" media="(max-aspect-ratio: 7/10)">
   <link rel="preconnect" href="https://www.cvlab.site">
   <link rel="preload" href="media/type/mashanzheng-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css">
-  <script src="home.js" defer></script>
+  <link rel="stylesheet" href="home.css?v=story1">
+  <script src="home.js?v=story1" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -61,39 +61,42 @@
     <p id="feature-error" role="status" hidden>暂时无法播放。<a href="https://www.cvlab.site/video/?lang=zh&amp;q=hd">在放映页切换清晰度</a></p>
     <a class="download" href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/playtest/MirrorLife-v0.1.0-Windows-x64.zip?download=true">下载 Windows 试玩版 <span>7.47 GB</span><svg aria-hidden="true"><use href="#ne"/></svg></a>
   </section>
+<article class="story" aria-labelledby="invite">
   <section class="welcome" aria-labelledby="invite">
-    <div class="invitation" data-arrive>
-      <h2 id="invite">给你留了<br>一个位置。</h2>
-      <p>年糕跑去门口接你，阿木在厨房里多放了一只杯子。栖雪往沙发那头挪了挪，翻出一本相册。</p>
-      <p>这是 MirrorLife 的第一座家。你可以看完这个故事，也可以亲自走进这栋 3D 别墅。</p>
+    <div class="invitation">
+      <h2 id="invite">给你留了一个位置。</h2>
+      <p>年糕跑来迎你，阿木添了一只茶杯。栖雪往沙发那头挪了挪，翻开相册。</p>
+      <p>这是 MirrorLife 的第一栋别墅。看完故事，你也可以推门进来逛逛。</p>
+<div class="join">
       <a class="action" href="https://www.cvlab.site/mirrorlife/">在线试玩<svg aria-hidden="true"><use href="#ne"/></svg></a>
       <small>打开浏览器就能排队，每次 10 分钟。</small>
+</div>
     </div>
-    <figure class="host" data-arrive><img loading="lazy" src="media/site/at-home.webp" alt="栖雪手里拿着书，在洒满阳光的门廊迎接来客" width="1440" height="810"></figure>
-    <figure class="album" data-arrive><img loading="lazy" src="media/site/album-spread.webp" alt="翻开的相册里有泳池和冬天的年糕" width="1200" height="675"></figure>
+    <figure class="host"><img loading="lazy" src="media/site/at-home.webp" alt="栖雪手里拿着书，在洒满阳光的门廊迎接来客" width="1440" height="810"></figure>
+    <figure class="album"><img loading="lazy" src="media/site/album-spread.webp" alt="翻开的相册里有泳池和冬天的年糕" width="1200" height="675"></figure>
   </section>
   <section id="seasons">
-    <img id="landscape" alt="落日照亮庭院的红叶和木格栅" width="1920" height="1080" loading="lazy" src="media/site/autumn.webp">
-    <div class="season-panel" data-arrive>
+<div class="season-head">
       <h2>窗外的四季</h2>
-      <div class="seasons">
       <p aria-live="polite" aria-atomic="true" id="time">秋日傍晚 <span>17:13</span></p>
+</div>
+    <img id="landscape" alt="落日照亮庭院的红叶和木格栅" width="1920" height="1080" loading="lazy" src="media/site/autumn.webp">
+    <div class="season-panel">
       <div class="switcher" role="group" aria-label="选择季节与时间">
         <button aria-label="春日清晨" data-time="07:07" data-scene="春晨的树影落在草坪和檐廊上" aria-pressed="false"><img src="media/site/spring.webp" alt="" width="1920" height="1080" fetchpriority="low"><span>春</span></button>
         <button aria-label="夏日正午" data-time="12:18" data-scene="夏日阳光下的草坪和花园小路" aria-pressed="false"><img src="media/site/summer.webp" alt="" width="1920" height="1080" fetchpriority="low"><span>夏</span></button>
         <button aria-label="秋日傍晚" data-time="17:13" data-scene="落日照亮庭院的红叶和木格栅" aria-pressed="true"><img src="media/site/autumn.webp" alt="" width="1920" height="1080" fetchpriority="low"><span>秋</span></button>
         <button aria-label="冬日入夜" data-time="19:14" data-scene="冬夜檐灯照亮了庭院的积雪" aria-pressed="false"><img src="media/site/winter.webp" alt="" width="1920" height="1080" fetchpriority="low"><span>冬</span></button>
       </div>
-    </div>
       <a class="short" data-film="四季与昼夜" href="media/seasons-day.mp4"><svg aria-hidden="true"><use href="#play"/></svg>观看四季短片 <time datetime="PT20S">00:20</time></a>
     </div>
   </section>
   <section id="spaces" class="spaces">
-    <div class="lead" data-arrive>
+    <div class="lead">
       <h2>从屋顶到水下</h2>
       <p>地上两层，地下两层，再加一座屋顶花园。沿着平面图找房间，选一张照片走进去。</p>
     </div>
-    <div class="rooms" data-arrive>
+    <div class="rooms">
       <a class="room" href="house/index.html#upper/1"><figure>
           <img loading="lazy" src="media/site/bedroom.webp" alt="薄纱窗帘筛过早晨的阳光" width="1440" height="810">
           <figcaption><span>二楼　主卧</span><svg aria-hidden="true"><use href="#ne"/></svg></figcaption>
@@ -113,15 +116,15 @@
     </div>
   </section>
   <section id="life">
-    <div class="lead" data-arrive>
+    <div class="lead">
       <h2>来认识大家</h2>
       <p>早上，年糕会绕着草坪跑上一圈。下午，地下球室里传来一阵阵回球声。顺着琴声再往里走，就能找到栖雪。</p>
     </div>
-    <div class="people" data-arrive>
+    <div class="people">
       <a href="media/piano-motion.webp" class="piano"><img loading="lazy" src="media/site/listening.webp" width="1600" height="900" alt="栖雪在琴房演奏，点击查看琴房动图"></a>
       <div class="game">
-        <h3>今晚，换你发球。</h3>
-        <p>在 Windows 试玩版里，按 <kbd>Shift</kbd> + <kbd>6</kbd> 到球室，按 <kbd>N</kbd> 上场、<kbd>J</kbd> 发球。</p>
+        <h3>下一段，你来弹。</h3>
+        <p>在 Windows 试玩版里，按 <span class="keys"><kbd>Shift</kbd> + <kbd>2</kbd></span> 到琴房。按 <kbd>Enter</kbd> 接手钢琴，再按一次交还给栖雪。</p>
         <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/README.md">实机画面和操作指南<svg aria-hidden="true"><use href="#ne"/></svg></a>
       </div>
       <div class="movies">
@@ -142,18 +145,18 @@
     </div>
   </section>
   <section id="open" class="open">
-    <div data-arrive>
+    <div>
       <h2>打开整座别墅</h2>
-      <p>在 Unreal Engine 5.9 里，让午后的阳光照上餐桌。也可以先生成厨房动画 kitchen-tea.glb，用 Blender 打开，停在第 4.1 秒，看看阿木的指尖离壶柄还有多远。</p>
+      <p>在 Unreal Engine 5.9 里，让午后的阳光照上餐桌。或者用 Blender 打开厨房动画，在第 4.1 秒暂停，看看阿木的指尖离壶柄还有多远。</p>
     </div>
-    <div class="links" data-arrive>
+    <div class="links">
       <a href="https://github.com/Mosi-AI/MirrorLife/tree/main/Unreal">UE 5.9 工程与源码<svg aria-hidden="true"><use href="#ne"/></svg></a>
       <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets">Hugging Face 资产库<svg aria-hidden="true"><use href="#ne"/></svg></a>
       <a href="https://github.com/Mosi-AI/MirrorLife#quick-start">试做厨房动作<svg aria-hidden="true"><use href="#ne"/></svg></a>
     </div>
   </section>
   <section id="future">
-    <div class="lead" data-arrive>
+    <div class="lead">
       <h2>从一个家，到一座城</h2>
       <p>MirrorLife 是一个开源虚拟世界平台。我们从这栋别墅开始，下一位邻居、下一条街道，等你来创造。</p>
     </div>
@@ -168,6 +171,7 @@
       <a class="action" href="https://github.com/Mosi-AI/MirrorLife/blob/main/CONTRIBUTING.md">参与共建 <svg aria-hidden="true"><use href="#ne"/></svg></a>
     </div>
   </section>
+</article>
 </main>
 <footer>
   <a href="#top" aria-label="MirrorLife，回到顶部"><img src="media/mirrorlife-on-dark.png" alt="MirrorLife" width="610" height="104"></a>
