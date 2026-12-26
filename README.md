@@ -8,7 +8,7 @@
 <p align="center"><strong>和机器人住进同一个家</strong></p>
 
 <p align="center">
-  <a href="https://www.cvlab.site/mirrorlife/"><img width="78" height="32" src="docs/media/nav/home-visit-zh.svg" alt="在线试玩"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/playtest/MirrorLife-v0.1.0-Windows-x64.zip?download=true"><img width="78" height="32" src="docs/media/nav/home-windows-zh.svg" alt="下载游戏"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets"><img width="78" height="32" src="docs/media/nav/home-build-zh.svg" alt="开发资产"></a>
+  <a href="https://www.cvlab.site/mirrorlife/"><img width="78" height="32" src="docs/media/nav/home-visit-zh.svg?v=93c5692" alt="在线试玩"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/playtest/MirrorLife-v0.1.0-Windows-x64.zip?download=true"><img width="78" height="32" src="docs/media/nav/home-windows-zh.svg?v=93c5692" alt="下载游戏"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets"><img width="78" height="32" src="docs/media/nav/home-build-zh.svg?v=93c5692" alt="开发资产"></a>
 </p>
 
 [![栖雪、年糕和家里的机器人拍了一张全家福。点图观看中文正片《再挤一挤》。](docs/media/site/family.webp)](https://mosi-ai.github.io/MirrorLife/)

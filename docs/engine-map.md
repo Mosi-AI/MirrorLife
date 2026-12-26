@@ -23,9 +23,10 @@
 ```sh
 python tools/editor/world_edits.py plan --world Unreal/Content/QilanData/world.json --preset setting --match EmberFork --rows
 python tools/editor/world_edits.py apply --world Unreal/Content/QilanData/world.json --patch tools/editor/fork.json --paired Unreal/Saved/MirrorLife/Worlds/Fork1
+python tools/editor/verify_contacts.py --world Unreal/Content/QilanData/world.json --patch tools/editor/fork.json --paired Unreal/Saved/MirrorLife/Worlds/Fork1
 ```
 
-`Fork1` 需要是新目录。补丁只改 `objects[26479]`，X 从 15.31409 米到 15.32409 米，偏航从 −3.4° 到 −0.4°。在 PowerShell 中核对这次改动。
+`Fork1` 需要是新目录。补丁只改 `objects[26479]`，X 从 15.31409 米到 15.32409 米，偏航从 −3.4° 到 −0.4°。最后一条命令按补丁重算并检查导出的两个文件，核对餐叉的 144 个碰撞顶点及范围外的字节。还可在 PowerShell 中列出改动的物件。
 
 ```powershell
 @'

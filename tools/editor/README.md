@@ -32,6 +32,7 @@ Output Log 会打印 `-MLWorld=…`。将完整参数传给本地开发版，配
 
 ```sh
 python tools/editor/world_edits.py apply --world Unreal/Content/QilanData/world.json --patch tools/editor/fork.json --paired Unreal/Saved/MirrorLife/Worlds/Fork1
+python tools/editor/verify_contacts.py --world Unreal/Content/QilanData/world.json --patch tools/editor/fork.json --paired Unreal/Saved/MirrorLife/Worlds/Fork1
 ```
 
 启动参数为 `-MLWorld=Fork1 -QView=Basilico`。若用编译好的编辑器启动游戏，可按下面的 PowerShell 示例运行。先将环境变量 `UE_ROOT` 指向包含 `Engine` 的安装目录。

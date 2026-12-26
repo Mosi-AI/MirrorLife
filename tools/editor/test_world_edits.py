@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 from static_contacts import _verify_segments, prepare
+from verify_contacts import check_export, verify
 from world_edits import World, add_filters, load_json, mesh_path, write_new
 
 
@@ -40,6 +41,20 @@ class Edits(unittest.TestCase):
         write_new(self.src, self.data)
         self.world = World(self.src)
         self.op = self.world.operation(0, [1532, 992, 818.47], [0, -0.4, 0], [1, 1, 1])
+
+    def test_exact_pair_and_mismatches(self):
+        path = self.src.with_name("rigid.bin")
+        body = b"synthetic geometry"
+        path.write_bytes(body)
+        check_export(self.src.parent, self.data, body)
+        with self.assertRaisesRegex(ValueError, "world.json"):
+            check_export(self.src.parent, {}, body)
+        with self.assertRaisesRegex(ValueError, "rigid.bin"):
+            check_export(self.src.parent, self.data, body[:-1] + b"!")
+        with self.assertRaisesRegex(ValueError, "rigid.bin"):
+            check_export(self.src.parent, self.data, body + b"!")
+        with self.assertRaisesRegex(ValueError, "--paired"):
+            verify(self.src, self.src)
 
     def test_roundtrip_and_exclusive_output(self):
         original = self.src.read_bytes()

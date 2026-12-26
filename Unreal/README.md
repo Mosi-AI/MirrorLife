@@ -43,6 +43,7 @@ if ($LASTEXITCODE) { throw "QilanEditor build failed" }
 
 ```powershell
 python tools/editor/world_edits.py apply --world Unreal/Content/QilanData/world.json --patch tools/editor/fork.json --paired Unreal/Saved/MirrorLife/Worlds/Fork1
+python tools/editor/verify_contacts.py --world Unreal/Content/QilanData/world.json --patch tools/editor/fork.json --paired Unreal/Saved/MirrorLife/Worlds/Fork1
 & "$env:UE_ROOT\Engine\Binaries\Win64\UnrealEditor.exe" "$PWD\Unreal\Qilan.uproject" -game -MLWorld=Fork1 -QView=Basilico -log
 ```
 
@@ -69,5 +70,7 @@ python tools/unreal.py --authoring --verify
 ```
 
 脚本编译、烘焙、归档并检查资源清单。默认打包当前 `Content/`。要把本地试摆做进游戏，先在独立工程副本中把经验证的 `world.json` 和 `rigid.bin` **一起**放到 `Content/QilanData/`，从该副本预检并打包。清单校验会识别这两份改动。保留干净副本即可恢复基线。
+
+打包时，UE 会收录 `Content/` 下 `QilanData`、`RoomKit`、`RobotLife` 和 `Programs` 中的额外文件。脚本会列出清单外文件。确认全部是要分发的新增内容后，可加 `-IncludeExtraFiles`。建议用干净的工程副本发布。
 
 内存紧张时可在打包命令末尾加 `-Jobs 1 -ConserveMemory`。打开输出目录下的 `Windows/Qilan.exe`，保留同目录的引擎、资源和 `MirrorLife-Notices/` 声明。发布前还需在目标电脑实测，并核对[项目与引擎的分发条款](NOTICE.md)。

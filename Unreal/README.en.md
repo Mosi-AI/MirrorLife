@@ -45,6 +45,7 @@ Check piano, rally and screening-room audio in a native Win64 game. The editor, 
 
 ```powershell
 python tools/editor/world_edits.py apply --world Unreal/Content/QilanData/world.json --patch tools/editor/fork.json --paired Unreal/Saved/MirrorLife/Worlds/Fork1
+python tools/editor/verify_contacts.py --world Unreal/Content/QilanData/world.json --patch tools/editor/fork.json --paired Unreal/Saved/MirrorLife/Worlds/Fork1
 & "$env:UE_ROOT\Engine\Binaries\Win64\UnrealEditor.exe" "$PWD\Unreal\Qilan.uproject" -game -MLWorld=Fork1 -QView=Basilico -log
 ```
 
@@ -71,5 +72,7 @@ Close the editor and choose a new output directory outside `Unreal/`.
 ```
 
 The script builds, cooks, archives and checks required asset names. It packages the current `Content/`. To include a tested layout change, use a separate project copy and replace **both** `world.json` and `rigid.bin` under `Content/QilanData/` with the verified pair. Run preflight and package that copy. The original manifest will flag these edits. Keep a clean checkout to restore the baseline.
+
+Package a clean checkout. UE stages additional files under `Content/QilanData`, `RoomKit`, `RobotLife` and `Programs`. The script lists unindexed files. If all listed additions are intended for distribution, append `-IncludeExtraFiles`.
 
 For a memory-constrained build, append `-Jobs 1 -ConserveMemory`. Launch `Windows/Qilan.exe` with its engine, assets and `MirrorLife-Notices/` folder in place. Before distributing, test on the target PC and check the [project and engine license terms](NOTICE.md).

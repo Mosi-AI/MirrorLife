@@ -34,4 +34,5 @@ __pycache__/
 /Unreal/*.dmp
 /Unreal/*.pdb
 /source-assets/
+/packs/
 /ClubTower.obj

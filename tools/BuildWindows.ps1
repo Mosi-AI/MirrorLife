@@ -6,7 +6,8 @@ param(
     [string] $EngineRoot = $env:UE_ROOT,
     [string] $ArchiveDir,
     [ValidateRange(1,128)] [int] $Jobs = 4,
-    [switch] $ConserveMemory
+    [switch] $ConserveMemory,
+    [switch] $IncludeExtraFiles
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -81,6 +82,26 @@ Write-Output ("Checked {0} UFS paths and the expected map and module settings." 
 # Only copy named notices. Do not ship a user's working tree or local changes by accident.
 $repo = Split-Path -Parent $PSScriptRoot
 $index = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'unreal-assets.json') -Encoding UTF8 -Raw | ConvertFrom-Json
+# UE includes every file under these four directories. Report any additions before a public build.
+$known = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+foreach ($package in $index.packages) {
+    foreach ($item in $package.files) { [void]$known.Add($item.path) }
+}
+$extras = @(
+    foreach ($folder in @('QilanData','RoomKit','RobotLife','Programs')) {
+        $root = Join-Path $site "Content/$folder"
+        foreach ($file in Get-ChildItem -LiteralPath $root -Recurse -File -Force) {
+            $relative = $file.FullName.Substring($site.TrimEnd('\').Length + 1).Replace('\','/')
+            if (!$known.Contains($relative)) { $relative }
+        }
+    }
+)
+if ($extras.Count) {
+    Write-Warning ("Additional UFS files that UE may include: " + ($extras -join ', '))
+    if ($Build -and !$IncludeExtraFiles) {
+        throw 'Review these files before packaging. Use -IncludeExtraFiles only for intended additions.'
+    }
+}
 $notices = [ordered]@{}
 foreach ($key in @('LICENSE','NOTICE')) {
     $notices[$key] = Join-Path $repo $key

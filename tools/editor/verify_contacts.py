@@ -18,22 +18,42 @@ def local(x, y, row):
             -dx * math.sin(yaw) + dy * math.cos(yaw))
 
 
-def test_all(source):
+def check_export(folder, expected, data):
+    """Compare the actual export with the patch, including non-placement fields."""
+    if load_json((folder / "world.json").read_bytes()) != expected:
+        raise ValueError("Exported world.json does not match the patch")
+    contact = folder / "rigid.bin"
+    if contact.stat().st_size != len(data) or contact.read_bytes() != data:
+        raise ValueError("Exported rigid.bin does not match the patch")
+
+
+def verify(source, patch_file=None, paired=None):
     world = World(source)
-    operations = []
-    for i in range(len(world.objects)):
-        if world.editable(i):
-            (x, y, z), (_, yaw, _), scale = world.pose(i)
-            operations.append(world.operation(i, (x + 1, y, z), (0, yaw + 3, 0), scale))
-    updated, after = prepare(world, world.patch(operations))
+    if (patch_file is None) != (paired is None):
+        raise ValueError("Supply --patch and --paired together")
+    if paired is None:
+        operations = []
+        for i in range(len(world.objects)):
+            if world.editable(i):
+                (x, y, z), (_, yaw, _), scale = world.pose(i)
+                operations.append(world.operation(i, (x + 1, y, z), (0, yaw + 3, 0), scale))
+        patch = world.patch(operations)
+    else:
+        patch = load_json(patch_file.read_bytes())
+    updated, after = prepare(world, patch)
+    operations = patch["operations"]
+    if paired is not None:
+        check_export(paired, updated, after)
     original = world.path.with_name("rigid.bin").read_bytes()
     index = load_json(Path(__file__).with_name("contact_map.json").read_bytes())
-    if {str(op["row"]) for op in operations} != set(index["placements"]):
+    selected = {str(op["row"]) for op in operations}
+    if paired is None and selected != set(index["placements"]):
         raise ValueError("This revision does not contain the complete set of mapped placements")
     chunks = _blocks(original, index["chunks"])
     ranges, vertices, triangles = [], 0, 0
     worst = 0.0
-    for key, binding in index["placements"].items():
+    for key in sorted(selected):
+        binding = index["placements"][key]
         i = int(key)
         for chunk, vertex, count, _, faces in binding["segments"]:
             start = chunks[chunk][0] + vertex * 12
@@ -62,4 +82,10 @@ def test_all(source):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--world", type=Path, required=True)
-    test_all(parser.parse_args().world)
+    parser.add_argument("--patch", type=Path, help="Patch that produced the paired export")
+    parser.add_argument("--paired", type=Path, help="Check an exported world.json and rigid.bin together")
+    args = parser.parse_args()
+    try:
+        verify(args.world, args.patch, args.paired)
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        parser.error(str(exc))
