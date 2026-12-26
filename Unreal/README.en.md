@@ -58,7 +58,7 @@ python tools/editor/verify_contacts.py --world Unreal/Content/QilanData/world.js
 & "$env:UE_ROOT\Engine\Binaries\Win64\UnrealEditor.exe" "$PWD\Unreal\Qilan.uproject" -game -MLWorld=Fork1 -QView=Basilico -log
 ```
 
-Use a new directory name and match both occurrences of `Fork1`. Look for `MIRRORLIFE_WORLD Fork1` and `QILAN_READY Basilico` in the log. Missing files fall back to the default home. Remove `-MLWorld=Fork1` to compare with the original. This switch works only in local, non-streaming development runs. Shipping ignores it.
+Use a fresh output directory for each edit. The last directory name in both `--paired` paths must match the `-MLWorld` value. All three use `Fork1` here. Look for `MIRRORLIFE_WORLD Fork1` and `QILAN_READY Basilico` in the log. Missing files fall back to the default home. Remove `-MLWorld=Fork1` to compare with the original. This switch works only in local, non-streaming development runs. Shipping ignores it.
 
 ### Optional · Import one source mesh
 
@@ -84,4 +84,4 @@ The script builds, cooks, archives and checks required asset names. It packages 
 
 Package a clean checkout. UE stages additional files under `Content/QilanData`, `RoomKit`, `RobotLife` and `Programs`. The script lists unindexed files. If all listed additions are intended for distribution, append `-IncludeExtraFiles`.
 
-For a memory-constrained build, append `-Jobs 1 -ConserveMemory`. Launch `Windows/Qilan.exe` with its engine, assets and `MirrorLife-Notices/` folder in place. Before distributing, test on the target PC and check the [project and engine license terms](NOTICE.md).
+For a memory-constrained build, append `-Jobs 1 -ConserveMemory`. Run your build with `Windows/Qilan.exe` and keep the engine, assets and `MirrorLife-Notices/` folder alongside it. Add `-noraytracing -QilanBudgetLight` for compatibility mode. Before distributing, test on the target PC and check the [project and engine license terms](NOTICE.md).

@@ -56,7 +56,7 @@ python tools/editor/verify_contacts.py --world Unreal/Content/QilanData/world.js
 & "$env:UE_ROOT\Engine\Binaries\Win64\UnrealEditor.exe" "$PWD\Unreal\Qilan.uproject" -game -MLWorld=Fork1 -QView=Basilico -log
 ```
 
-使用新目录名，命令中的两处 `Fork1` 要一致。确认日志含 `MIRRORLIFE_WORLD Fork1` 和 `QILAN_READY Basilico`。缺文件时会退回默认住宅。去掉 `-MLWorld=Fork1` 再启动即可对照原件。这个选项仅供本地非 Shipping、非串流运行。
+每次试改都用新目录。两条 `--paired` 路径的末级目录名和 `-MLWorld` 的值都要一致，示例中均为 `Fork1`。确认日志含 `MIRRORLIFE_WORLD Fork1` 和 `QILAN_READY Basilico`。缺文件时会退回默认住宅。去掉 `-MLWorld=Fork1` 再启动即可对照原件。这个选项仅供本地非 Shipping、非串流运行。
 
 ### 可选 · 单独导入一个网格
 
@@ -82,4 +82,4 @@ python tools/unreal.py --authoring --verify
 
 打包时，UE 会收录 `Content/` 下 `QilanData`、`RoomKit`、`RobotLife` 和 `Programs` 中的额外文件。脚本会列出清单外文件。确认全部是要分发的新增内容后，可加 `-IncludeExtraFiles`。建议用干净的工程副本发布。
 
-内存紧张时可在打包命令末尾加 `-Jobs 1 -ConserveMemory`。打开输出目录下的 `Windows/Qilan.exe`，保留同目录的引擎、资源和 `MirrorLife-Notices/` 声明。发布前还需在目标电脑实测，并核对[项目与引擎的分发条款](NOTICE.md)。
+内存紧张时可在打包命令末尾加 `-Jobs 1 -ConserveMemory`。自己打包后运行 `Windows/Qilan.exe`，保留同目录的引擎、资源和 `MirrorLife-Notices/` 声明。需要兼容模式时，启动参数加 `-noraytracing -QilanBudgetLight`。发布前还需在目标电脑实测，并核对[项目与引擎的分发条款](NOTICE.md)。
