@@ -25,7 +25,7 @@ Extract the ZIP into a new folder and open `MirrorLife.exe`. If the main menu is
 
 ### Open the whole home
 
-The [UE 5.9 project](Unreal/README.en.md) includes C++ for the home, robots and interactions. Clone this repository and run `python tools/unreal.py` to install 6.26 GB of matching assets. Build the editor and press **Play**.
+The [UE 5.9 project](Unreal/README.en.md) includes C++ for the home, robots and interactions. Clone this repository and run `python tools/unreal.py` to install 6.26 GB of matching assets. Build `QilanEditor` and open `Unreal/Qilan.uproject`. The `Entry` map opens empty. Press **Play** to load the villa.
 
 For a first change, move a rooftop fork one centimeter and check that its collision moves with it. The [engine map](docs/engine-map.md) includes a task you can hand to a coding assistant.
 

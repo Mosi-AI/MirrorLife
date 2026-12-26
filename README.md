@@ -25,7 +25,7 @@ MirrorLife 是一座可以走进去的 3D 别墅。年糕跑来接你，阿木�
 
 ### 打开整座别墅
 
-[UE 5.9 工程](Unreal/README.md)包含住宅、机器人和交互系统的 C++ 源码。克隆仓库，运行 `python tools/unreal.py` 下载 6.26 GB 配套资产。编译后在编辑器按 **Play** 进屋。
+[UE 5.9 工程](Unreal/README.md)包含住宅、机器人和交互系统的 C++ 源码。克隆仓库，运行 `python tools/unreal.py` 下载 6.26 GB 配套资产。编译 `QilanEditor`，打开 `Unreal/Qilan.uproject`。初始关卡 `Entry` 是空的，按 **Play** 后才会载入别墅。
 
 第一次改场景，可以试试把天台餐叉挪动一厘米，看看碰撞有没有跟着走。[工程地图](docs/engine-map.md)里有可以直接交给 AI 助手的任务。
 
