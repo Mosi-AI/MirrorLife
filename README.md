@@ -8,7 +8,7 @@
 <p align="center"><strong>A Living World for Humans and Robots.</strong><br>人类与机器人共同生活、学习和演化的世界</p>
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md" lang="en">English</a></p>
 
-<p align="center"><a href="https://huggingface.co/datasets/umiskky/RobotLife-Assets">3D 开发资产</a> · <a href="#quick-start">运行代码示例</a> · <a href="NOTICE">署名与许可</a></p>
+<p align="center"><a href="https://huggingface.co/datasets/umiskky/RobotLife-Assets/resolve/main/playtest/MirrorLife-v0.1.0-Windows-x64.zip?download=true"><strong>免费下载 Windows 试玩版 · 7.47 GB</strong></a> · <a href="https://github.com/Mosi-AI/MirrorLife/releases/tag/v0.1.0-beta.1">安装与操作</a> · <a href="https://huggingface.co/datasets/umiskky/RobotLife-Assets">3D 开发资产</a> · <a href="#quick-start">运行代码示例</a> · <a href="NOTICE">署名与许可</a></p>
 
 <p align="center">
   <a href="docs/media/residence.mp4"><img src="https://github.com/user-attachments/assets/2ce4fe18-28fe-467a-9709-e0ba6f2b7159" width="23%" height="68" alt="项目预告"></a>
@@ -113,7 +113,19 @@
 
 ## 🚀 快速体验 <sub>Getting Started</sub>
 
+### 在 Windows 上逛完整别墅
+
+**[下载 Windows x64 免费测试版 · 7.47 GB](https://huggingface.co/datasets/umiskky/RobotLife-Assets/resolve/main/playtest/MirrorLife-v0.1.0-Windows-x64.zip?download=true)**　[版本说明与校验值](https://github.com/Mosi-AI/MirrorLife/releases/tag/v0.1.0-beta.1) · [使用条款](https://huggingface.co/datasets/umiskky/RobotLife-Assets/blob/main/playtest/TERMS.txt)
+
+完整解压 ZIP，双击 `MirrorLife.exe`。保留同级的 `Engine` 和 `Qilan` 目录。场景、声音与运行库随包提供，无需安装 UE 编辑器。建议预留 18 GB，使用支持 DX12 和 Shader Model 6 的显卡。
+
+从庭院推门进屋，按 `Esc` 打开别墅导览，或按 `Shift + 1–6` 拜访年糕、栖雪、阿木、芝麻、小满和球房里的来来与回回。按 `H` 查看操作。你可以在琴房接手钢琴，去屋顶操控无人机，到地下球房上场试打。
+
+[![MirrorLife 中文主菜单和完整 3D 庭院，点击进入测试版说明](docs/media/windows-villa.png)](https://github.com/Mosi-AI/MirrorLife/releases/tag/v0.1.0-beta.1)
+
 ### 让阿木在厨房里动起来
+
+只需要开发示例，可[单独下载 SDK · 148 KB](https://github.com/Mosi-AI/MirrorLife/releases/download/v0.1.0-beta.1/MirrorLife-v0.1.0-SDK.zip)，解压后在 SDK 根目录运行下方命令。
 
 安装 Python 3.10 或更新版本，在仓库根目录运行以下命令。示例只使用标准库，约需下载 106 MiB。把生成的 `kitchen.glb` 导入 Blender，切到场景相机并播放时间轴，就能看到阿木在灶台前伸手握壶。
 

@@ -8,7 +8,7 @@
 <p align="center"><strong>A Living World for Humans and Robots.</strong></p>
 <p align="center"><a href="README.md" lang="zh-CN">简体中文</a> · <strong>English</strong></p>
 
-<p align="center"><a href="https://huggingface.co/datasets/umiskky/RobotLife-Assets">3D assets</a> · <a href="#quick-start">Run the examples</a> · <a href="NOTICE">Credits and licenses</a></p>
+<p align="center"><a href="https://huggingface.co/datasets/umiskky/RobotLife-Assets/resolve/main/playtest/MirrorLife-v0.1.0-Windows-x64.zip?download=true"><strong>Free Windows playtest · 7.47 GB</strong></a> · <a href="https://github.com/Mosi-AI/MirrorLife/releases/tag/v0.1.0-beta.1">Setup & controls</a> · <a href="https://huggingface.co/datasets/umiskky/RobotLife-Assets">3D assets</a> · <a href="#quick-start">Run the examples</a> · <a href="NOTICE">Credits and licenses</a></p>
 
 <p align="center">
   <a href="docs/media/residence.mp4"><img src="https://github.com/user-attachments/assets/1641b128-d9b2-4e92-aca4-876dbbdac9ad" width="23%" height="68" alt="Trailer"></a>
@@ -113,7 +113,19 @@ We want people to demonstrate steady wrist movements with motion capture and for
 
 ## 🚀 Getting Started
 
+### Explore the complete villa on Windows
+
+**[Download the free Windows x64 playtest · 7.47 GB](https://huggingface.co/datasets/umiskky/RobotLife-Assets/resolve/main/playtest/MirrorLife-v0.1.0-Windows-x64.zip?download=true)** · [Build notes and SHA-256](https://github.com/Mosi-AI/MirrorLife/releases/tag/v0.1.0-beta.1) · [Terms](https://huggingface.co/datasets/umiskky/RobotLife-Assets/blob/main/playtest/TERMS.txt)
+
+Extract the entire ZIP. Run `MirrorLife.exe` with the `Engine` and `Qilan` folders beside it. The rooms, audio and runtime are included. Allow 18 GB free and use a GPU supporting DX12 and Shader Model 6. No Unreal Editor installation is required.
+
+Start in the garden. Press `Esc` for the villa directory, `H` for controls, or `Shift + 1–6` to visit the residents. Take a turn at the piano, pilot a drone from the roof or join a table-tennis match downstairs. Press `L` in the menu to switch languages.
+
+[![The Windows main menu over the live 3D courtyard](docs/media/windows-villa.png)](https://github.com/Mosi-AI/MirrorLife/releases/tag/v0.1.0-beta.1)
+
 ### Bring Amu into the kitchen
+
+[Download the standalone SDK · 148 KB](https://github.com/Mosi-AI/MirrorLife/releases/download/v0.1.0-beta.1/MirrorLife-v0.1.0-SDK.zip) to try the examples without the full repository. Run the commands below from the extracted SDK folder.
 
 From the repository root, run the following commands with Python 3.10 or later. They use the standard library and download about 106 MiB. Import `kitchen.glb` into Blender, switch to the scene camera and play the timeline to see Amu reach for the kettle.
 
