@@ -2,9 +2,11 @@
 
 **想改布局，先建一张夏季全屋地图。想在游戏里看到改动，先试移一把餐叉。** 两条路径都用同一份源资产，生成的文件独立保存。
 
-从仓库根目录执行 `python tools/unreal.py`，按[工程说明](../../Unreal/README.md)编译编辑器目标，用 UE 5.9 打开 `Unreal/Qilan.uproject`。以下命令均从仓库根目录执行。命令行工具使用 Python 3.10 及以上版本，编辑器脚本使用 UE 内置 Python。
+从仓库根目录执行 `python tools/unreal.py` 获取工程资产。只想[移动一把餐叉](#移动一把餐叉)并校验摆放和碰撞，用 Python 3.10 及以上版本即可，无需安装 UE。以下命令均从仓库根目录执行。
 
 ## 打开全屋
+
+按[工程说明](../../Unreal/README.md)编译编辑器目标，用 UE 5.9 打开 `Unreal/Qilan.uproject`。编辑器脚本使用 UE 内置 Python。
 
 1. 保存手头的关卡并停止 Play 或 Simulate。在 **Tools → Execute Python Script…** 选择 `tools/editor/menu.py`，本次会话会出现 **Tools → MirrorLife**。
 2. 选 **New map · Full summer layout**，生成带室内陈设和庭院的夏季全屋。首次加载可能需要几分钟。内存紧张时可从 **Table setting** 或 **Kitchen** 开始。
@@ -28,9 +30,12 @@
 
 Output Log 会打印 `-MLWorld=…`。将完整参数传给本地开发版，配合 `-QView=Basilico` 在餐桌旁查看。补丁保存在 `Unreal/Saved/MirrorLifeDev`，匹配的 `world.json` 与 `rigid.bin` 保存在 `Unreal/Saved/MirrorLife/Worlds/<名称>`。省略参数即可回到原场景。此入口只面向本地开发版，在线串流和 Shipping 版本不接受它。
 
-也可跳过编辑器，在命令行生成同一组改动。每次使用新的目录名，已有结果不会被覆盖。
+**命令行做法**　先用 `--rows` 核对三把同名餐叉的位置。第 `26479` 号沿 +X 移动 1 厘米，X 从 `15.31409` 米变为 `15.32409` 米。绕 Z 轴增加 3 度偏航（正方向从 +X 转向 +Y），从 `-3.4` 度变为 `-0.4` 度。
+
+`fork.json` 填写最终的 `x_m`、`y_m`（米）和 `yaw_deg`（度）。高度 `z_m` 仅供核对。每次使用新的输出目录名，已有结果不会被覆盖。
 
 ```sh
+python tools/editor/world_edits.py plan --world Unreal/Content/QilanData/world.json --preset setting --match EmberFork --rows
 python tools/editor/world_edits.py apply --world Unreal/Content/QilanData/world.json --patch tools/editor/fork.json --paired Unreal/Saved/MirrorLife/Worlds/Fork1
 python tools/editor/verify_contacts.py --world Unreal/Content/QilanData/world.json --patch tools/editor/fork.json --paired Unreal/Saved/MirrorLife/Worlds/Fork1
 ```

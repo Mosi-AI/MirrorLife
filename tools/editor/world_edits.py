@@ -386,13 +386,19 @@ def describe(world, selection):
             f"Omitted: {selection.omissions}")
 
 
+def describe_row(world, index):
+    key, (x, y, z), yaw, _, _ = world.row(index)
+    return (f"{index:05d} {'EDIT' if world.editable(index) else 'REF':4s} {key} "
+            f"x_m={x} y_m={y} z_m={z} yaw_deg={yaw}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     plan = commands.add_parser("plan", help="inspect a subset without starting UE")
     plan.add_argument("--world", type=Path, required=True)
     plan.add_argument("--content", type=Path, help="uncooked Content folder, defaults to world.json's grandparent")
-    plan.add_argument("--rows", action="store_true", help="list selected object IDs")
+    plan.add_argument("--rows", action="store_true", help="list IDs, editability, meshes, positions (m) and yaw (deg)")
     add_filters(plan)
     apply = commands.add_parser("apply", help="revalidate a patch and write a separate world.json")
     apply.add_argument("--world", type=Path, required=True)
@@ -408,7 +414,7 @@ def main():
             print(describe(world, selection))
             if args.rows:
                 for i in selection.rows:
-                    print(f"{i:05d} {'EDIT' if world.editable(i) else 'REF ':4s} {world.row(i)[0]}")
+                    print(describe_row(world, i))
         else:
             patch = load_json(args.patch.read_bytes())
             if args.paired:

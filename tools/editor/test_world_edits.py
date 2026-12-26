@@ -10,7 +10,7 @@ import unittest
 
 from static_contacts import _verify_segments, prepare
 from verify_contacts import check_export, verify
-from world_edits import World, add_filters, load_json, mesh_path, write_new
+from world_edits import World, add_filters, describe_row, load_json, mesh_path, write_new
 
 
 class Edits(unittest.TestCase):
@@ -128,6 +128,13 @@ class Edits(unittest.TestCase):
         self.assertEqual(self.world.pose(3), ((200, 300, 100), (0, 10, 180), (1, 1, 1)))
         with self.assertRaises(ValueError):
             mesh_path("../Other")
+
+    def test_row_positions_in_metres_and_yaw_in_degrees(self):
+        self.world.row(0)[1][0] = 15.31409
+        self.assertEqual(describe_row(self.world, 0),
+                         "00000 EDIT EmberFork x_m=15.31409 y_m=9.92 z_m=8.1847 yaw_deg=-3.4")
+        self.assertEqual(describe_row(self.world, 3),
+                         "00003 REF  RackTumbler x_m=2 y_m=3 z_m=1 yaw_deg=10")
 
     def test_filters_and_budgets(self):
         parser = argparse.ArgumentParser()
