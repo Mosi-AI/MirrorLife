@@ -8,7 +8,7 @@
 <p align="center"><strong>A home for people and robots</strong></p>
 
 <p align="center">
-  <a href="https://www.cvlab.site/mirrorlife/"><img width="78" height="32" src="docs/media/nav/home-visit-en.svg?v=93c5692" alt="Play online"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/playtest/MirrorLife-v0.1.0-Windows-x64.zip?download=true"><img width="78" height="32" src="docs/media/nav/home-windows-en.svg?v=93c5692" alt="Windows"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets"><img width="78" height="32" src="docs/media/nav/home-build-en.svg?v=93c5692" alt="3D assets"></a>
+  <a href="https://www.cvlab.site/mirrorlife/"><img width="78" height="32" src="docs/media/nav/home-visit-en.svg?v=93c5692" alt="Play online"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/README.md" title="Windows x64 · 7.47 GB · Download and controls"><img width="78" height="32" src="docs/media/nav/home-windows-en.svg?v=93c5692" alt="Windows"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets"><img width="78" height="32" src="docs/media/nav/home-build-en.svg?v=93c5692" alt="3D assets"></a>
 </p>
 
 [![Qixue and the robots gather for a family portrait. Click to play the full film with English and Chinese subtitles.](docs/media/site/family.webp)](https://mosi-ai.github.io/MirrorLife/)
@@ -50,7 +50,7 @@ To edit a motion yourself, see the [standalone examples](docs/development.en.md)
 
 ### What would you try?
 
-Someone is napping. Where should the cleaning robot start? Suggest a household task in Issues or contribute a solution with a way to test it.
+Someone is napping. Where should the cleaning robot start? Suggest a household task in [Issues](https://github.com/Mosi-AI/MirrorLife/issues) or contribute a solution with a way to test it.
 
 Our original code and assets are available for commercial use. Please credit **MirrorLife · Mosi-AI**.
 

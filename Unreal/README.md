@@ -6,9 +6,18 @@
 
 ## 1. 获取资产并预检
 
-在仓库根目录打开 PowerShell。将 `UE_ROOT` 环境变量设为含有 `Engine` 子目录的 UE 安装目录。以下各步确认成功后再继续。
+首次使用时，安装 Git，在准备存放工程的目录打开 PowerShell。已有仓库可直接进入根目录。
 
 ```powershell
+git clone https://github.com/Mosi-AI/MirrorLife.git
+Set-Location MirrorLife
+```
+
+下面用 Epic Games 的常见安装位置举例。按实际路径修改第一行，`UE_ROOT` 应指向包含 `Engine` 的目录。在同一窗口中逐条运行，遇到错误先停下检查。
+
+```powershell
+$env:UE_ROOT = "$env:ProgramFiles\Epic Games\UE_5.9"
+if (!(Test-Path "$env:UE_ROOT\Engine\Build\BatchFiles\Build.bat")) { throw "Check UE_ROOT" }
 python tools/unreal.py --list
 python tools/unreal.py
 python tools/unreal.py --verify

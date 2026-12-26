@@ -6,9 +6,18 @@
 
 ## 1. Install assets and check the project
 
-Open PowerShell at the repository root. Set `UE_ROOT` to the UE installation directory that contains `Engine`. Check each step before continuing.
+If this is your first visit, install Git and open PowerShell in a folder where you want to keep the project. Skip this block if you are already at the repository root.
 
 ```powershell
+git clone https://github.com/Mosi-AI/MirrorLife.git
+Set-Location MirrorLife
+```
+
+Set `UE_ROOT` to the folder containing `Engine`. Replace the example path below with your installation path. Use the same PowerShell session and check each step before continuing.
+
+```powershell
+$env:UE_ROOT = "$env:ProgramFiles\Epic Games\UE_5.9"
+if (!(Test-Path "$env:UE_ROOT\Engine\Build\BatchFiles\Build.bat")) { throw "Check UE_ROOT" }
 python tools/unreal.py --list
 python tools/unreal.py
 python tools/unreal.py --verify
