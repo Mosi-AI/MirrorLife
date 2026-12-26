@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e759437c-00e2-4019-a9a3-f561168ef5bc">
-    <img src="https://github.com/user-attachments/assets/33b016f4-d9b7-4dd8-98af-76f5c37e074b" width="345" alt="MirrorLife">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/mirrorlife-on-dark.png">
+    <img src="docs/media/mirrorlife.png" width="345" alt="MirrorLife">
   </picture>
 </p>
 
