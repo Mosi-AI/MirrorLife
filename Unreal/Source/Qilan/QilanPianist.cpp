@@ -57,6 +57,22 @@ bool FQilanPianist::Load(AActor* Site,const FTransform& Piano,int32 DurationMs)
         Triangles+=Indices/3;
     }
     if(Reader.Tell()!=Reader.TotalSize())return false;
+    // The skin samples contain the inverse bind transform. Measure each
+    // arm and finger segment near its own vertices, in bind space.
+    double Influence[Bones]{};
+    for(FVector& Center:SkinCenters)Center=FVector::ZeroVector;
+    for(const auto& V:Surface[2].Vertices)
+    {
+        const FVector P(V.Pos[0],V.Pos[1],V.Pos[2]);
+        for(int32 K=0;K<4 && V.Weight[K];++K)
+        {
+            const int32 J=V.Bone[K];
+            SkinCenters[J]+=P*double(V.Weight[K]);
+            Influence[J]+=double(V.Weight[K]);
+        }
+    }
+    for(int32 J=0;J<Bones;++J)
+        if(Influence[J]>0.)SkinCenters[J]/=Influence[J];
     auto* Paint=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Qilan/Masters/M_berrypress.M_berrypress"));
     if(!Paint)Paint=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Qilan/Materials/MI_BerryPress.MI_BerryPress"));
     if(!Paint)return false;
@@ -117,7 +133,19 @@ void FQilanPianist::Pose(int32 Millis,bool Initial)
             const auto* T=Sample.Translation;
             return FTransform(FQuat(Q[0],Q[1],Q[2],Q[3]).GetNormalized(),.01*FVector(T[0],T[1],T[2]));
         };
-        Local[J].Blend(Read(Motion[Frame*Bones+J]),Read(Motion[(Frame+1)*Bones+J]),Alpha);
+        const FTransform A=Read(Motion[Frame*Bones+J]);
+        const FTransform B=Read(Motion[(Frame+1)*Bones+J]);
+        Local[J].Blend(A,B,Alpha);
+        // Blending baked translations around the piano origin can throw a
+        // fingertip far off the keyboard between two valid 50 Hz samples.
+        // Keep each segment rigid and interpolate its weighted center.
+        // Joints 0 and 1 also drive rigid parts. Keep their exact motion.
+        if(J>=2 && Alpha>0. && Alpha<1.)
+        {
+            const FVector& C=SkinCenters[J];
+            const FVector Target=FMath::Lerp(A.TransformPosition(C),B.TransformPosition(C),Alpha);
+            Local[J].SetTranslation(Target-Local[J].TransformVectorNoScale(C));
+        }
     }
     for(int32 Part=Initial?0:1;Part<3;++Part)
     {

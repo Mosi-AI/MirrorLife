@@ -33,6 +33,7 @@ private:
     static constexpr int32 Bones=38, Rate=50;
     FTransform Anchor=FTransform::Identity;
     TArray<FSample> Motion;
+    FVector SkinCenters[Bones];
     FSurface Surface[3];
     TArray<FVector> Points,Normals;
     TArray<FVector2D> UV;
