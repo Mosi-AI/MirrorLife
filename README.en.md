@@ -23,6 +23,12 @@ Join the browser queue for a ten-minute visit. For offline play, download the 7.
 
 Extract the entire folder and launch `MirrorLife.exe`. Press `L` for English and `Enter` to start. Use `Shift + 3` to visit the kitchen, then `N` to take a sip when the tea is ready. Some characters look different in the film.
 
+### Open the whole home
+
+The [UE 5.9 project](Unreal/README.en.md) includes C++ for the home, robots and interactions. Clone this repository and run `python tools/unreal.py` to install 6.26 GB of matching assets. Build the editor and press **Play**.
+
+For a first change, move a rooftop fork one centimeter and check that its collision moves with it. The [engine map](docs/engine-map.md) includes a task you can hand to a coding assistant.
+
 <a id="quick-start"></a>
 
 ### Replay Amu’s reach
@@ -40,7 +46,7 @@ Import `kitchen-tea.glb` into Blender. Pause at **4.1 seconds** and look at the 
 
 *Footage from the villa. The development example uses a different robot design.*
 
-The [development guide](docs/development.en.md) covers motion editing, C++ examples, AI assistants and the status of the Unreal project. The four public scenes are static exports. Verification of the complete editable project is underway.
+To edit a motion yourself, see the [standalone examples](docs/development.en.md).
 
 ### What would you try?
 

@@ -16,3 +16,22 @@ __pycache__/
 .pytest_cache/
 .vs/
 .DS_Store
+
+# Local Unreal downloads, generated projects and build results
+/Unreal/Binaries/
+/Unreal/Content/
+/Unreal/DerivedDataCache/
+/Unreal/Intermediate/
+/Unreal/Saved/
+/Unreal/ThirdParty/
+/Unreal/.mirrorlife/
+/Unreal/.idea/
+/Unreal/.vscode/
+/Unreal/*.sln*
+/Unreal/*.vcxproj*
+/Unreal/*.code-workspace
+/Unreal/*.opensdf
+/Unreal/*.dmp
+/Unreal/*.pdb
+/source-assets/
+/ClubTower.obj

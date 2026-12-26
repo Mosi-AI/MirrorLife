@@ -10,7 +10,8 @@ You can inspect the home, edit a motion and verify a rally without Unreal Engine
 | --- | --- |
 | [Windows Beta 1](https://github.com/Mosi-AI/MirrorLife/releases/tag/v0.1.0-beta.1) | 7.47 GB ZIP for offline play. The full villa is packaged for the game |
 | [Standalone SDK](https://github.com/Mosi-AI/MirrorLife/releases/download/v0.1.0-beta.1/MirrorLife-v0.1.0-SDK.zip) | 148 KB of independent Python and C++ examples for data v0.1.1. Clone the repository for AI workflows |
-| Unreal Engine 5.9 | The complete editable project is being verified. The SDK builds the examples only |
+| [Unreal Engine 5.9 and C++](../Unreal/README.en.md) | v0.2.0, 6.26 GB of matching assets for rooms, garden, materials, in-game robots, motion and the development pianist. Edit lighting, weather and physics in source |
+| Source geometry | Optional 1.11 GB with `python tools/unreal.py --authoring`. Includes 2,765 meshes, layout, materials and contact data for individual OBJ export or UE import |
 | Static GLBs | [Exterior and garden](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/v0.1.1/scenes/residence.glb?download=true) 321.1 MB, [kitchen](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/v0.1.1/scenes/kitchen.glb?download=true) 71.5 MB, [music room](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/v0.1.1/scenes/recital.glb?download=true) 38.5 MB, [table tennis](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/v0.1.1/scenes/table_tennis.glb?download=true) 20.7 MB. These scenes overlap and omit areas of the interior |
 | Objects and materials | 25 props and 88 PBR material sets. Use `--pack usd` for 29 OpenUSD scenes and objects with 264 maps. Keep the relative paths to `materials/maps/` |
 | Robots and people | `--pack residents` includes five development robot designs and six 60 Hz simulation clips. The pianist entry provides placement and camera data. The film character source files are separate |

@@ -1,0 +1,111 @@
+{
+ "schema": 1,
+ "engine": "5.9",
+ "dataset": "umiskky/MirrorLife-Assets",
+ "revision": "28da5e172e2b89796a8a328fc28351e650c49b3e",
+ "packages": [
+  {
+   "id": "authoring",
+   "path": "unreal/v0.2.0/authoring.zip",
+   "bytes": 1111835285,
+   "sha256": "ddb0bafe5c73618b141570c70ae466916ffd428d31b0ed2a35327e2c1afe9d9a",
+   "files": [
+    {
+     "path": "Authoring/README.md",
+     "sha256": "3a6f59971e1fad52566db53bd0e4850f0c3574fccacc8dd21f19e16ffc6c42e7",
+     "bytes": 5037
+    },
+    {
+     "path": "Authoring/contact.bin",
+     "sha256": "6affd89cb7c794a1d17c4005284e636fd4ff209280a741d35469ab6811b21968",
+     "bytes": 328031472
+    },
+    {
+     "path": "Authoring/geometry.bin",
+     "sha256": "5674aa9668e6ef54243abb6544cea154137b5658b4a2d78257438885ce8b17f7",
+     "bytes": 2104791524
+    },
+    {
+     "path": "Authoring/layout.json",
+     "sha256": "415bbbba0fabce0170f8fad028175d2df6fe8eda9d002585539df64e0e0ffe62",
+     "bytes": 2654773
+    },
+    {
+     "path": "Authoring/materials.json",
+     "sha256": "6b54b4a74e3ea94e6f515160480af96fc787a7906fd9dcf1fec341e96822ba99",
+     "bytes": 1585528
+    },
+    {
+     "path": "Authoring/mesh-index.json",
+     "sha256": "26a0cb56697740d730431e39933df1195e09e554f01a72cfa4a2e8fc92c09976",
+     "bytes": 1457273
+    },
+    {
+     "path": "Authoring/read_mesh.py",
+     "sha256": "1b0b25686bf5426b64253378cc21383565179eab66e97e0c4e5295326996032d",
+     "bytes": 6199
+    },
+    {
+     "path": "Authoring/texture-index.json",
+     "sha256": "00fa2ca27bc6ea64c46613b522a1c86eccb519a26b08d159ac259173540fa583",
+     "bytes": 896012
+    },
+    {
+     "path": "ThirdParty/authoring/CREDITS.txt",
+     "bytes": 24517,
+     "sha256": "295e6da4ac6e1bcdb0757153cea2f52de8c1eab2f1a672a5caed508c82f08467"
+    },
+    {
+     "path": "ThirdParty/authoring/Instrument-Credits.txt",
+     "bytes": 11095,
+     "sha256": "d783334ad94d49058638c493f75276e36d4170ab604518cf014fdc2ae200f050"
+    },
+    {
+     "path": "ThirdParty/authoring/LICENSE.md",
+     "bytes": 2497,
+     "sha256": "cdbf18d9c1670900f8106bd093659d17a549d9437c59e8c4fe1497020a831b8d"
+    },
+    {
+     "path": "ThirdParty/authoring/Licenses/Apache-2.0.txt",
+     "bytes": 11358,
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+     "path": "ThirdParty/authoring/Licenses/NOTICE.txt",
+     "bytes": 942,
+     "sha256": "7f5cfccd9fc792fbb61eca6fbf7fa81a5b7bbbdc69734e75622c4377e919b895"
+    },
+    {
+     "path": "ThirdParty/authoring/Licenses/QixuePianist-LICENSE.txt",
+     "bytes": 21276,
+     "sha256": "221d0c6e2f513a9352a3781a9ec14825f030f951c840bc9d70071e93cb28811a"
+    },
+    {
+     "path": "ThirdParty/authoring/Licenses/Robot-Model-Notices.txt",
+     "bytes": 45463,
+     "sha256": "69c96a555969741b9b0a4844bce44b2bcb298ded87a764612eba2437b3f70019"
+    },
+    {
+     "path": "ThirdParty/authoring/Product-References.txt",
+     "bytes": 4670,
+     "sha256": "1a4a402be05e677db9377284c1a9b53618abb915398f75bd2eb4789f6edfd84f"
+    },
+    {
+     "path": "ThirdParty/authoring/README.md",
+     "bytes": 1885,
+     "sha256": "56db33efb4263c33178bc6791f12fbe9a923d8007a46b0e43c3570f4415861d6"
+    },
+    {
+     "path": "ThirdParty/authoring/Scene-Credits.md",
+     "bytes": 3487,
+     "sha256": "da3fd6d147a905f2188fa6cfa2489751b1f04a320eee5f660f537ace2db1b3e1"
+    },
+    {
+     "path": "ThirdParty/authoring/Surface-Credits.md",
+     "bytes": 9832,
+     "sha256": "f8fe4f25beb359615a00ee99a0f007607ac03996db87233a2f731a68a6dc27e2"
+    }
+   ]
+  }
+ ]
+}

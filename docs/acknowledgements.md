@@ -18,6 +18,7 @@ Avetis Zakharyan 和 Humanoit 社区分享的编辑器与拟合指南，帮助�
 - 网页与测试　[Node.js](https://github.com/nodejs/node)　[Vite](https://github.com/vitejs/vite)　[three.js](https://github.com/mrdoob/three.js)　[Playwright](https://github.com/microsoft/playwright)　[webpack](https://github.com/webpack/webpack)
 - 串流与采集　[Epic Pixel Streaming Infrastructure](https://github.com/EpicGames/PixelStreamingInfrastructure)　[WebRTC](https://webrtc.org/)　[FFmpeg](https://ffmpeg.org/)　[imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg)
 - 构建与发布　[Python](https://github.com/python/cpython)　[CMake & CTest](https://github.com/Kitware/CMake)　[7-Zip](https://www.7-zip.org/)　[Hugging Face Hub](https://github.com/huggingface/huggingface_hub)
+- 游戏菜单与计分牌　[Noto Sans SC](https://github.com/google/fonts/tree/a85815a42757630ce188fdad368c2dfc444d4773/ofl/notosanssc)　[字图生成工具](../tools/menu/)
 - 网站字体　[Ma Shan Zheng](media/type/mashanzheng-OFL.txt)　[Archivo](media/type/archivo-OFL.txt)
 
 </details>
@@ -52,7 +53,7 @@ Windows Beta 1 中，栖雪的身体和手部基于 MakeHuman 社区的素材，
 - 栖雪　[MakeHuman MPFB2](https://github.com/makehumancommunity/mpfb2)　[asset data](https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md)　[Anny](https://github.com/naver/anny)　[Google GNM](https://github.com/google/GNM)　[GNM v4](https://www.kaggle.com/models/google/gnm-v4)
 - 持拍与发球的手　[Godot XR Tools hand models](https://github.com/GodotVR/godot-xr-tools/tree/master/addons/godot-xr-tools/hands)　[CC0](https://github.com/GodotVR/godot-xr-tools/blob/master/addons/godot-xr-tools/hands/License.md)
 
-v0.1.1 的[开发版机器人](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/robots/index.json)使用单独设计的外形。
+v0.2.0 UE 工程使用实机机器人。各模型的来源、改动和使用条件见[工程声明](../Unreal/NOTICE.md)。v0.1.1 的[开发版机器人](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/robots/index.json)使用单独设计的外形。
 
 </details>
 

@@ -1,0 +1,13 @@
+{
+  "format": "mirrorlife.decor.v1",
+  "world_sha256": "b09e6f00f2d5815c339e0485cf2a43f3e86e73e21e2316fa5cc6844d05852ae4",
+  "operations": [
+    {
+      "row": 26479,
+      "mesh": "EmberFork",
+      "x_m": 15.32409,
+      "y_m": 9.92075,
+      "yaw_deg": -0.4
+    }
+  ]
+}

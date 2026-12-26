@@ -2,9 +2,11 @@ MirrorLife
 Copyright 2026 MirrorLife contributors · Mosi-AI
 https://github.com/Mosi-AI/MirrorLife
 
-The original code in src/, examples/, tests/, tools/ and the build scripts
-is distributed under the Apache License, Version 2.0 unless a file specifies
-a different license. Preserve the applicable notices when redistributing.
+The original code in src/, examples/, tests/, tools/, Unreal/Source/ and
+the build scripts is distributed under the Apache License, Version 2.0
+unless a file specifies a different license. Preserve the applicable
+notices when redistributing. See Unreal/NOTICE.md for asset data and
+third-party material in the Unreal project.
 
 The MirrorLife name and logo identify the project. This code license does
 not grant trademark rights. Showcase images, films, audio, third-party

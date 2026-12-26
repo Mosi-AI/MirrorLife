@@ -1,0 +1,1981 @@
+{
+  "labels": [
+    {
+      "key": "start",
+      "zh": "自由探索",
+      "en": "Explore the villa",
+      "size": 26,
+      "bold": true
+    },
+    {
+      "key": "tour",
+      "zh": "别墅导览",
+      "en": "Villa directory",
+      "size": 26,
+      "bold": true
+    },
+    {
+      "key": "tourBig",
+      "zh": "别墅导览",
+      "en": "Villa directory",
+      "size": 35,
+      "bold": true
+    },
+    {
+      "key": "tourHint",
+      "zh": "选择起点，抵达后可以继续步行。",
+      "en": "Choose a starting point, then explore on foot.",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "tourGo",
+      "zh": "从这里开始",
+      "en": "Start here",
+      "size": 18,
+      "bold": true
+    },
+    {
+      "key": "tourKeys",
+      "zh": "方向键   选择       Enter   前往       Esc   返回",
+      "en": "Arrows   Select       Enter   Go       Esc   Back",
+      "size": 16,
+      "bold": false
+    },
+    {
+      "key": "level0",
+      "zh": "天台",
+      "en": "Roof",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site0",
+      "zh": "家庭露台",
+      "en": "Terrace",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site1",
+      "zh": "雪山庭园",
+      "en": "Sky garden",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site2",
+      "zh": "云隙落日",
+      "en": "Sunset",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "level1",
+      "zh": "二层",
+      "en": "2F",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site3",
+      "zh": "主卧",
+      "en": "Bedroom",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site4",
+      "zh": "书房",
+      "en": "Library",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site5",
+      "zh": "主卫",
+      "en": "Bathroom",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "level2",
+      "zh": "一层",
+      "en": "1F",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site6",
+      "zh": "玄关",
+      "en": "Entry hall",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site7",
+      "zh": "客餐厅",
+      "en": "Living room",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site8",
+      "zh": "厨房",
+      "en": "Kitchen",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "level3",
+      "zh": "庭院",
+      "en": "Garden",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site9",
+      "zh": "花树庭院",
+      "en": "Courtyard",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site10",
+      "zh": "露天泳池",
+      "en": "Pool",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site11",
+      "zh": "树下花园",
+      "en": "Tea garden",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "level4",
+      "zh": "地下一层",
+      "en": "B1",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site12",
+      "zh": "地下车库",
+      "en": "Garage",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site13",
+      "zh": "工具间",
+      "en": "Workshop",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site14",
+      "zh": "储藏间",
+      "en": "Store room",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "level5",
+      "zh": "地下二层",
+      "en": "B2",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site15",
+      "zh": "木石长廊",
+      "en": "Gallery",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site16",
+      "zh": "听岚琴房",
+      "en": "Music room",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site17",
+      "zh": "室内泳池",
+      "en": "Indoor pool",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "level6",
+      "zh": "休闲",
+      "en": "Leisure",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site18",
+      "zh": "私人影院",
+      "en": "Cinema",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site19",
+      "zh": "歌房",
+      "en": "Karaoke",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "site20",
+      "zh": "台球室",
+      "en": "Billiards",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "resume",
+      "zh": "继续探索",
+      "en": "Resume",
+      "size": 26,
+      "bold": true
+    },
+    {
+      "key": "visits",
+      "zh": "拜访住户",
+      "en": "Meet the residents",
+      "size": 26,
+      "bold": true
+    },
+    {
+      "key": "help",
+      "zh": "操作指南",
+      "en": "Controls",
+      "size": 26,
+      "bold": true
+    },
+    {
+      "key": "options",
+      "zh": "画面与声音",
+      "en": "Settings",
+      "size": 26,
+      "bold": true
+    },
+    {
+      "key": "exit",
+      "zh": "离开游戏",
+      "en": "Quit game",
+      "size": 26,
+      "bold": true
+    },
+    {
+      "key": "back",
+      "zh": "返回",
+      "en": "Back",
+      "size": 21,
+      "bold": true
+    },
+    {
+      "key": "exitQ",
+      "zh": "要离开这座住宅吗？",
+      "en": "Leave the house?",
+      "size": 32,
+      "bold": true
+    },
+    {
+      "key": "exitD",
+      "zh": "下次回家时会保留你的到访记录。",
+      "en": "Your visits will be here when you return.",
+      "size": 18,
+      "bold": false
+    },
+    {
+      "key": "exitY",
+      "zh": "确认退出",
+      "en": "Quit to desktop",
+      "size": 23,
+      "bold": true
+    },
+    {
+      "key": "exitN",
+      "zh": "留下来",
+      "en": "Stay here",
+      "size": 23,
+      "bold": true
+    },
+    {
+      "key": "visitBig",
+      "zh": "拜访住户",
+      "en": "Meet the residents",
+      "size": 35,
+      "bold": true
+    },
+    {
+      "key": "controlsBig",
+      "zh": "操作指南",
+      "en": "Controls",
+      "size": 35,
+      "bold": true
+    },
+    {
+      "key": "settingsBig",
+      "zh": "画面与声音",
+      "en": "Settings",
+      "size": 35,
+      "bold": true
+    },
+    {
+      "key": "pauseBig",
+      "zh": "已暂停",
+      "en": "Paused",
+      "size": 35,
+      "bold": true
+    },
+    {
+      "key": "pick",
+      "zh": "选择一个目的地，或按 Shift + 数字键直接前往。",
+      "en": "Choose a destination or press Shift + a number.",
+      "size": 16,
+      "bold": false
+    },
+    {
+      "key": "missing",
+      "zh": "这个位置暂时无法抵达。请先结束当前操作。",
+      "en": "Finish your current activity before visiting.",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "chair",
+      "zh": "庭院",
+      "en": "Garden",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "newVisit",
+      "zh": "初次到访",
+      "en": "First visit",
+      "size": 14,
+      "bold": true
+    },
+    {
+      "key": "complete",
+      "zh": "拜访了所有住户",
+      "en": "You've met everyone",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "welcome",
+      "zh": "欢迎回家",
+      "en": "Welcome home",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "arrival",
+      "zh": "自由探索住宅，或按 Esc 选择想见的住户。",
+      "en": "Explore freely or press Esc to visit someone.",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "openMenu",
+      "zh": "Esc   菜单       H   操作指南",
+      "en": "Esc   Menu       H   Controls",
+      "size": 15,
+      "bold": false
+    },
+    {
+      "key": "roamTip",
+      "zh": "W A S D   行走      鼠标拖动   环顾      Shift   加速",
+      "en": "W A S D   Walk      Drag   Look around      Shift   Run",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "mainHint",
+      "zh": "↑ ↓   选择       Enter   确认       L   English",
+      "en": "↑ ↓   Select       Enter   Confirm       L   中文",
+      "size": 16,
+      "bold": false
+    },
+    {
+      "key": "menuHint",
+      "zh": "↑ ↓   选择       Enter   确认       Esc   返回",
+      "en": "↑ ↓   Select       Enter   Confirm       Esc   Back",
+      "size": 16,
+      "bold": false
+    },
+    {
+      "key": "setHint",
+      "zh": "← →   调整       Esc   保存并返回",
+      "en": "← →   Adjust       Esc   Save and return",
+      "size": 16,
+      "bold": false
+    },
+    {
+      "key": "beta",
+      "zh": "公开测试版",
+      "en": "PUBLIC BETA",
+      "size": 14,
+      "bold": true
+    },
+    {
+      "key": "homes",
+      "zh": "第一座住宅",
+      "en": "The first home",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "loading",
+      "zh": "正在准备住宅",
+      "en": "Opening the villa",
+      "size": 20,
+      "bold": true
+    },
+    {
+      "key": "loadingLine",
+      "zh": "首次进入需要加载场景和材质，请稍候。",
+      "en": "Loading the rooms and materials. This may take a moment.",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "pianoKeys",
+      "zh": "钢琴    A – K   演奏      Enter   交还",
+      "en": "Piano    A – K   Play     Enter   Leave",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "fpvKeys",
+      "zh": "WASD   飞行     Q ↓   E ↑     Shift   加速     N   返航",
+      "en": "WASD   Fly     Q ↓   E ↑     Shift   Boost     N   Return",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "rallyStart",
+      "zh": "N   上场试打",
+      "en": "N   Join the match",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "mediaKeys",
+      "zh": "N   播放或暂停      R   回到原机位",
+      "en": "N   Play or pause     R   Reset viewpoint",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "mediaPower",
+      "zh": "N   打开屏幕",
+      "en": "N   Turn on screen",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "cueStart",
+      "zh": "N   开局     或按住 X 点击台面或球",
+      "en": "N   Play     or hold X and click the cloth or a ball",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "cuePlay",
+      "zh": "点击台面瞄准    ← →   微调     按住空格蓄力，松开击球",
+      "en": "Click to aim     ← →   Fine tune     Hold Space for power and release to shoot",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "cuePlace",
+      "zh": "点击台面摆放白球，按 Enter 确认",
+      "en": "Click to place the cue ball, then press Enter",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "cueHold",
+      "zh": "松开空格击球",
+      "en": "Release Space to shoot",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "cueReset",
+      "zh": "再按一次相同按键，确认重新摆球",
+      "en": "Press the same key again to restart the rack",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "cueWatch",
+      "zh": "等球停稳后继续",
+      "en": "Wait for the balls to stop",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "cueOther",
+      "zh": "对手正在瞄准",
+      "en": "Opponent is aiming",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "cueEnd",
+      "zh": "本局结束     R   再来一局",
+      "en": "Rack over     R   Play again",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "cueTools",
+      "zh": "E   视角     H   辅助线     R   重开     Esc   离开",
+      "en": "E   View     H   Guide     R   Restart     Esc   Leave",
+      "size": 15,
+      "bold": false
+    },
+    {
+      "key": "cueMode",
+      "zh": "1   练习        2   双人        3   人机",
+      "en": "1   Practice       2   Local       3   Computer",
+      "size": 15,
+      "bold": true
+    },
+    {
+      "key": "cueP1",
+      "zh": "一号玩家",
+      "en": "Player one",
+      "size": 18,
+      "bold": true
+    },
+    {
+      "key": "cueP2",
+      "zh": "二号玩家",
+      "en": "Player two",
+      "size": 18,
+      "bold": true
+    },
+    {
+      "key": "cueAI",
+      "zh": "电脑对手",
+      "en": "Computer",
+      "size": 18,
+      "bold": true
+    },
+    {
+      "key": "cueWin",
+      "zh": "胜出",
+      "en": "Wins",
+      "size": 15,
+      "bold": true
+    },
+    {
+      "key": "cueFree",
+      "zh": "自由练习",
+      "en": "Practice",
+      "size": 15,
+      "bold": false
+    },
+    {
+      "key": "cueOpen",
+      "zh": "开放球局",
+      "en": "Open table",
+      "size": 15,
+      "bold": false
+    },
+    {
+      "key": "cueSolid",
+      "zh": "全色球",
+      "en": "Solids",
+      "size": 15,
+      "bold": false
+    },
+    {
+      "key": "cueStripe",
+      "zh": "花色球",
+      "en": "Stripes",
+      "size": 15,
+      "bold": false
+    },
+    {
+      "key": "cueEight",
+      "zh": "黑八",
+      "en": "Eight ball",
+      "size": 15,
+      "bold": false
+    },
+    {
+      "key": "player",
+      "zh": "你",
+      "en": "You",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "opponent",
+      "zh": "机器人",
+      "en": "Robot",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "match",
+      "zh": "对局",
+      "en": "Match",
+      "size": 14,
+      "bold": true
+    },
+    {
+      "key": "guided",
+      "zh": "慢速训练",
+      "en": "Slow practice",
+      "size": 14,
+      "bold": true
+    },
+    {
+      "key": "rallyFooter",
+      "zh": "←   J   →    左、中、右回球       B   训练       P   暂停       Y   离场",
+      "en": "←   J   →    Left, centre, right      B   Practice      P   Pause      Y   Leave",
+      "size": 15,
+      "bold": true
+    },
+    {
+      "key": "stroke0",
+      "zh": "1   常规",
+      "en": "1   Normal",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "stroke1",
+      "zh": "2   上旋",
+      "en": "2   Topspin",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "stroke2",
+      "zh": "3   下切",
+      "en": "3   Chop",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "call0",
+      "zh": "注意来球",
+      "en": "Watch the ball",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call1",
+      "zh": "球台电源已关闭",
+      "en": "Table power off",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call2",
+      "zh": "请移开障碍物",
+      "en": "Clear the playing area",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call3",
+      "zh": "先放下手里的东西",
+      "en": "Put down the item",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call4",
+      "zh": "再按一次 N 重新开始",
+      "en": "N again to restart",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call5",
+      "zh": "已暂停     P   继续",
+      "en": "Paused     P   Resume",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call6",
+      "zh": "即将开始下一局",
+      "en": "Next game queued",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call7",
+      "zh": "你赢了！    N   下一局",
+      "en": "You win!     N   Next game",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call8",
+      "zh": "再来一局？    N   下一局",
+      "en": "You lost     N   Next game",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call9",
+      "zh": "J   发球",
+      "en": "J   Serve",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call10",
+      "zh": "J   准备接发",
+      "en": "J   Receive",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call11",
+      "zh": "擦网，重新发球",
+      "en": "Let     Serve again",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call12",
+      "zh": "你得一分",
+      "en": "Your point",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call13",
+      "zh": "对手得一分",
+      "en": "Opponent’s point",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call14",
+      "zh": "现在回击",
+      "en": "Return now",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call15",
+      "zh": "本回合尚未结束",
+      "en": "Wait for the point to end",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call16",
+      "zh": "注意发球",
+      "en": "Watch the serve",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call17",
+      "zh": "晚了一点",
+      "en": "Too late",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call18",
+      "zh": "准备回球",
+      "en": "Get ready",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call19",
+      "zh": "已选补救球",
+      "en": "Recovery shot",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call20",
+      "zh": "已准备常规球",
+      "en": "Normal shot ready",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call21",
+      "zh": "已准备上旋球",
+      "en": "Topspin ready",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "call22",
+      "zh": "已准备下切球",
+      "en": "Chop ready",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "digit0",
+      "zh": "0",
+      "en": "0",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "digit1",
+      "zh": "1",
+      "en": "1",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "digit2",
+      "zh": "2",
+      "en": "2",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "digit3",
+      "zh": "3",
+      "en": "3",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "digit4",
+      "zh": "4",
+      "en": "4",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "digit5",
+      "zh": "5",
+      "en": "5",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "digit6",
+      "zh": "6",
+      "en": "6",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "digit7",
+      "zh": "7",
+      "en": "7",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "digit8",
+      "zh": "8",
+      "en": "8",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "digit9",
+      "zh": "9",
+      "en": "9",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "liftKeys",
+      "zh": "电梯    0   地下二层    B   地下一层    1   一层    2   二层    3   天台     K   关门",
+      "en": "Lift    0   Basement 2    B   Basement 1    1   Ground    2   Upstairs    3   Roof    K   Close",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "liftCall",
+      "zh": "C   呼叫电梯",
+      "en": "C   Call the lift",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "teaReady",
+      "zh": "茶泡好了     N   喝一口",
+      "en": "Tea is ready     N   Take a sip",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "teaBrew",
+      "zh": "阿木正在准备茶",
+      "en": "Amu is preparing tea",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "teaStep0",
+      "zh": "阿木正在取壶",
+      "en": "Amu is picking up the kettle",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "teaStep1",
+      "zh": "水壶正在接水",
+      "en": "Filling the kettle",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "teaStep2",
+      "zh": "阿木把壶放回灶台",
+      "en": "Returning the kettle to the hob",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "teaStep3",
+      "zh": "阿木正在开火",
+      "en": "Lighting the burner",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "teaStep4",
+      "zh": "水正在加热",
+      "en": "Heating the water",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "teaStep5",
+      "zh": "阿木正在提壶",
+      "en": "Lifting the kettle",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "teaStep6",
+      "zh": "阿木正在倒茶",
+      "en": "Pouring the tea",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "teaStep7",
+      "zh": "等茶凉一会儿",
+      "en": "Let the tea cool a little",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "teaStep8",
+      "zh": "喝一口茶",
+      "en": "Taking a sip",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "teaStep9",
+      "zh": "已切换为手动操作",
+      "en": "Manual control",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "teaStep10",
+      "zh": "请检查供水、电源与燃气",
+      "en": "Check the water, power and gas",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "sweepStep0",
+      "zh": "充电中     N   开始清扫",
+      "en": "Charging     N   Start cleaning",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "sweepStep1",
+      "zh": "正在清扫     N   回充",
+      "en": "Cleaning     N   Dock",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "sweepStep2",
+      "zh": "正在回充     N   暂停",
+      "en": "Docking     N   Pause",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "sweepStep3",
+      "zh": "正在避障",
+      "en": "Avoiding an obstacle",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "sweepStep4",
+      "zh": "已暂停     N   继续",
+      "en": "Paused     N   Resume",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "lang",
+      "zh": "语言",
+      "en": "Language",
+      "size": 21,
+      "bold": true
+    },
+    {
+      "key": "langOpt",
+      "zh": "简体中文",
+      "en": "English",
+      "size": 19,
+      "bold": false
+    },
+    {
+      "key": "picture",
+      "zh": "画面预设",
+      "en": "Graphics preset",
+      "size": 21,
+      "bold": true
+    },
+    {
+      "key": "frame",
+      "zh": "帧率上限",
+      "en": "Frame limit",
+      "size": 21,
+      "bold": true
+    },
+    {
+      "key": "display",
+      "zh": "显示模式",
+      "en": "Display mode",
+      "size": 21,
+      "bold": true
+    },
+    {
+      "key": "sound",
+      "zh": "游戏音量",
+      "en": "Game volume",
+      "size": 21,
+      "bold": true
+    },
+    {
+      "key": "windowed",
+      "zh": "窗口",
+      "en": "Windowed",
+      "size": 19,
+      "bold": false
+    },
+    {
+      "key": "full",
+      "zh": "无边框全屏",
+      "en": "Borderless",
+      "size": 19,
+      "bold": false
+    },
+    {
+      "key": "save",
+      "zh": "保存并返回",
+      "en": "Save and return",
+      "size": 21,
+      "bold": true
+    },
+    {
+      "key": "low",
+      "zh": "流畅",
+      "en": "Performance",
+      "size": 19,
+      "bold": false
+    },
+    {
+      "key": "mid",
+      "zh": "均衡",
+      "en": "Balanced",
+      "size": 19,
+      "bold": false
+    },
+    {
+      "key": "high",
+      "zh": "精致",
+      "en": "Quality",
+      "size": 19,
+      "bold": false
+    },
+    {
+      "key": "ultra",
+      "zh": "极致",
+      "en": "Ultra",
+      "size": 19,
+      "bold": false
+    },
+    {
+      "key": "lowHint",
+      "zh": "降低渲染分辨率和阴影开销。",
+      "en": "Lighter shadows and a lower rendering resolution.",
+      "size": 16,
+      "bold": false
+    },
+    {
+      "key": "midHint",
+      "zh": "日常漫游，兼顾清晰度与流畅度。",
+      "en": "A balance of clarity and frame rate.",
+      "size": 16,
+      "bold": false
+    },
+    {
+      "key": "highHint",
+      "zh": "原生分辨率，更细致的阴影与反射。",
+      "en": "Native resolution with more detailed shadows.",
+      "size": 16,
+      "bold": false
+    },
+    {
+      "key": "ultraHint",
+      "zh": "超采样画面，适合高性能显卡。",
+      "en": "Supersampling for high-end graphics cards.",
+      "size": 16,
+      "bold": false
+    },
+    {
+      "key": "fps0",
+      "zh": "30 FPS",
+      "en": "30 FPS",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "fps1",
+      "zh": "45 FPS",
+      "en": "45 FPS",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "fps2",
+      "zh": "60 FPS",
+      "en": "60 FPS",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "fps3",
+      "zh": "90 FPS",
+      "en": "90 FPS",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "vol0",
+      "zh": "0%",
+      "en": "0%",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "vol1",
+      "zh": "10%",
+      "en": "10%",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "vol2",
+      "zh": "20%",
+      "en": "20%",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "vol3",
+      "zh": "30%",
+      "en": "30%",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "vol4",
+      "zh": "40%",
+      "en": "40%",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "vol5",
+      "zh": "50%",
+      "en": "50%",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "vol6",
+      "zh": "60%",
+      "en": "60%",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "vol7",
+      "zh": "70%",
+      "en": "70%",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "vol8",
+      "zh": "80%",
+      "en": "80%",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "vol9",
+      "zh": "90%",
+      "en": "90%",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "vol10",
+      "zh": "100%",
+      "en": "100%",
+      "size": 19,
+      "bold": true
+    },
+    {
+      "key": "step0",
+      "zh": "0  /  6",
+      "en": "0  /  6",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "step1",
+      "zh": "1  /  6",
+      "en": "1  /  6",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "step2",
+      "zh": "2  /  6",
+      "en": "2  /  6",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "step3",
+      "zh": "3  /  6",
+      "en": "3  /  6",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "step4",
+      "zh": "4  /  6",
+      "en": "4  /  6",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "step5",
+      "zh": "5  /  6",
+      "en": "5  /  6",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "step6",
+      "zh": "6  /  6",
+      "en": "6  /  6",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "name1",
+      "zh": "年糕",
+      "en": "Niangao",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "room1",
+      "zh": "草坪",
+      "en": "Lawn",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "tip1",
+      "zh": "沿着草坪散步，跟上它的脚步。",
+      "en": "Take a stroll on the lawn together.",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "action1",
+      "zh": "R   重新跟随",
+      "en": "R   Follow again",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "hot1",
+      "zh": "Shift + 1",
+      "en": "Shift + 1",
+      "size": 15,
+      "bold": true
+    },
+    {
+      "key": "name2",
+      "zh": "栖雪",
+      "en": "Qixue",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "room2",
+      "zh": "琴房",
+      "en": "Recital hall",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "tip2",
+      "zh": "在琴旁听一会儿，也可以自己弹一段。",
+      "en": "Listen for a while, then take a turn.",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "action2",
+      "zh": "Enter   接手或交还钢琴",
+      "en": "Enter   Take over or hand back",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "hot2",
+      "zh": "Shift + 2",
+      "en": "Shift + 2",
+      "size": 15,
+      "bold": true
+    },
+    {
+      "key": "name3",
+      "zh": "阿木",
+      "en": "Amu",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "room3",
+      "zh": "厨房",
+      "en": "Kitchen",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "tip3",
+      "zh": "等茶泡好，尝一口刚沏的茶。",
+      "en": "Wait for the kettle, then taste the tea.",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "action3",
+      "zh": "茶泡好后按 N 喝一口",
+      "en": "N   Sip when the tea is ready",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "hot3",
+      "zh": "Shift + 3",
+      "en": "Shift + 3",
+      "size": 15,
+      "bold": true
+    },
+    {
+      "key": "name4",
+      "zh": "芝麻",
+      "en": "Zhima",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "room4",
+      "zh": "家政间",
+      "en": "Utility room",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "tip4",
+      "zh": "跟随清扫路线，让它回去休息。",
+      "en": "Follow the sweeper on its rounds.",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "action4",
+      "zh": "N   控制巡扫     Shift + N   自动",
+      "en": "N   Control sweeper     Shift + N   Auto",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "hot4",
+      "zh": "Shift + 4",
+      "en": "Shift + 4",
+      "size": 15,
+      "bold": true
+    },
+    {
+      "key": "name5",
+      "zh": "小满",
+      "en": "Xiaoman",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "room5",
+      "zh": "屋顶",
+      "en": "Roof terrace",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "tip5",
+      "zh": "飞过庭院，从空中看看这座家。",
+      "en": "Fly over the courtyard for a bird’s-eye view.",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "action5",
+      "zh": "N   驾驶或返航     Q / E   升降",
+      "en": "N   Pilot or return     Q / E   Down / up",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "hot5",
+      "zh": "Shift + 5",
+      "en": "Shift + 5",
+      "size": 15,
+      "bold": true
+    },
+    {
+      "key": "name6",
+      "zh": "来来和回回",
+      "en": "Lailai & Huihui",
+      "size": 24,
+      "bold": true
+    },
+    {
+      "key": "room6",
+      "zh": "乒乓球室",
+      "en": "Table tennis",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "tip6",
+      "zh": "看一会儿对打，随时接替一方。",
+      "en": "Watch the rally or take a side at the table.",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "action6",
+      "zh": "N   上场     J   击球     Y   离场",
+      "en": "N   Join     J   Hit     Y   Leave",
+      "size": 17,
+      "bold": true
+    },
+    {
+      "key": "hot6",
+      "zh": "Shift + 6",
+      "en": "Shift + 6",
+      "size": 15,
+      "bold": true
+    },
+    {
+      "key": "rallyInfo",
+      "zh": "1 常规    2 上旋    3 下切       J 击球    ← → 落点     Y 离场",
+      "en": "1 Flat   2 Topspin   3 Slice       J Hit   ← → Aim   Y Leave",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "key0",
+      "zh": "W A S D   /   Shift",
+      "en": "W A S D   /   Shift",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "guide0",
+      "zh": "行走／加速",
+      "en": "Walk / run",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "key1",
+      "zh": "Mouse",
+      "en": "Mouse",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "guide1",
+      "zh": "拖动环顾 · 滚轮变焦",
+      "en": "Drag to look · scroll to zoom",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "key2",
+      "zh": "Space   /   Y",
+      "en": "Space   /   Y",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "guide2",
+      "zh": "跳跃／坐下或起身",
+      "en": "Jump / sit or stand",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "key3",
+      "zh": "F   /   Q E",
+      "en": "F   /   Q E",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "guide3",
+      "zh": "切换飞行／下降与上升",
+      "en": "Toggle flight / move down or up",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "key4",
+      "zh": "X  +  Click",
+      "en": "X  +  Click",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "guide4",
+      "zh": "按住 X，点击抓取或操作",
+      "en": "Hold X and click to interact",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "key5",
+      "zh": "X + Enter   /   X + Z",
+      "en": "X + Enter   /   X + Z",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "guide5",
+      "zh": "轻放／物品复位",
+      "en": "Set down / reset object",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "key6",
+      "zh": "R   /   Tab",
+      "en": "R   /   Tab",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "guide6",
+      "zh": "回到当前机位／下一处",
+      "en": "Reset viewpoint / next view",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "key7",
+      "zh": "Shift + 1 – 6",
+      "en": "Shift + 1 – 6",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "guide7",
+      "zh": "拜访六处住户",
+      "en": "Visit the six residents",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "key8",
+      "zh": "F1 – F4   /   F5",
+      "en": "F1 – F4   /   F5",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "guide8",
+      "zh": "四季／变换天气",
+      "en": "Seasons / cycle weather",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "key9",
+      "zh": "[    ]   /   L",
+      "en": "[    ]   /   L",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "guide9",
+      "zh": "调整时间／昼夜播放",
+      "en": "Time of day / run the clock",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "key10",
+      "zh": "C   /   K",
+      "en": "C   /   K",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "guide10",
+      "zh": "呼叫电梯／关门",
+      "en": "Call lift / close doors",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "key11",
+      "zh": "Esc",
+      "en": "Esc",
+      "size": 16,
+      "bold": true
+    },
+    {
+      "key": "guide11",
+      "zh": "结束接管／暂停菜单",
+      "en": "Release control / pause menu",
+      "size": 17,
+      "bold": false
+    },
+    {
+      "key": "version",
+      "zh": "MIRRORLIFE     /     0.2.0    BETA",
+      "en": "MIRRORLIFE     /     0.2.0    BETA",
+      "size": 14,
+      "bold": true
+    },
+    {
+      "key": "byline",
+      "zh": "MOSI-AI      /      MIRRORLIFE",
+      "en": "MOSI-AI      /      MIRRORLIFE",
+      "size": 14,
+      "bold": true
+    },
+    {
+      "key": "gameKeys",
+      "zh": "菜单",
+      "en": "Menu",
+      "size": 14,
+      "bold": false
+    },
+    {
+      "key": "visitTip",
+      "zh": "Shift + 1 – 6   拜访住户",
+      "en": "Shift + 1 – 6   Visit residents",
+      "size": 15,
+      "bold": false
+    },
+    {
+      "key": "recent",
+      "zh": "再访",
+      "en": "Visited",
+      "size": 14,
+      "bold": false
+    },
+    {
+      "key": "journey",
+      "zh": "住户手册",
+      "en": "Residents",
+      "size": 17,
+      "bold": true
+    }
+  ],
+  "groups": {
+    "nameList": [
+      "name1",
+      "name2",
+      "name3",
+      "name4",
+      "name5",
+      "name6"
+    ],
+    "tipList": [
+      "tip1",
+      "tip2",
+      "tip3",
+      "tip4",
+      "tip5",
+      "tip6"
+    ],
+    "roomList": [
+      "room1",
+      "room2",
+      "room3",
+      "room4",
+      "room5",
+      "room6"
+    ],
+    "actionList": [
+      "action1",
+      "action2",
+      "action3",
+      "action4",
+      "action5",
+      "action6"
+    ],
+    "hotList": [
+      "hot1",
+      "hot2",
+      "hot3",
+      "hot4",
+      "hot5",
+      "hot6"
+    ],
+    "keyList": [
+      "key0",
+      "key1",
+      "key2",
+      "key3",
+      "key4",
+      "key5",
+      "key6",
+      "key7",
+      "key8",
+      "key9",
+      "key10",
+      "key11"
+    ],
+    "guideList": [
+      "guide0",
+      "guide1",
+      "guide2",
+      "guide3",
+      "guide4",
+      "guide5",
+      "guide6",
+      "guide7",
+      "guide8",
+      "guide9",
+      "guide10",
+      "guide11"
+    ],
+    "stepList": [
+      "step0",
+      "step1",
+      "step2",
+      "step3",
+      "step4",
+      "step5",
+      "step6"
+    ],
+    "fpsList": [
+      "fps0",
+      "fps1",
+      "fps2",
+      "fps3"
+    ],
+    "volList": [
+      "vol0",
+      "vol1",
+      "vol2",
+      "vol3",
+      "vol4",
+      "vol5",
+      "vol6",
+      "vol7",
+      "vol8",
+      "vol9",
+      "vol10"
+    ],
+    "levelList": [
+      "level0",
+      "level1",
+      "level2",
+      "level3",
+      "level4",
+      "level5",
+      "level6"
+    ],
+    "siteList": [
+      "site0",
+      "site1",
+      "site2",
+      "site3",
+      "site4",
+      "site5",
+      "site6",
+      "site7",
+      "site8",
+      "site9",
+      "site10",
+      "site11",
+      "site12",
+      "site13",
+      "site14",
+      "site15",
+      "site16",
+      "site17",
+      "site18",
+      "site19",
+      "site20"
+    ],
+    "teaStepList": [
+      "teaStep0",
+      "teaStep1",
+      "teaStep2",
+      "teaStep3",
+      "teaStep4",
+      "teaStep5",
+      "teaStep6",
+      "teaStep7",
+      "teaStep8",
+      "teaStep9",
+      "teaStep10"
+    ],
+    "sweepStepList": [
+      "sweepStep0",
+      "sweepStep1",
+      "sweepStep2",
+      "sweepStep3",
+      "sweepStep4"
+    ],
+    "strokeList": [
+      "stroke0",
+      "stroke1",
+      "stroke2"
+    ],
+    "callList": [
+      "call0",
+      "call1",
+      "call2",
+      "call3",
+      "call4",
+      "call5",
+      "call6",
+      "call7",
+      "call8",
+      "call9",
+      "call10",
+      "call11",
+      "call12",
+      "call13",
+      "call14",
+      "call15",
+      "call16",
+      "call17",
+      "call18",
+      "call19",
+      "call20",
+      "call21",
+      "call22"
+    ],
+    "digitList": [
+      "digit0",
+      "digit1",
+      "digit2",
+      "digit3",
+      "digit4",
+      "digit5",
+      "digit6",
+      "digit7",
+      "digit8",
+      "digit9"
+    ]
+  },
+  "stopKeys": [
+    "SkyCourt",
+    "HighGarden",
+    "HighPass",
+    "Suite",
+    "Library",
+    "SuiteBath",
+    "Foyer",
+    "SalonPlan",
+    "Island",
+    "Garden",
+    "Pool",
+    "Tea",
+    "Garage",
+    "Workshop",
+    "Store",
+    "Promenade",
+    "Recital",
+    "Natatorium",
+    "Scope",
+    "Ballad",
+    "CueBreak",
+    "Go2Meadow",
+    "Recital",
+    "G1Kettle",
+    "CleanRun",
+    "RoofDrone",
+    "GalbotRally"
+  ],
+  "brewKeys": [
+    "fetch",
+    "fill",
+    "return",
+    "ignite",
+    "heat",
+    "serve",
+    "pour",
+    "rest",
+    "sip",
+    "manual",
+    "blocked"
+  ]
+}

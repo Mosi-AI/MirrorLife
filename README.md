@@ -23,6 +23,12 @@ MirrorLife 是一座可以走进去的 3D 别墅。年糕跑来接你，阿木�
 
 解压整个文件夹，双击 `MirrorLife.exe`，按 `Enter` 进屋。`Shift + 3` 直达厨房，茶好后按 `N` 喝一口。试玩版与影片的人物造型有差异。
 
+### 打开整座别墅
+
+[UE 5.9 工程](Unreal/README.md)包含住宅、机器人和交互系统的 C++ 源码。克隆仓库，运行 `python tools/unreal.py` 下载 6.26 GB 配套资产。编译后在编辑器按 **Play** 进屋。
+
+第一次改场景，可以试试把天台餐叉挪动一厘米，看看碰撞有没有跟着走。[工程地图](docs/engine-map.md)里有可以直接交给 AI 助手的任务。
+
 <a id="quick-start"></a>
 
 ### 让阿木在你的电脑上动起来
@@ -40,7 +46,7 @@ python examples/residents/stage.py --assets assets --role tea --output kitchen-t
 
 *住宅实机片段。示例中的机器人采用开发版外形。*
 
-[开发指南](docs/development.md) 说明了怎么改动作、编译 C++、用 AI 助手继续开发，以及能拿到哪些 UE5 文件。目前公开的四个场景是静态导出，完整可编辑工程还在验证。
+想自己改一段动作，见[轻量开发指南](docs/development.md)。
 
 ### 一起来做
 

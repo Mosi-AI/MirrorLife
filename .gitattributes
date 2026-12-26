@@ -1,0 +1,7 @@
+# Engine sources and hash-indexed manifests are shared by Windows and Linux.
+/Unreal/** text eol=lf
+/Unreal/Build/Windows/Application.ico binary
+/tools/*.json text eol=lf
+/tools/*.ps1 text eol=lf
+/tools/editor/** text eol=lf
+/tools/menu/** text eol=lf
