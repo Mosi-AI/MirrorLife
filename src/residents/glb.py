@@ -9,7 +9,7 @@ import struct
 from pathlib import Path
 from typing import Sequence
 
-from .motion import Clip
+from .motion import Clip, ResidentError
 
 
 def read_glb(path: Path, *, limit: int = 128 * 1024 * 1024) -> tuple[dict, bytearray]:
@@ -17,33 +17,33 @@ def read_glb(path: Path, *, limit: int = 128 * 1024 * 1024) -> tuple[dict, bytea
     with path.open("rb") as source:
         header = source.read(20)
         if len(header) != 20:
-            raise ValueError("truncated GLB")
+            raise ResidentError("truncated GLB")
         magic, version, size, json_size, label = struct.unpack("<4sIII4s", header)
         if (magic, version, label) != (b"glTF", 2, b"JSON") or json_size % 4:
-            raise ValueError("expected a glTF 2.0 binary model")
+            raise ResidentError("expected a glTF 2.0 binary model")
         if size != path.stat().st_size or size > limit or json_size + 28 > size:
-            raise ValueError("invalid model length")
+            raise ResidentError("invalid model length")
         doc = json.loads(source.read(json_size))
         binary_size, kind = struct.unpack("<I4s", source.read(8))
         if kind != b"BIN\0" or binary_size % 4 or json_size + 28 + binary_size != size:
-            raise ValueError("expected a single embedded buffer")
+            raise ResidentError("expected a single embedded buffer")
         data = bytearray(binary_size)
         if source.readinto(data) != binary_size:
-            raise ValueError("truncated GLB buffer")
+            raise ResidentError("truncated GLB buffer")
     if doc.get("buffers") != [{"byteLength": len(data)}]:
-        raise ValueError("expected one aligned internal buffer")
+        raise ResidentError("expected one aligned internal buffer")
     return doc, data
 
 
 def _read_model(path: Path, slots: Sequence[str]) -> tuple[dict, bytearray]:
     doc, data = read_glb(path)
     if doc.get("animations"):
-        raise ValueError("expected an unanimated MirrorLife resident")
+        raise ResidentError("expected an unanimated MirrorLife resident")
     nodes = doc.get("nodes", [])
     if [node.get("name") for node in nodes] != list(slots):
-        raise ValueError("model slot names or order do not match this motion")
+        raise ResidentError("model slot names or order do not match this motion")
     if any("matrix" in node or "children" in node or "skin" in node for node in nodes):
-        raise ValueError("expected independent rigid nodes")
+        raise ResidentError("expected independent rigid nodes")
     return doc, data
 
 
@@ -76,9 +76,9 @@ def animate(
     subtract the first frame's root position, expressed in source centimetres.
     """
     if len(slots) != clip.parts or len(set(slots)) != clip.parts:
-        raise ValueError("motion requires one unique slot name per part")
+        raise ResidentError("motion requires one unique slot name per part")
     if Path(model).resolve() == Path(output).resolve():
-        raise ValueError("choose a new file for the animation")
+        raise ResidentError("choose a new file for the animation")
     doc, buf = _read_model(Path(model), slots)
     animation = {"name": Path(model).stem, "channels": [], "samplers": []}
     frames = clip.frames + int(close_loop)
@@ -103,7 +103,7 @@ def animate(
     doc["accessors"][time_id].update(min=[0.0], max=[struct.unpack_from("<f", times, -4)[0]])
     x, y, z = origin_cm
     if not all(math.isfinite(v) for v in origin_cm):
-        raise ValueError("expected a finite animation origin")
+        raise ResidentError("expected a finite animation origin")
     doc.setdefault("extras", {})["subtracted_origin_cm"] = [x, y, z]
     offset = (x / 100, z / 100, y / 100)
     for slot, node in enumerate(doc["nodes"]):

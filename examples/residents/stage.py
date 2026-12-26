@@ -15,11 +15,13 @@ import argparse
 import json
 import math
 import os
+import struct
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from residents.glb import read_glb, write_glb
+from residents.motion import ResidentError
 
 ROOMS = {
     "tea": "kitchen",
@@ -34,7 +36,7 @@ ROOMS = {
 def _unit(vector):
     length = math.hypot(*vector)
     if length < 1e-8:
-        raise ValueError("invalid camera direction")
+        raise ResidentError("invalid camera direction")
     return [v / length for v in vector]
 
 
@@ -60,11 +62,11 @@ def add_actor(doc, data, path, role):
     actor, buf = read_glb(path)
     metadata = actor.get("extras", {})
     if metadata.get("model", role) != role:
-        raise ValueError("actor and role do not match")
+        raise ResidentError("actor and role do not match")
     if any(metadata.get("subtracted_origin_cm", [])):
-        raise ValueError("export your actor without --local to use the original room coordinates")
+        raise ResidentError("export your actor without --local to use the original room coordinates")
     if actor.get("textures") or actor.get("skins") or len(actor.get("animations", [])) != 1:
-        raise ValueError("expected a rigid MirrorLife animation with solid materials")
+        raise ResidentError("expected a rigid MirrorLife animation with solid materials")
     indices = {}
     materials = {}
     nodes = {}
@@ -76,7 +78,7 @@ def add_actor(doc, data, path, role):
             start = view.get("byteOffset", 0)
             size = view["byteLength"]
             if start < 0 or size < 1 or start + size > len(buf):
-                raise ValueError("invalid actor buffer view")
+                raise ResidentError("invalid actor buffer view")
             data.extend(b"\0" * (-len(data) % 4))
             view["byteOffset"] = len(data)
             data.extend(buf[start:start + size])
@@ -90,7 +92,7 @@ def add_actor(doc, data, path, role):
         if node["name"] == "Exhibition_table":
             continue
         if "children" in node or "mesh" not in node:
-            raise ValueError("actor must have one mesh per top-level node")
+            raise ResidentError("actor must have one mesh per top-level node")
         primitives = []
         for p in actor["meshes"][node["mesh"]]["primitives"]:
             material = p["material"]
@@ -118,9 +120,9 @@ def add_actor(doc, data, path, role):
 
 def assemble(assets: Path, role: str, output: Path, actor: Path | None = None) -> None:
     if output.exists():
-        raise ValueError("--output already exists, choose another name")
+        raise ResidentError("--output already exists, choose another name")
     if role == "recital" and actor is not None:
-        raise ValueError("the recital sample provides a camera and room only")
+        raise ResidentError("the recital sample provides a camera and room only")
     roles = json.loads((assets / "characters/index.json").read_bytes())["roles"]
     lookup = {r["model"] or "recital": r for r in roles}
     room = assets / "scenes" / f"{ROOMS[role]}.glb"
@@ -142,22 +144,46 @@ def assemble(assets: Path, role: str, output: Path, actor: Path | None = None) -
     write_glb(output, doc, data)
 
 
+class Parser(argparse.ArgumentParser):
+    hint = "missing or ambiguous arguments. Use --assets, --role and --output. See --help."
+
+    def error(self, message):
+        # Some Python versions include raw arguments here even with exit_on_error=False.
+        super().error(self.hint)
+
+    def report(self, message):
+        """Show a diagnostic supplied by the application, never argparse's raw message."""
+        super().error(message)
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = Parser(prog="stage.py", description=__doc__, exit_on_error=False,
+                    formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--assets", type=Path, required=True, help="root of the MirrorLife-Assets dataset")
     parser.add_argument("--role", required=True, choices=ROOMS)
     parser.add_argument("--output", type=Path, required=True, help="new GLB file")
     parser.add_argument("--actor", type=Path, help="custom world-space GLB from replay.py")
-    args = parser.parse_args()
+    try:
+        args, extras = parser.parse_known_args()
+    except argparse.ArgumentError as exc:
+        if exc.argument_name == "--role":
+            parser.report("--role expects one of " + ", ".join(ROOMS))
+        if exc.argument_name:
+            parser.report(f"invalid or missing value for {exc.argument_name}. See --help.")
+        parser.report(parser.hint)
+    if extras:
+        parser.report("unknown option or extra argument. See --help.")
     try:
         assemble(args.assets, args.role, args.output, args.actor)
     except OSError as exc:
         options = {args.actor: "--actor", args.output: "--output"}
         source = options.get(Path(exc.filename), "--assets") if exc.filename else "file I/O"
         reason = os.strerror(exc.errno) if exc.errno else "operation failed"
-        parser.error(f"{source}: {reason}")
-    except (ValueError, KeyError, IndexError) as exc:
-        parser.error(str(exc))
+        parser.report(f"{source}: {reason}")
+    except ResidentError as exc:
+        parser.report(str(exc))
+    except (ValueError, TypeError, LookupError, AttributeError, ArithmeticError, RuntimeError, struct.error):
+        parser.report("invalid scene or animation data. Check --assets and any custom --actor.")
     print("wrote staged GLB (--output)")
 
 

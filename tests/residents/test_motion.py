@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import csv
 import errno
 import io
 import json
@@ -257,12 +258,59 @@ class ResidentCliTest(unittest.TestCase):
         self.assertIn("truncated GLB", self.cli(stage, "--role", "tea", "--actor", target,
                                                "--output", self.assets / "private_room.glb", error=True))
 
+    def test_unknown_arguments_do_not_echo_values(self):
+        secret = self.assets / "private_draft file.glb"
+        for module, base in ((replay, ()), (stage, ("--role", "tea", "--output", secret))):
+            for extra in (("--outpt", secret), (f"--outpt={secret}",), (secret,)):
+                with self.subTest(script=module.__name__):
+                    error = self.cli(module, *base, *extra, error=True)
+                    self.assertIn("unknown option", error)
+                    self.assertIn("--help", error)
+        self.assertFalse(secret.exists())
+
+    def test_bad_option_values_keep_only_known_names(self):
+        secret = self.assets / "private_input"
+        for option in ("--time", "--slot", "--local"):
+            with self.subTest(option=option):
+                self.assertIn(option, self.cli(replay, f"{option}={secret}", error=True))
+        self.assertIn("--time", self.cli(replay, "--time", secret, error=True))
+        self.assertIn("--slot", self.cli(replay, "--slot", secret, error=True))
+        self.assertIn("--role", self.cli(stage, "--role", secret, "--output", secret, error=True))
+        self.assertIn("--help", self.cli(replay, f"--l={secret}", error=True))
+        self.assertIn("--help", self.cli(stage, f"--a={secret}", error=True))
+        self.assertFalse(secret.exists())
+
     def test_file_error_message_is_not_echoed(self):
         failure = PermissionError(errno.EACCES, "private_message", str(self.assets / "private_index"))
         output = self.assets / "private_scene.glb"
         with patch.object(Path, "read_bytes", side_effect=failure):
             self.assertIn("--assets", self.cli(replay, "--list", error=True))
             self.assertIn("--assets", self.cli(stage, "--role", "tea", "--output", output, error=True))
+
+    def test_csv_errors_identify_columns_without_quoting_the_cells(self):
+        edited = self.assets / "private_edits.csv"
+        header = "frame,slot,x_cm,y_cm,z_cm,qx,qy,qz,qw\n"
+        for col, field in enumerate(header.strip().split(",")):
+            values = ["0"] * 8 + ["1"]
+            values[col] = "private_draft"
+            edited.write_text(header + ",".join(values) + "\n", encoding="utf-8")
+            with self.subTest(field=field):
+                issue = self.cli(replay, "--edited", edited, error=True)
+                self.assertIn("CSV line 2", issue)
+                self.assertIn(field, issue)
+
+    def test_malformed_input_does_not_print_payloads(self):
+        target = self.assets / "private_edits.csv"
+        self.addCleanup(csv.field_size_limit, csv.field_size_limit(64))
+        target.write_text("private_" + "x" * 80, encoding="utf-8")
+        self.assertIn("--edited", self.cli(replay, "--edited", target, error=True))
+        (self.assets / "characters/index.json").write_text('{"roles": null}')
+        output = self.assets / "private_room.glb"
+        self.assertIn("--assets", self.cli(stage, "--role", "tea", "--output", output, error=True))
+        self.assertFalse(output.exists())
+        catalog = self.assets / "motions/index.json"
+        catalog.write_text('{"clips": {"private_label": {}}}')
+        self.assertIn("--list", self.cli(replay, "--clip", "absent", error=True))
 
     def test_file_errors(self):
         missing = self.assets / "private_missing" / "private_file"

@@ -20,6 +20,10 @@ _LIMIT = 128 * 1024 * 1024
 _FIELDS = ("frame", "slot", "x_cm", "y_cm", "z_cm", "qx", "qy", "qz", "qw")
 
 
+class ResidentError(ValueError):
+    """An input diagnostic that omits filenames, raw values and user-defined labels."""
+
+
 class Pose(NamedTuple):
     x: float
     y: float
@@ -38,7 +42,7 @@ class Pose(NamedTuple):
 def _unit(q: tuple[float, ...]) -> tuple[float, ...]:
     scale = math.hypot(*q)
     if not (0.999 <= scale <= 1.001):
-        raise ValueError("expected an XYZW unit quaternion")
+        raise ResidentError("expected an XYZW unit quaternion")
     return tuple(v / scale for v in q)
 
 
@@ -70,29 +74,29 @@ class Clip:
 
     def __post_init__(self) -> None:
         if any(type(n) is not int for n in (self.parts, self.frames, self.hz)):
-            raise ValueError("RLC1 counts must be integers")
+            raise ResidentError("RLC1 counts must be integers")
         if not (0 < self.parts <= 1024 and 0 < self.hz <= 1000 and self.frames > 0):
-            raise ValueError("invalid part count, sample rate or frame count")
+            raise ResidentError("invalid part count, sample rate or frame count")
         length = self.parts * self.frames * _POSE.size
         if not isinstance(self._body, bytes) or length > _LIMIT or length != len(self._body):
-            raise ValueError("unexpected RLC1 payload length")
+            raise ResidentError("unexpected RLC1 payload length")
         for index, pose in enumerate(_POSE.iter_unpack(self._body)):
             if not all(math.isfinite(x) for x in pose) or abs(math.hypot(*pose[3:]) - 1) > 0.001:
                 frame, slot = divmod(index, self.parts)
-                raise ValueError(f"invalid transform at frame {frame}, slot {slot}")
+                raise ResidentError(f"invalid transform at frame {frame}, slot {slot}")
 
     @classmethod
     def read(cls, path: Path | str) -> Clip:
         with Path(path).open("rb") as source:
             header = source.read(_HEADER.size)
             if len(header) != _HEADER.size:
-                raise ValueError("truncated RLC1 header")
+                raise ResidentError("truncated RLC1 header")
             magic, parts, frames, hz = _HEADER.unpack(header)
             if magic != b"RLC1":
-                raise ValueError("expected the RLC1 file signature")
+                raise ResidentError("expected the RLC1 file signature")
             size = parts * frames * _POSE.size
             if size > _LIMIT:
-                raise ValueError("motion exceeds the reader's 128 MiB limit")
+                raise ResidentError("motion exceeds the reader's 128 MiB limit")
             # Reading one extra byte rejects trailing frames and mixed clips.
             return cls(parts, frames, hz, source.read(size + 1))
 
@@ -105,9 +109,9 @@ class Clip:
             if not count:
                 parts = len(poses)
             if not parts or len(poses) != parts:
-                raise ValueError(f"inconsistent slot count at frame {count}")
+                raise ResidentError(f"inconsistent slot count at frame {count}")
             if len(data) + parts * _POSE.size > _LIMIT:
-                raise ValueError("motion exceeds the reader's 128 MiB limit")
+                raise ResidentError("motion exceeds the reader's 128 MiB limit")
             for pose in poses:
                 data.extend(_POSE.pack(*pose))
             count += 1
@@ -135,7 +139,7 @@ class Clip:
     def sample(self, seconds: float, *, loop: bool = False) -> tuple[Pose, ...]:
         """Lerp positions and slerp rotations. Clamp at both ends unless looping."""
         if not math.isfinite(seconds):
-            raise ValueError("expected a finite playback time")
+            raise ResidentError("expected a finite playback time")
         t = seconds % self.period if loop else min(max(seconds, 0.0), self.last_time)
         u = t * self.hz
         i = min(math.floor(u), self.frames - 1)
@@ -158,18 +162,34 @@ class Clip:
     @classmethod
     def from_csv(cls, path: Path | str, *, parts: int, hz: int) -> Clip:
         if parts <= 0:
-            raise ValueError("expected a positive slot count")
+            raise ResidentError("expected a positive slot count")
         data = bytearray()
         with Path(path).open(encoding="utf-8-sig", newline="") as source:
             rows = csv.reader(source)
             if tuple(next(rows, [])) != _FIELDS:
-                raise ValueError("unexpected motion CSV header")
+                raise ResidentError("unexpected motion CSV header")
             for index, row in enumerate(rows):
-                if len(row) != len(_FIELDS) or tuple(map(int, row[:2])) != divmod(index, parts):
-                    raise ValueError(f"unexpected frame or slot at CSV line {index + 2}")
+                if len(row) != len(_FIELDS):
+                    raise ResidentError(f"expected {len(_FIELDS)} fields at CSV line {rows.line_num}")
+                try:
+                    position = int(row[0]), int(row[1])
+                except ValueError:
+                    raise ResidentError(f"invalid frame or slot at CSV line {rows.line_num}") from None
+                if position != divmod(index, parts):
+                    raise ResidentError(f"unexpected frame or slot at CSV line {rows.line_num}")
                 if len(data) + _POSE.size > _LIMIT:
-                    raise ValueError("motion exceeds the reader's 128 MiB limit")
-                data.extend(_POSE.pack(*map(float, row[2:])))
+                    raise ResidentError("motion exceeds the reader's 128 MiB limit")
+                # float() quotes the input by default. Report only the column and line.
+                values = []
+                for column in range(2, len(_FIELDS)):
+                    try:
+                        values.append(float(row[column]))
+                    except ValueError:
+                        raise ResidentError(f"invalid {_FIELDS[column]} at CSV line {rows.line_num}") from None
+                try:
+                    data.extend(_POSE.pack(*values))
+                except OverflowError:
+                    raise ResidentError(f"transform out of range at CSV line {rows.line_num}") from None
         if len(data) % (parts * _POSE.size):
-            raise ValueError("incomplete final CSV frame")
+            raise ResidentError("incomplete final CSV frame")
         return cls(parts, len(data) // (parts * _POSE.size), hz, bytes(data))

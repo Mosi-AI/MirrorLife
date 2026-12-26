@@ -11,7 +11,12 @@ import json
 import math
 from pathlib import Path
 import re
+import sys
 from typing import NamedTuple
+
+
+class EditorError(ValueError):
+    """A public validation reason containing only fixed text and checked numbers."""
 
 
 # Most architecture is authored in world space with [0, 0, 0] pivots. Do not
@@ -119,13 +124,13 @@ def _unique(pairs):
     result = {}
     for key, value in pairs:
         if key in result:
-            raise ValueError(f"Duplicate JSON field {key!r}")
+            raise EditorError("Duplicate JSON field")
         result[key] = value
     return result
 
 
 def _invalid(value):
-    raise ValueError(f"Invalid JSON number {value!r}")
+    raise EditorError("Invalid JSON number")
 
 
 def load_json(raw: bytes):
@@ -134,13 +139,13 @@ def load_json(raw: bytes):
 
 def _real(value):
     if type(value) not in (int, float) or not -1e8 < value < 1e8:
-        raise ValueError("Expected a finite number in the scene range")
+        raise EditorError("Expected a finite number in the scene range")
     return value
 
 
 def xyz(values):
     if not isinstance(values, (tuple, list)) or len(values) != 3:
-        raise ValueError("Expected three numbers")
+        raise EditorError("Expected three numbers")
     return tuple(_real(v) for v in values)
 
 
@@ -150,7 +155,7 @@ def angle(degrees):
 
 def mesh_path(key):
     if not isinstance(key, str) or not re.fullmatch(r"[A-Za-z0-9_]{1,128}", key):
-        raise ValueError(f"Invalid mesh name {key!r}")
+        raise EditorError("Invalid mesh name")
     art = "RL_" + key if key in ("Gate", "Board") else key
     return f"/Game/Qilan/Meshes/SM_{art}.SM_{art}"
 
@@ -175,21 +180,21 @@ class World:
         self.sha = hashlib.sha256(raw).hexdigest()
         doc = self.doc = load_json(raw)
         if not isinstance(doc, dict) or type(doc.get("format")) is not int or doc["format"] != 1 or doc.get("unit") != "metre":
-            raise ValueError("Expected MirrorLife world format 1 in metres")
+            raise EditorError("Expected MirrorLife world format 1 in metres")
         self.objects = doc["objects"]
         self.meshes = {m["name"]: m for m in doc["meshes"]}
         self.views = {v["key"]: v for v in doc["views"]}
         if len(self.meshes) != len(doc["meshes"]) or len(self.views) != len(doc["views"]):
-            raise ValueError("Duplicate mesh or view key")
+            raise EditorError("Duplicate mesh or view key")
         if not isinstance(self.objects, list) or not self.objects:
-            raise ValueError("No objects in this world")
+            raise EditorError("No objects in this world")
         for index, row in enumerate(self.objects):
             if not isinstance(row, list) or len(row) != 5 or row[0] not in self.meshes:
-                raise ValueError(f"Invalid object #{index}")
+                raise EditorError(f"Invalid object #{index}")
             xyz(row[1])
             _real(row[2])
             if min(abs(s) for s in xyz(row[3])) <= 1e-8:
-                raise ValueError(f"Zero scale on #{index}")
+                raise EditorError(f"Zero scale on #{index}")
         self._allowed = set()
         for key, parts in DECOR.items():
             m = self.meshes.get(key)
@@ -202,7 +207,7 @@ class World:
 
     def row(self, index):
         if type(index) is not int or not 0 <= index < len(self.objects):
-            raise ValueError(f"Unknown object index {index!r}")
+            raise EditorError("Unknown object index")
         return self.objects[index]
 
     def editable(self, index):
@@ -234,12 +239,12 @@ class World:
         if args.box:
             low, high = xyz(args.box[:3]), xyz(args.box[3:])
             if any(a > b for a, b in zip(low, high)):
-                raise ValueError("Box minimum exceeds maximum")
+                raise EditorError("Box minimum exceeds maximum")
         matches = set()
         for pattern in patterns:
             keys = [name for name in self.meshes if fnmatch.fnmatchcase(name, pattern)]
             if pattern in args.match and not keys:
-                raise ValueError(f"No mesh matches {pattern!r}")
+                raise EditorError("No mesh matches --match")
             matches.update(keys)
         categories = {k: category(self.meshes[k]) for k in matches}
         filtered = Counter()
@@ -274,9 +279,9 @@ class World:
         instances = {key: ids for key, ids in batches.items() if len(ids) > 1}
         actors = len(rows) - sum(len(ids) - 1 for ids in instances.values())
         if not rows:
-            raise ValueError("No matching placements in this season and box")
+            raise EditorError("No matching placements in this season and box")
         if actors > limit:
-            raise ValueError(f"{actors} actors exceed --limit {limit}. Narrow the filter or raise the limit.")
+            raise EditorError(f"{actors} actors exceed --limit {limit}. Narrow the filter or raise the limit.")
         paths = {}
         size = 0
         for i in rows:
@@ -286,27 +291,27 @@ class World:
             path = paths[key] = mesh_path(key)
             disk = Path(content) / (path.split(".")[0][len("/Game/"):] + ".uasset")
             if not disk.is_file():
-                raise ValueError(f"Missing editor mesh {disk.name}. Install the matching uncooked content.")
+                raise EditorError("Missing editor mesh. Check --content and install the matching uncooked assets.")
             size += disk.stat().st_size
         if size > mesh_mib * 1024**2:
-            raise ValueError(f"{size / 1024**2:.2f} MiB of mesh packages exceed --mesh-mib {mesh_mib}")
+            raise EditorError(f"{size / 1024**2:.2f} MiB of mesh packages exceed --mesh-mib {mesh_mib}")
         view = self.views.get(args.view or default_view)
         if not view:
-            raise ValueError(f"Unknown camera {args.view or default_view}")
+            raise EditorError("Unknown camera. Check --view or the preset camera.")
         if not 1 < _real(view["fov"]) < 179 or math.dist(xyz(view["pos"]), xyz(view["aim"])) < 1e-5:
-            raise ValueError("Invalid camera")
+            raise EditorError("Invalid camera")
         return Selection(rows, view, paths, size, instances, dict(filtered))
 
     def operation(self, index, position_cm, rotation_deg, scale):
         """Validate the UE actor and encode only planar translation and yaw."""
         if not self.editable(index):
-            raise ValueError(f"Reference object #{index} cannot be exported")
+            raise EditorError(f"Reference object #{index} cannot be exported")
         key, old, yaw, original_scale, _ = self.row(index)
         x, y, z = xyz(position_cm)
         pitch, final_yaw, roll = xyz(rotation_deg)
         if (abs(z - old[2] * 100) > 0.001 or abs(angle(pitch)) > 0.001 or abs(angle(roll)) > 0.001
                 or math.dist(xyz(scale), original_scale) > 0.00001):
-            raise ValueError(f"#{index}: keep Z, pitch, roll and scale unchanged")
+            raise EditorError(f"#{index}: keep Z, pitch, roll and scale unchanged")
         op = {"row": index, "mesh": key, "x_m": round(x / 100, 6), "y_m": round(y / 100, 6),
               "yaw_deg": round(yaw + angle(final_yaw - yaw), 5)}
         self.checked(op)
@@ -314,17 +319,17 @@ class World:
 
     def checked(self, op):
         if not isinstance(op, dict) or set(op) != {"row", "mesh", "x_m", "y_m", "yaw_deg"}:
-            raise ValueError("Invalid operation fields")
+            raise EditorError("Invalid operation fields")
         i = op["row"]
         key, pos, yaw, scale, extra = self.row(i)
         if not self.editable(i) or op["mesh"] != key:
-            raise ValueError(f"Disallowed edit at row {i}")
+            raise EditorError(f"Disallowed edit at row {i}")
         x, y, a = (_real(op[k]) for k in ("x_m", "y_m", "yaw_deg"))
         if (math.dist(pos[:2], (x, y)) * 100 > MAX_SHIFT_CM + 1e-6
                 or abs(a - yaw) > MAX_YAW_DEG + 1e-6):
-            raise ValueError(f"#{i}: maximum move is {MAX_SHIFT_CM:g} cm and {MAX_YAW_DEG:g} degrees")
+            raise EditorError(f"#{i}: maximum move is {MAX_SHIFT_CM:g} cm and {MAX_YAW_DEG:g} degrees")
         if max(abs(x - pos[0]), abs(y - pos[1])) < 5e-7 and abs(a - yaw) < 5e-5:
-            raise ValueError(f"#{i} has no change. Select only moved decorations.")
+            raise EditorError(f"#{i} has no change. Select only moved decorations.")
         return [key, [x, y, pos[2]], a, scale, extra]
 
     def patch(self, operations):
@@ -335,17 +340,17 @@ class World:
     def apply(self, patch):
         if (not isinstance(patch, dict) or set(patch) != {"format", "world_sha256", "operations"}
                 or patch["format"] != PATCH_FORMAT or patch["world_sha256"] != self.sha):
-            raise ValueError("Wrong patch format or stale world fingerprint")
+            raise EditorError("Wrong patch format or stale world fingerprint")
         ops = patch["operations"]
         if not isinstance(ops, list) or not 1 <= len(ops) <= 64:
-            raise ValueError("Expected 1 to 64 changes")
+            raise EditorError("Expected 1 to 64 changes")
         objects = self.objects.copy()
         seen = set()
         for op in ops:
             updated = self.checked(op)
             i = op["row"]
             if i in seen:
-                raise ValueError(f"Duplicate edit at #{i}")
+                raise EditorError(f"Duplicate edit at #{i}")
             seen.add(i)
             objects[i] = updated
         return {**self.doc, "objects": objects}
@@ -354,7 +359,7 @@ class World:
 def write_new(path, data, *, pretty=False):
     path = Path(path)
     if path.suffix.lower() != ".json":
-        raise ValueError("Use a new .json filename")
+        raise EditorError("Use a new .json filename")
     payload = json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2 if pretty else None,
                          separators=None if pretty else (",", ":")).encode()
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -380,9 +385,12 @@ def add_filters(parser):
 
 def describe(world, selection):
     count = sum(world.editable(i) for i in selection.rows)
+    view = selection.view["key"]
+    if not isinstance(view, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", view):
+        view = "(custom)"
     return (f"{len(selection.rows)}/{len(world.objects)} placements, {selection.actors} actors, "
             f"{len(selection.instances)} ISM groups, {len(selection.paths)} mesh packages, "
-            f"{selection.size / 1024**2:.2f} MiB on disk, {count} support pose export, view {selection.view['key']}. "
+            f"{selection.size / 1024**2:.2f} MiB on disk, {count} support pose export, view {view}. "
             f"Omitted: {selection.omissions}")
 
 
@@ -392,8 +400,53 @@ def describe_row(world, index):
             f"x_m={x} y_m={y} z_m={z} yaw_deg={yaw}")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+class EditorParser(argparse.ArgumentParser):
+    """CLI diagnostics may be shared. Never echo argument values or OS messages."""
+
+    def error(self, message):
+        # argparse quotes invalid options, values and positional arguments.
+        option = re.match(r"argument (--[a-z-]+):", message)
+        reason = f"Invalid value for {option[1]}" if option else "Invalid arguments"
+        super().error(f"{reason}. Run with --help for usage.")
+
+    def failure(self, exc, args):
+        from static_contacts import ContactError
+
+        if isinstance(exc, FileExistsError):
+            option = "--paired" if getattr(args, "paired", None) else "--out"
+            reason = f"Destination already exists. Choose a new {option} location."
+        elif isinstance(exc, OSError):
+            option = "Editor files"
+            if isinstance(exc.filename, str):
+                path = Path(exc.filename)
+                for name in ("world", "patch", "paired", "out", "content"):
+                    value = getattr(args, name, None)
+                    if value and (path == value or value in path.parents):
+                        option = "--" + name
+                        break
+                if path == args.world.parent / "rigid.bin" and path != args.world:
+                    option = "rigid.bin beside --world"
+            if isinstance(exc, FileNotFoundError):
+                reason = f"{option}: file or directory not found."
+            elif isinstance(exc, PermissionError):
+                reason = f"{option}: permission denied."
+            else:
+                reason = f"{option}: file I/O failed. Check paths, permissions and disk space."
+        elif isinstance(exc, json.JSONDecodeError):
+            reason = f"Invalid JSON at line {exc.lineno}, column {exc.colno}."
+        elif isinstance(exc, UnicodeError):
+            reason = "Invalid text encoding. Use UTF-8 JSON."
+        elif isinstance(exc, (EditorError, ContactError)):
+            reason = str(exc)
+        elif isinstance(exc, KeyError):
+            reason = "Missing required field in the world, patch or contact data."
+        else:
+            reason = f"Cannot process editor data ({type(exc).__name__}). Check the input format."
+        super().error(reason)
+
+
+def main(argv=None):
+    parser = EditorParser(prog="world_edits.py", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     plan = commands.add_parser("plan", help="inspect a subset without starting UE")
     plan.add_argument("--world", type=Path, required=True)
@@ -406,7 +459,7 @@ def main():
     mode = apply.add_mutually_exclusive_group(required=True)
     mode.add_argument("--out", type=Path, help="editor preview only, without matching collision changes")
     mode.add_argument("--paired", type=Path, help="new directory for synchronized world.json and rigid.bin")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         world = World(args.world)
         if args.command == "plan":
@@ -421,13 +474,15 @@ def main():
                 from static_contacts import write_pair
 
                 write_pair(world, patch, args.paired)
-                print(f"Saved synchronized world.json and rigid.bin in {args.paired}")
+                print("Saved synchronized world.json and rigid.bin (--paired)")
             else:
                 write_new(args.out, world.apply(patch))
-                print(f"Saved {len(patch['operations'])} placements to {args.out} for editor preview only")
-    except (OSError, KeyError, TypeError, ValueError) as exc:
-        parser.error(str(exc))
+                print(f"Saved {len(patch['operations'])} placements for editor preview only (--out)")
+    except Exception as exc:
+        parser.failure(exc, args)
 
 
 if __name__ == "__main__":
+    # In isolated Python, resolve the companion contact module beside this script.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     main()
