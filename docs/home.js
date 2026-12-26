@@ -1,3 +1,44 @@
+const feature = document.querySelector('#feature')
+const startFilm = document.querySelector('#start-film')
+const filmError = document.querySelector('#feature-error')
+feature.controls = false
+feature.tabIndex = -1
+startFilm.hidden = false
+
+function showControls () {
+  feature.controls = true
+  feature.tabIndex = 0
+  startFilm.hidden = true
+}
+
+startFilm.addEventListener('click', () => {
+  showControls()
+  filmError.hidden = true
+  feature.focus({preventScroll: true})
+  feature.play().catch(() => { if (feature.error) filmError.hidden = false })
+})
+feature.addEventListener('play', showControls)
+feature.addEventListener('error', () => {
+  showControls()
+  filmError.hidden = false
+})
+feature.addEventListener('ended', () => {
+  if (document.fullscreenElement) return
+  feature.controls = false
+  feature.tabIndex = -1
+  startFilm.hidden = false
+  if (document.activeElement === feature) startFilm.focus({preventScroll: true})
+})
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && feature !== document.pictureInPictureElement) feature.pause()
+})
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting && feature !== document.pictureInPictureElement && !document.fullscreenElement) feature.pause()
+  })
+  observer.observe(feature)
+}
+
 const seasons = document.querySelectorAll('.switcher button')
 const scene = document.querySelector('#landscape')
 const time = document.querySelector('#time')
@@ -39,6 +80,7 @@ if (modal.showModal) {
       failed.hidden = true
       failed.querySelector('a').href = link.href
       film.src = link.href
+      feature.pause()
       modal.showModal()
       film.play().catch(() => { if (film.error) failed.hidden = false })
     })

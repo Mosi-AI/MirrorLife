@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f7f1">
   <title>MirrorLife · 和机器人住进同一个家</title>
-  <meta name="description" content="走进 MirrorLife 的数字住宅，沿 68 个视角探索四季、家庭生活与人机协作。">
+  <meta name="description" content="观看《再挤一挤》中文正片，在浏览器里走进 MirrorLife 的 3D 别墅。和机器狗逛庭院，走进厨房看阿木泡茶，去地下室打一场球。">
   <link rel="icon" href="media/mirrorlife-mark.svg">
-  <link rel="preload" as="image" href="media/site/autumn.webp">
+  <link rel="preload" as="image" href="media/site/family.webp">
+  <link rel="preconnect" href="https://www.cvlab.site">
   <link rel="stylesheet" href="home.css">
   <script src="home.js" defer></script>
 </head>
@@ -22,16 +23,44 @@
 <header>
   <a class="brand" href="#top"><img src="media/mirrorlife.svg" alt="MirrorLife" width="610" height="104"></a>
   <nav aria-label="首页导航">
-    <a href="#seasons">四季庭院</a><a href="#spaces">空间导览</a><a href="#life">生活片段</a><a href="#future">项目愿景</a>
+    <a href="#film">正片</a><a href="#seasons">四季庭院</a><a href="#spaces">空间导览</a><a href="#life">生活片段</a><a href="#future">关于项目</a>
   </nav>
-  <a class="pill ink" href="house/index.html">进入住宅 <svg aria-hidden="true"><use href="#ne"/></svg></a>
+  <a class="pill ink" href="https://www.cvlab.site/mirrorlife/">在线试玩 <svg aria-hidden="true"><use href="#ne"/></svg></a>
 </header>
 <main id="main">
+  <section id="film" class="premiere" aria-label="再挤一挤 · 中文正片">
+    <div class="screen">
+      <video id="feature" aria-label="再挤一挤，中文正片，中英双语字幕" playsinline controls preload="none" poster="media/site/family.webp" width="1920" height="1080">
+        <source src="https://www.cvlab.site/video/media/MirrorLife-Web-720p60-R23.mp4" type="video/mp4" media="(max-width: 740px)">
+        <source src="https://www.cvlab.site/video/media/MirrorLife-Web-1080p60-R23.mp4" type="video/mp4">
+      </video>
+      <button id="start-film" type="button" aria-controls="feature" aria-label="播放中文正片《再挤一挤》，5 分 17 秒" hidden>
+        <span class="now-showing"><span class="play-disc"><svg aria-hidden="true"><use href="#play"/></svg></span>
+        <span class="billing"><strong>再挤一挤</strong><span>播放中文正片 <span class="duration">05:17</span></span></span></span>
+      </button>
+    </div>
+    <div class="film-caption">
+      <div><h1>和机器人住进同一个家<span>。</span></h1>
+        <p>全家福里还给你留了个位置。<a href="https://www.cvlab.site/mirrorlife/">在线排队，进屋逛 10 分钟</a></p>
+      </div>
+      <div class="film-links">
+        <a class="text-link" href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/playtest/MirrorLife-v0.1.0-Windows-x64.zip?download=true">Windows 试玩 <span>7.47 GB</span><svg aria-hidden="true"><use href="#ne"/></svg></a>
+        <a class="text-link" href="https://github.com/Mosi-AI/MirrorLife">GitHub <svg aria-hidden="true"><use href="#ne"/></svg></a>
+        <a class="text-link" href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets">3D 资产 <svg aria-hidden="true"><use href="#ne"/></svg></a>
+      </div>
+    </div>
+    <p id="feature-error" role="status" hidden>高清播放遇到问题。<a href="https://www.cvlab.site/video/?lang=zh&amp;q=hd">在放映页选择清晰度</a></p>
+    <details class="film-notes">
+      <summary>中英双语字幕、其他语言与制作署名</summary>
+      <p>本页播放普通话配音的完整影片，画面带中英字幕。<a href="https://www.cvlab.site/video/?lang=zh&amp;q=hd">前往放映页选择清晰度、英语或韩语配音</a>。</p>
+      <p>钢琴采样来自 Alexander Holm 的 <a href="https://github.com/sfzinstruments/SalamanderGrandPiano/tree/3382bf9496bba2486f5ab0de55a264d1dfc38404">Salamander Grand Piano v3</a>，由 kinwie 制作 FLAC 版，采用 <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>。项目对采样做了裁切、单声道混合、滤波、调音、电平调整与编码，用于影片的立体声演奏。</p>
+    </details>
+  </section>
   <section class="hero" id="seasons" aria-label="庭院的四季与昼夜">
-    <img id="landscape" alt="落日照亮庭院的红叶和木格栅" width="1920" height="1080" fetchpriority="high" src="media/site/autumn.webp">
+    <img id="landscape" alt="落日照亮庭院的红叶和木格栅" width="1920" height="1080" loading="lazy" src="media/site/autumn.webp">
     <div class="intro">
-      <h1>和机器人<br>住进同一个家<span>。</span></h1>
-      <p>一座数字住宅，探索人与机器人共同生活的未来。</p>
+      <h2>同一座庭院<br>四季的光<span>。</span></h2>
+      <p>从春天的第一缕晨光，到冬夜亮起的窗灯。</p>
       <a class="pill cream" data-film="四季与昼夜" href="media/seasons-day.mp4">
         <svg aria-hidden="true"><use href="#play"/></svg> 观看四季短片 <span>00:20</span>
       </a>
@@ -80,7 +109,7 @@
     <div><p>如果一个机器人和一家人共同生活一年，它会学到什么？</p>
     <p>我们希望这里的居民有自己的作息、爱好和记忆，昨天的相处会改变今天的选择。玩家可以通过游戏和 VR 走进这个世界，研究者也能反复观察机器人如何融入一家的日常。</p>
     <p>下一步，我们希望和社区一起，让一个个家庭连成街区和城市。</p>
-    <a class="text-link" href="media/residence.mp4" data-film="《再挤一挤》预告"><svg aria-hidden="true"><use href="#play"/></svg> 观看《再挤一挤》预告</a></div>
+    <a class="text-link" href="https://www.cvlab.site/mirrorlife/">在线试玩 MirrorLife <svg aria-hidden="true"><use href="#ne"/></svg></a></div>
     <aside class="initiators" lang="en" aria-labelledby="initiators-title">
       <h3 class="eyebrow" id="initiators-title">Project Initiators:</h3>
       <div>
