@@ -1,42 +1,78 @@
 const feature = document.querySelector('#feature')
+const stage = document.querySelector('#film')
 const startFilm = document.querySelector('#start-film')
+const closeFilm = document.querySelector('#close-film')
 const filmError = document.querySelector('#feature-error')
-feature.controls = false
-feature.tabIndex = -1
-startFilm.hidden = false
-
-function showControls () {
-  feature.controls = true
-  feature.tabIndex = 0
-  startFilm.hidden = true
+const toc = document.querySelector('.toc')
+const nav = document.querySelector('#nav')
+const setMenu = open => {
+  toc.setAttribute('aria-expanded', String(open))
+  toc.textContent = open ? '收起' : '目录'
 }
+toc.addEventListener('click', () => setMenu(toc.getAttribute('aria-expanded') !== 'true'))
+document.addEventListener('click', event => {
+  if (event.target !== toc) setMenu(false)
+})
+nav.addEventListener('focusout', event => {
+  if (event.relatedTarget && !nav.contains(event.relatedTarget) && event.relatedTarget !== toc) setMenu(false)
+})
 
-startFilm.addEventListener('click', () => {
-  showControls()
-  filmError.hidden = true
-  feature.focus({preventScroll: true})
-  feature.play().catch(() => { if (feature.error) filmError.hidden = false })
-})
-feature.addEventListener('play', showControls)
-feature.addEventListener('error', () => {
-  showControls()
-  filmError.hidden = false
-})
-feature.addEventListener('ended', () => {
-  if (document.fullscreenElement) return
-  feature.controls = false
-  feature.tabIndex = -1
+stage.classList.add('enhanced')
+startFilm.hidden = false
+function returnToPoster () {
+  feature.pause()
+  stage.classList.remove('screening')
   startFilm.hidden = false
-  if (document.activeElement === feature) startFilm.focus({preventScroll: true})
+  closeFilm.hidden = true
+  filmError.hidden = true
+  startFilm.focus({preventScroll: true})
+}
+function playbackError () {
+  filmError.hidden = false
+  closeFilm.hidden = false
+}
+startFilm.addEventListener('click', () => {
+  setMenu(false)
+  stage.classList.add('screening')
+  closeFilm.hidden = false
+  startFilm.hidden = true
+  filmError.hidden = true
+  feature.focus({preventScroll:true})
+  if (feature.ended) feature.currentTime = 0
+  if (feature.error) feature.load()
+  feature.play().catch(error => { if (error.name !== 'AbortError') playbackError() })
+})
+closeFilm.addEventListener('click', returnToPoster)
+feature.addEventListener('ended', () => {
+  if (!document.fullscreenElement) returnToPoster()
+})
+feature.addEventListener('error', () => {
+  if (stage.classList.contains('screening')) playbackError()
+})
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || document.fullscreenElement || document.querySelector('dialog[open]')) return
+  if (toc.getAttribute('aria-expanded') === 'true') {
+    setMenu(false)
+    toc.focus()
+  } else if (stage.classList.contains('screening')) returnToPoster()
 })
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && feature !== document.pictureInPictureElement) feature.pause()
 })
 if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(([entry]) => {
+  const playback = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting && feature !== document.pictureInPictureElement && !document.fullscreenElement) feature.pause()
   })
-  observer.observe(feature)
+  playback.observe(feature)
+  const arrivals = new IntersectionObserver(entries => {
+    for (const {target,isIntersecting} of entries) {
+      if (isIntersecting) {
+        target.classList.add('in-view')
+        arrivals.unobserve(target)
+      }
+    }
+  })
+  for (const element of document.querySelectorAll('[data-arrive]')) arrivals.observe(element)
 }
 
 const seasons = document.querySelectorAll('.switcher button')

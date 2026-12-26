@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="58" viewBox="0 0 168 58" role="img" aria-label="3D assets">
+  <title>3D assets</title>
+  <rect x="1" y="1" width="166" height="56" rx="12" fill="#e1f1eb"/>
+  <g transform="translate(16 15)" fill="none" stroke="currentColor" color="#186853" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8 14 2l11 6v12l-11 6-11-6ZM3 8l11 6 11-6M14 14v12M8.5 5l11 6"/></g>
+  <text x="101" y="36" text-anchor="middle" font-size="20" font-weight="600" font-family="Segoe UI,PingFang SC,Microsoft YaHei,sans-serif" fill="#103f38">3D assets</text>
+</svg>

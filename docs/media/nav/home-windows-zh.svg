@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="58" viewBox="0 0 168 58" role="img" aria-label="下载游戏">
+  <title>下载游戏</title>
+  <rect x="1" y="1" width="166" height="56" rx="12" fill="#e1f1eb"/>
+  <g transform="translate(16 15)" fill="none" stroke="currentColor" color="#186853" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 2v15m-6-6 6 6 6-6M3 17v6a1 1 0 0 0 1 1h20a1 1 0 0 0 1-1v-6"/></g>
+  <text x="101" y="37" text-anchor="middle" font-size="22" font-weight="600" font-family="Segoe UI,PingFang SC,Microsoft YaHei,sans-serif" fill="#103f38">下载游戏</text>
+</svg>
