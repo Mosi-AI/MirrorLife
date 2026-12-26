@@ -3,11 +3,11 @@
 
 Run from the repository root after downloading the data repository.
 
-    python examples/residents/replay.py --assets ../RobotLife-Assets --list
-    python examples/residents/replay.py --assets ../RobotLife-Assets --clip tea --time 4.1 --slot 39
-    python examples/residents/replay.py --assets ../RobotLife-Assets --clip tea --glb tea.glb --local
-    python examples/residents/replay.py --assets ../RobotLife-Assets --clip sweep --csv sweep.csv
-    python examples/residents/replay.py --assets ../RobotLife-Assets --clip sweep --edited sweep.csv --bin edited.bin
+    python examples/residents/replay.py --assets ../MirrorLife-Assets --list
+    python examples/residents/replay.py --assets ../MirrorLife-Assets --clip tea --time 4.1 --slot 39
+    python examples/residents/replay.py --assets ../MirrorLife-Assets --clip tea --glb tea.glb --local
+    python examples/residents/replay.py --assets ../MirrorLife-Assets --clip sweep --csv sweep.csv
+    python examples/residents/replay.py --assets ../MirrorLife-Assets --clip sweep --edited sweep.csv --bin edited.bin
 
 Set --edited to the modified CSV to render your own variant. Use --glb without
 --local to line up with the house. Keep the two court clips in world space.
@@ -27,7 +27,7 @@ from residents import Clip, animate
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--assets", required=True, type=Path, help="root of the RobotLife-Assets dataset")
+    parser.add_argument("--assets", required=True, type=Path, help="root of the MirrorLife-Assets dataset")
     parser.add_argument("--list", action="store_true", help="list clips and exit")
     parser.add_argument("--clip", default="tea", help="motion key, as shown by --list")
     parser.add_argument("--time", type=float, default=0, metavar="SECONDS", help="time to inspect")

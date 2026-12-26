@@ -1,6 +1,6 @@
 # 加载场景 / Load a scene
 
-从 [MirrorLife Assets](https://huggingface.co/datasets/umiskky/RobotLife-Assets) 下载 [table_tennis.glb](https://huggingface.co/datasets/umiskky/RobotLife-Assets/resolve/main/scenes/table_tennis.glb) 到本地。单个 GLB 已含所需贴图。以下示例从代码仓库根目录执行，假设下载的文件放在相邻的 `assets/scenes` 或 `assets/objects` 目录中。可换成任意本地路径。仅需 Python 3.10 或更高版本和标准库。
+从 [MirrorLife Assets](https://huggingface.co/datasets/umiskky/MirrorLife-Assets) 下载 [table_tennis.glb](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/scenes/table_tennis.glb) 到本地。单个 GLB 已含所需贴图。以下示例从代码仓库根目录执行，假设下载的文件放在相邻的 `assets/scenes` 或 `assets/objects` 目录中。可换成任意本地路径。仅需 Python 3.10 或更高版本和标准库。
 
 ```bash
 python examples/load_scene/load_scene.py ../assets/scenes/table_tennis.glb --list
@@ -11,7 +11,7 @@ python examples/load_scene/load_scene.py ../assets/scenes/table_tennis.glb --nod
 
 ## 在场景中定位单件器物 / Place a prop
 
-下载 [kettle.glb](https://huggingface.co/datasets/umiskky/RobotLife-Assets/resolve/main/objects/kettle.glb) 后可分别查看壶盖在器物自身和厨房世界坐标系中的位置。
+下载 [kettle.glb](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/objects/kettle.glb) 后可分别查看壶盖在器物自身和厨房世界坐标系中的位置。
 
 ```bash
 python examples/load_scene/load_scene.py ../assets/objects/kettle.glb --node KitchenKettle_Lid
@@ -22,7 +22,7 @@ python examples/load_scene/load_scene.py ../assets/objects/kettle.glb --node Kit
 
 ## English
 
-Download a GLB from [MirrorLife Assets](https://huggingface.co/datasets/umiskky/RobotLife-Assets). Run the commands above from the repository root, replacing the example paths with your local files. Python 3.10+ and the standard library suffice.
+Download a GLB from [MirrorLife Assets](https://huggingface.co/datasets/umiskky/MirrorLife-Assets). Run the commands above from the repository root, replacing the example paths with your local files. Python 3.10+ and the standard library suffice.
 
 - `--list` shows component names. `--node` measures a component from its indexed triangles.
 - `--rally X Y Z` maps metres in the table-centred simulation frame to world coordinates. The sample returns `[24.75, -6.25, 0.56]`, 2 cm above the middle of the table.

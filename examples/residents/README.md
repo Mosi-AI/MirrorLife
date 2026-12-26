@@ -1,6 +1,6 @@
 # 让角色动起来 · Animate a resident
 
-在仓库根目录运行，使用 Python 3.10+ 和标准库。[下载工具](../../tools/download_assets.py) 按包获取 [MirrorLife Assets](https://huggingface.co/datasets/umiskky/RobotLife-Assets)。用支持 glTF 动画的查看器或 Blender 打开输出文件，选择镜头并播放。再次导出时请换一个新文件名。
+在仓库根目录运行，使用 Python 3.10+ 和标准库。[下载工具](../../tools/download_assets.py) 按包获取 [MirrorLife Assets](https://huggingface.co/datasets/umiskky/MirrorLife-Assets)。用支持 glTF 动画的查看器或 Blender 打开输出文件，选择镜头并播放。再次导出时请换一个新文件名。
 
 Run from the repository root with Python 3.10+ and the standard library. Open the resulting GLB in Blender or an animation-capable glTF viewer. Select the included camera and press play. Choose a new filename for each export.
 

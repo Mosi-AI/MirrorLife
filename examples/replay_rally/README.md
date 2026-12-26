@@ -27,7 +27,7 @@ Linux / macOS · Make or Ninja
 ./replay_rally --metrics > metrics.csv
 ```
 
-若已下载 [Hugging Face 轨迹](https://huggingface.co/datasets/umiskky/RobotLife-Assets/tree/main/trajectories/rally)，可将包含两个输入文件的目录作为第一个参数传入，例如 `./replay_rally ../trajectories/rally --id 47`。
+若已下载 [Hugging Face 轨迹](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/tree/main/trajectories/rally)，可将包含两个输入文件的目录作为第一个参数传入，例如 `./replay_rally ../trajectories/rally --id 47`。
 To use the Hugging Face copy, pass the folder containing both CSV inputs as the first argument. Use `--id` to select one recorded paddle impact.
 
 ## 如何读结果 · Reading the numbers

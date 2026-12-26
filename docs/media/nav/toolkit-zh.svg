@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="244" height="70" viewBox="0 0 244 70" role="img" aria-label="下载开发包 Python  /  C++17">
+  <title>下载开发包 / Python  /  C++17</title>
+  <style>
+    text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    .frame{fill:#edf6f2;stroke:#c6dcd4}.name,.small{fill:#103f38}.info{fill:#365e56}.symbol{color:#147166}
+    .small{display:none}
+    @media (prefers-color-scheme:dark) {
+      .frame{fill:#14352f;stroke:#31514b}.name,.small{fill:#fff8ec}.info{fill:#bbd6cf}.symbol{color:#a7e3d3}
+    }
+    @media (max-width:180px) {
+      .wide{display:none}.small{display:inline}
+    }
+  </style>
+  <rect class="frame" x="1" y="1" width="242" height="68" rx="12"/>
+  <g class="symbol" transform="translate(20 19)" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-7 8 7 8m14-16 7 8-7 8M19.5 4l-7 24"/></g>
+  <g class="wide">
+    <text class="name" x="70" y="31" font-size="19" font-weight="650">下载开发包</text>
+    <text class="info" x="70" y="52" font-size="13" font-weight="500">Python  /  C++17</text>
+  </g>
+  <text class="small" x="144" y="45" font-size="30" text-anchor="middle" font-weight="650">开发包</text>
+</svg>

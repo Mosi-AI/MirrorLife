@@ -75,6 +75,12 @@ h2{font-size:clamp(2rem,3.1vw,3.65rem);letter-spacing:-.04em;line-height:1.2;fon
 #future .eyebrow,#future a{color:#ffc697}
 #future a:hover{color:white}
 #future p:not(.eyebrow){font-size:clamp(1rem,1.25vw,1.3rem);line-height:1.9;margin-bottom:1em}
+.initiators{grid-column:1/-1;display:grid;grid-template-columns:inherit;column-gap:inherit;row-gap:10px;align-items:baseline;border-top:1px solid #f9f8f333;padding-top:clamp(24px,2.8vw,42px)}
+.initiators .eyebrow{margin:0;letter-spacing:.04em}
+#future .initiators p{margin-bottom:.4em;font-weight:550;line-height:1.65;text-wrap:balance}
+.initiators span{white-space:nowrap}
+.initiators small{display:block;font-size:.95rem;color:#d0ddd6;text-indent:-.5em;text-wrap:balance}
+.initiators a{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 footer img{width:125px}
 dialog{background:#0a1511;color:#fff;border:none;border-radius:16px;width:min(1100px,94vw);padding:0;max-height:95svh}
 dialog::backdrop{background:#03150fdb}

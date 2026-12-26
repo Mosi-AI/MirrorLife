@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Assemble an animated resident, its room and the original camera as one GLB.
 
-    python examples/residents/stage.py --assets ../RobotLife-Assets --role tea --output kitchen.glb
-    python examples/residents/stage.py --assets ../RobotLife-Assets --role court --output match.glb
+    python examples/residents/stage.py --assets ../MirrorLife-Assets --role tea --output kitchen.glb
+    python examples/residents/stage.py --assets ../MirrorLife-Assets --role court --output match.glb
 
 Use --actor with a world-space animation exported by replay.py. A custom court
 clip displays one side. The recital example contains the room and its camera.
@@ -143,7 +143,7 @@ def assemble(assets: Path, role: str, output: Path, actor: Path | None = None) -
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--assets", type=Path, required=True, help="root of the RobotLife-Assets dataset")
+    parser.add_argument("--assets", type=Path, required=True, help="root of the MirrorLife-Assets dataset")
     parser.add_argument("--role", required=True, choices=ROOMS)
     parser.add_argument("--output", type=Path, required=True, help="new GLB file")
     parser.add_argument("--actor", type=Path, help="custom world-space GLB from replay.py")

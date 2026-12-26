@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": "v0.1.0",
-  "dataset": "umiskky/RobotLife-Assets",
+  "revision": "v0.1.1",
+  "dataset": "umiskky/MirrorLife-Assets",
   "packs": [
     {
       "id": "table_tennis",
@@ -51,16 +51,16 @@
   "files": [
     {
       "path": "characters/index.json",
-      "bytes": 7747,
-      "sha256": "7cde399766f6e599084fa499bf738957d5a77e08e51e2eeb30f821ae266d1756",
+      "bytes": 7748,
+      "sha256": "20890d8478b9b63da608667af4e2abd6f3dce31f94262b9c9ac9eb68dd889a29",
       "packs": [
         "residents"
       ]
     },
     {
       "path": "LICENSE.md",
-      "bytes": 2039,
-      "sha256": "b6b1b6dd112721de2b7c308d7351dd5ebb98f8aa90aa3156554f9970c91b07e7",
+      "bytes": 2040,
+      "sha256": "6ec38b544e1f926177e4c7d4c6641ac190c358afd895cfbdd694b2ead8f8d94b",
       "packs": [
         "table_tennis",
         "kitchen",
@@ -77,8 +77,8 @@
     },
     {
       "path": "materials/manifest.json",
-      "bytes": 144816,
-      "sha256": "c9ba6b02812afdabaed4e1620ba4131d7cde0c929c637b2adf7b9f873824b5ff",
+      "bytes": 144817,
+      "sha256": "c7d1fe5609e32019d27b75f24457e50baec8ba05535255ee4819254b6cc69285",
       "packs": [
         "materials",
         "usd",
@@ -2530,8 +2530,8 @@
     },
     {
       "path": "motions/index.json",
-      "bytes": 10515,
-      "sha256": "7c36614b4eb084f8476666b9f5d37521c0fe5c70171860ef448f25ea2be402e0",
+      "bytes": 10516,
+      "sha256": "c08262a7aca24d04b409c29cce14e9f616183a15e11cd164d172fd11bc43f88c",
       "packs": [
         "residents"
       ]
@@ -2682,8 +2682,8 @@
     },
     {
       "path": "objects/manifest.json",
-      "bytes": 52203,
-      "sha256": "877388adac238293477f48201355642a34763755fedef8a04c33c395a7705bd0",
+      "bytes": 52204,
+      "sha256": "91fda67201f55ef82f74fa434b103cb415e99439e6a227b88ede9b24b0432d6a",
       "packs": [
         "objects",
         "usd"
@@ -3386,8 +3386,8 @@
     },
     {
       "path": "robots/index.json",
-      "bytes": 4854,
-      "sha256": "168cc56a306b0b3af1befa591dc467817233f4f447347e5631cdcf8925ed339c",
+      "bytes": 4855,
+      "sha256": "0ec2b55597086f0da660d8ca95c314196f9652f46a4d13f8dd30fe0521c2fbf3",
       "packs": [
         "residents"
       ]
@@ -3435,8 +3435,8 @@
     },
     {
       "path": "scenes/manifest.json",
-      "bytes": 256085,
-      "sha256": "6fe2420d6a5a802abe7ab3535797b4c43b8fe8eb03b91c179ec70b3cb8cbe423",
+      "bytes": 256086,
+      "sha256": "6c112c1d632b2031882aa562571d495e2b358a9e042672da25d36368ae7d58b6",
       "packs": [
         "scenes",
         "usd",

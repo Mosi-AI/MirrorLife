@@ -16,7 +16,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 INDEX = Path(__file__).with_name("assets.json")
-DATASET = "https://huggingface.co/datasets/umiskky/RobotLife-Assets"
+DATASET = "https://huggingface.co/datasets/umiskky/MirrorLife-Assets"
 CHUNK = 1024 * 1024
 
 

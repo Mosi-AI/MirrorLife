@@ -13,7 +13,7 @@ outside the scope of the code license.
 
 The accompanying asset collection has separate terms. See its LICENSE.md,
 source manifests and any applicable third-party notices.
-https://huggingface.co/datasets/umiskky/RobotLife-Assets
+https://huggingface.co/datasets/umiskky/MirrorLife-Assets
 
 The CSV fixtures in examples/replay_rally/data/ are simulation data from
 MirrorLife · Mosi-AI, licensed under CC BY 4.0.

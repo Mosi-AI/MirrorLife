@@ -1,6 +1,6 @@
 # MirrorLife 场景工具 / Scene tools
 
-先用 [加载示例](../../examples/load_scene/README.md) 打开一个文件。`metric_glb.py` 使用 Python 3.10+ 标准库，读取 [MirrorLife Assets](https://huggingface.co/datasets/umiskky/RobotLife-Assets) 中 `scenes/` 与 `objects/` 的静态 GLB。文件包含单个内嵌二进制缓冲区、平铺的节点变换及三角形索引。打开大型住宅场景需要把二进制缓冲区读入内存。
+先用 [加载示例](../../examples/load_scene/README.md) 打开一个文件。`metric_glb.py` 使用 Python 3.10+ 标准库，读取 [MirrorLife Assets](https://huggingface.co/datasets/umiskky/MirrorLife-Assets) 中 `scenes/` 与 `objects/` 的静态 GLB。文件包含单个内嵌二进制缓冲区、平铺的节点变换及三角形索引。打开大型住宅场景需要把二进制缓冲区读入内存。
 
 ## Python API
 

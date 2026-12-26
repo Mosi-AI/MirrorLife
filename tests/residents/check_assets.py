@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Check a local release of the HF resident dataset against the portable SDK.
 
-    python tests/residents/check_assets.py ../RobotLife-Assets
+    python tests/residents/check_assets.py ../MirrorLife-Assets
 """
 
 from __future__ import annotations
