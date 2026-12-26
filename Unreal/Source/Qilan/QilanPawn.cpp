@@ -60,6 +60,7 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/Texture.h"
 #include "Engine/World.h"
+#include "Physics/Experimental/PhysScene_Chaos.h"
 #include "GameFramework/PlayerController.h"
 #include "InputCoreTypes.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -2094,6 +2095,18 @@ void AQilanPawn::ManageStreamRate(){}
 void AQilanPawn::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    // In UE 5.9, kinematic teleports queue a replication snapshot per physics
+    // substep. Let Chaos recycle old batches when no network driver reads them.
+    if (UWorld* World = GetWorld(); World && IsInGameThread() && World->IsGameWorld() &&
+        World->GetNetMode() == NM_Standalone && !World->GetNetDriver() && !World->GetDemoNetDriver())
+    {
+        if (auto* Scene = World->GetPhysicsScene())
+        {
+            // The physics-object overload drains completed updates without registering a body.
+            int ServerFrame = 0;
+            Scene->GetStateFromReplicationCache(static_cast<Chaos::FPhysicsObjectHandle>(nullptr), ServerFrame);
+        }
+    }
     ManageStreamRate();
     if(!bReady)return;
     const float Dt=FMath::Min(DeltaSeconds,.10f);

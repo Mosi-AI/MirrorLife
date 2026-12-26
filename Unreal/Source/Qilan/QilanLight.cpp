@@ -1071,8 +1071,14 @@ void AQilanPawn::Clock(float Dt,bool Force)
     if(bAnimate)Hour=FMath::Fmod(Hour+Dt*(24.f/320.f)*Pace,24.f);
     if(Hands)Hands->SetDials(double(Hour));
     NextSky-=Dt;NextLamps-=Dt;
-    const bool Change=FMath::Abs(LastHour-Hour)>.002f;
-    if(Force || (NextSky<=0 && Change))
+    // Lumen updates its surface cache per rendered frame. Pay for a larger
+    // budget only after a large, discontinuous change of incident daylight.
+    // This affects convergence, never the brightness of a light or exposure.
+    auto& SceneSpeed=Lens->PostProcessSettings.LumenSceneLightingUpdateSpeed;
+    if(Dt>0.f && SceneSpeed>2.f)
+        SceneSpeed=FMath::Max(2.f,SceneSpeed-1.f/32.f);
+    const bool SolarUpdated=Force || (NextSky<=0.f && FMath::Abs(LastHour-Hour)>.002f);
+    if(SolarUpdated)
     {
         LastHour=Hour;
         NextSky=.042f;
@@ -1189,6 +1195,10 @@ void AQilanPawn::Clock(float Dt,bool Force)
             M.Item->SetVectorParameterValue(TEXT("SeasonTint"),FMath::Lerp(SkyTint,FLinearColor(.525f,.648f,.876f),Cool));
         }
         const float Densities[]={.018f,.013f,.015f,.021f};
+        // The previous sun can be zero at night. A small lux floor ignores
+        // normal changes close to the horizon and small weather adjustments.
+        if(bReady && FMath::Max(SunLux,Lux)>4.f*(FMath::Min(SunLux,Lux)+150.f))
+            SceneSpeed=8.f;
         SunLux=Lux;
         LunarLux=Stars*2.94f*(1.f-.651f*Cloud);
         // The captured sky follows sun altitude and cloud cover down to zero.
@@ -1266,7 +1276,9 @@ void AQilanPawn::Clock(float Dt,bool Force)
         Mist->SetStartDistance(FMath::Lerp(3500.f,450.f,Zone.Air));
         Mist->SetVisibility(Zone.Air>.0001f);
     }
-    if(Force || NextLamps<=0 || (Change && bAnimate))
+    // Keep the fixtures and their visible bulbs on the same solar sample
+    // when the visitor scrubs time manually as well as during playback.
+    if(SolarUpdated || NextLamps<=0.f)
     {
         const float Dim=1.f-Ease(Elevation,.012f,.261f);
         NextLamps=bAnimate?.0667f:.1667f;
