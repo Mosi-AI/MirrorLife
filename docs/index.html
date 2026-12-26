@@ -6,7 +6,19 @@
   <meta name="theme-color" content="#123e34">
   <title>MirrorLife · 和机器人住进同一个家</title>
   <meta name="description" content="观看《再挤一挤》中文正片，在浏览器里走进 MirrorLife 的 3D 别墅。和机器狗逛庭院，走进厨房看阿木泡茶，去地下室打一场球。">
+  <link rel="canonical" href="https://mosi-ai.github.io/MirrorLife/">
+  <meta property="og:url" content="https://mosi-ai.github.io/MirrorLife/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="MirrorLife · 和机器人住进同一个家">
+  <meta property="og:description" content="看完《再挤一挤》，走进片中的别墅。和我们一起，建造一个开源的虚拟世界。">
+  <meta property="og:image" content="https://mosi-ai.github.io/MirrorLife/media/share.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="MirrorLife，机器狗年糕在别墅草坪上散步">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="media/mirrorlife-mark.svg">
+  <link rel="apple-touch-icon" href="media/touch.png">
   <link rel="preload" as="image" href="media/site/welcome.webp" media="(min-aspect-ratio: 7/10)">
   <link rel="preload" as="image" href="media/site/niangao.webp" media="(max-aspect-ratio: 7/10)">
   <link rel="preconnect" href="https://www.cvlab.site">
@@ -19,7 +31,6 @@
   <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></symbol>
   <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
-  <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></symbol>
 </svg>
 <a class="skip" href="#main">跳到正片</a>
 <header>
@@ -45,6 +56,7 @@
       <span class="play-disc"><svg aria-hidden="true"><use href="#play"/></svg></span>
       <span>播放中文正片 <time datetime="PT5M17S">05:17</time></span>
     </button>
+    <a id="languages" href="https://www.cvlab.site/video/?lang=zh&amp;q=hd">其他语言 <svg aria-hidden="true"><use href="#ne"/></svg></a>
     <button id="close-film" aria-label="关闭正片" hidden><svg aria-hidden="true"><use href="#cross"/></svg></button>
     <p id="feature-error" role="status" hidden>暂时无法播放。<a href="https://www.cvlab.site/video/?lang=zh&amp;q=hd">在放映页切换清晰度</a></p>
     <a class="download" href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/playtest/MirrorLife-v0.1.0-Windows-x64.zip?download=true">下载 Windows 试玩版 <span>7.47 GB</span><svg aria-hidden="true"><use href="#ne"/></svg></a>
@@ -143,28 +155,23 @@
   <section id="future">
     <div class="lead" data-arrive>
       <h2>从一个家，到一座城</h2>
-      <p>一个机器人和一家人共同生活一年，会记住什么？我们希望从这座住宅出发，让有各自作息和爱好的居民相遇，慢慢连起一片街区。</p>
+      <p>MirrorLife 是一个开源虚拟世界平台。我们从这栋别墅开始，下一位邻居、下一条街道，等你来创造。</p>
     </div>
     <img src="media/site/family.webp" loading="lazy" alt="中文版正片《再挤一挤》剧照，七位居民的全家福" width="1920" height="1080">
-    <p class="caption">《再挤一挤》剧照。游戏中的角色与玩法可在<a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/README.md">试玩指南</a>中查看。</p>
-    <aside class="initiators" lang="en" aria-labelledby="initiators-title">
-      <h3 id="initiators-title">Project Initiators:</h3>
-      <div>
-        <p><span>Xinlong Ding,</span> <span>Hongwei Yu,</span> <span>Zijian Pan,</span> <span>Yeqing Shen,</span> <span>Yehui Tang.</span></p>
-        <small>（<a href="https://github.com/Mosi-AI/MirrorLife">Contributions are welcome from everyone</a>, and we’ll continue to update this blog post.）</small>
+    <div class="signature">
+      <div class="initiators">
+        <h3 lang="en">Project Initiators</h3>
+        <ul lang="en" aria-label="项目发起人">
+          <li>Xinlong Ding</li><li>Hongwei Yu</li><li>Zijian Pan</li><li>Yeqing Shen</li><li>Yehui Tang</li>
+        </ul>
       </div>
-    </aside>
-    <details class="film-notes">
-      <summary>字幕、其他语言与制作署名</summary>
-      <p>本页播放普通话配音的完整影片，画面带中英字幕。<a href="https://www.cvlab.site/video/?lang=zh&amp;q=hd">前往放映页选择清晰度、英语或韩语配音</a>。</p>
-      <p>钢琴采样来自 Alexander Holm 的 <a href="https://github.com/sfzinstruments/SalamanderGrandPiano/tree/3382bf9496bba2486f5ab0de55a264d1dfc38404">Salamander Grand Piano v3</a>，由 kinwie 制作 FLAC 版，采用 <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>。项目对采样做了裁切、单声道混合、滤波、调音、电平调整与编码，用于影片的立体声演奏。</p>
-      <p>网页字体采用 <a href="media/type/mashanzheng-OFL.txt">马善政毛笔楷体</a>和 <a href="media/type/archivo-OFL.txt">Archivo</a>，均使用 SIL 开放字体许可。</p>
-    </details>
+      <a class="action" href="https://github.com/Mosi-AI/MirrorLife">参与共建 <svg aria-hidden="true"><use href="#ne"/></svg></a>
+    </div>
   </section>
 </main>
 <footer>
-  <a href="#top" aria-label="回到顶部"><img src="media/mirrorlife-on-dark.png" alt="MirrorLife" width="610" height="104"></a>
-  <div><a href="#film">回到正片 <svg aria-hidden="true"><use href="#up"/></svg></a><a href="https://www.cvlab.site/mirrorlife/">在线试玩<svg aria-hidden="true"><use href="#ne"/></svg></a></div>
+  <a href="#top" aria-label="MirrorLife，回到顶部"><img src="media/mirrorlife-on-dark.png" alt="MirrorLife" width="610" height="104"></a>
+  <a href="credits.html">制作署名</a>
 </footer>
 <dialog aria-labelledby="film-title">
   <div class="bar"><strong id="film-title"></strong><button aria-label="关闭视频"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>

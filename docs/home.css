@@ -24,11 +24,11 @@ h1,h2,h3{font-weight:400;letter-spacing:-.025em;text-wrap:balance}
 h2{font-size:var(--large);line-height:1.13}
 h3{font-size:var(--medium);line-height:1.25}
 p{max-width:38em;text-wrap:pretty}
-small,.caption{font-size:var(--label)}
+small{font-size:var(--label)}
 a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
 .skip{position:absolute;top:-10em;left:var(--frame);background:var(--bg);z-index:12;padding:12px}
 .skip:focus{top:12px}
-header,nav,.visit,.action,.download,.short,.more-film,.bar,.links a,.guide a,figcaption,footer div,footer div a,.game a{display:flex;align-items:center;gap:.7em}
+header,nav,.visit,.action,.download,.short,.more-film,.bar,.links a,.guide a,figcaption,.game a{display:flex;align-items:center;gap:.7em}
 header{color:var(--white);padding:max(23px,env(safe-area-inset-top)) var(--frame) 0;width:100%;position:absolute;z-index:5;font-size:var(--label);gap:3.4vw}
 .brand{margin-right:auto;padding:6px 0;line-height:0}
 .brand img{width:clamp(168px,12.8vw,230px)}
@@ -59,7 +59,7 @@ body:has(.screening) header,.screening .still,.screening .title,.screening .down
 #close-film{position:absolute;right:var(--frame);top:var(--frame);z-index:7}
 #close-film:hover,.bar button:hover{color:var(--ink);background:var(--accent)}
 #feature-error{position:absolute;z-index:6;top:40%;left:10%;right:10%;margin:auto;text-align:center;padding:1em;background:var(--deep)}
-#feature-error a,#failed a,.caption a,.film-notes a,.initiators a{text-decoration:underline;text-underline-offset:.18em}
+#feature-error a,#failed a, .colophon p a{text-decoration:underline;text-underline-offset:.18em}
 .welcome{display:grid;align-items:start;grid-template-columns:repeat(12,minmax(0,1fr));padding:var(--block) var(--frame);row-gap:4vw}
 .invitation{grid-column:2/7;grid-row:1;z-index:1}
 .invitation h2{font-size:clamp(56px,7.8vw,150px);line-height:1.07;white-space:nowrap;margin-bottom:.48em;margin-top:-.06em}
@@ -120,17 +120,26 @@ kbd{font:600 1em Archivo,sans-serif}
 #future{padding-bottom:clamp(56px,7vw,114px)}
 #future .lead h2{font-size:clamp(42px,4.8vw,110px)}
 #future>img{width:100%;aspect-ratio:2.08;object-position:50% 44%}
-.caption{margin:18px 0 0}
-.initiators{display:grid;grid-template-columns:42% 58%;margin:clamp(64px,8vw,144px) 0 48px}
-.initiators h3{font-size:var(--medium)}
-.initiators p{font-size:clamp(21px,2vw,38px);line-height:1.4;max-width:30em}
-.initiators span{white-space:nowrap}
-.initiators small{display:block;margin-top:1em;max-width:62ch}
-.film-notes summary{min-height:48px;padding:9px 0;width:fit-content}
-.film-notes p{margin:1em 0;max-width:36em}
-footer{padding:clamp(56px,7.5vw,132px) var(--frame) var(--frame);background:var(--deep);color:var(--white)}
-footer div{justify-content:space-between;margin-top:clamp(40px,6vw,100px)}
-footer div a{min-height:48px}
+.signature,footer{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.signature{padding-top:clamp(32px,3.8vw,72px)}
+.initiators h3{font-size:var(--label);color:#4b655e;line-height:1.5;letter-spacing:0}
+.initiators ul{display:flex;flex-wrap:wrap;gap:5px 1.16em;list-style:none;margin:9px 0 0;padding:0;font-size:clamp(18px,1.55vw,28px);line-height:1.45}
+.initiators li{white-space:nowrap}
+@media(min-width:741px) and (max-width:920px){.signature{align-items:end}.initiators ul{display:grid;grid-template-columns:repeat(3,max-content)}}
+.signature .action{flex:none}
+footer{padding:25px var(--frame);background:var(--deep);color:var(--white);font-size:var(--label)}
+footer a{display:flex;align-items:center;min-height:44px}
+footer img{width:clamp(128px,11vw,172px)}
+#languages{display:none}
+.screening #languages{display:flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;background:var(--deep);color:white;font-size:var(--label);position:absolute;left:var(--frame);top:var(--frame);z-index:7}
+.screening.immersive :is(#languages,#close-film):not(:focus-visible):not(:hover){opacity:0;pointer-events:none}
+@media(hover:none){.screening.immersive :is(#languages,#close-film):not(:focus-visible){opacity:0;pointer-events:none}}
+.colophon main{max-width:44em;padding:clamp(24px,7vw,96px) var(--frame);margin:auto}
+.colophon img{width:165px;margin-bottom:60px}
+.colophon h1{font-size:var(--large);line-height:1.1}
+.colophon h2{font-size:var(--medium);line-height:1.4;margin:1.7em 0 .6em}
+.colophon p+p{margin-top:1em}
+.colophon p a{text-decoration:underline;text-underline-offset:.15em}
 dialog{background:var(--deep);color:#fff;border:none;width:min(1100px,94vw);padding:0;max-height:95svh}
 dialog::backdrop{background:#03150fdb}
 body:has(dialog[open]){overflow:hidden}
@@ -209,10 +218,9 @@ dialog video{display:block;width:100%;max-height:calc(95svh - 68px);aspect-ratio
   .links{width:100%;margin-top:40px;gap:16px}
   .links a{font-size:var(--medium)}
   #future>img{aspect-ratio:1.55}
-  .initiators{display:grid;grid-template-columns:auto;gap:18px;margin:48px 0 24px}
-  .initiators p{font-size:var(--body)}
-  .film-notes summary{font-size:var(--label)}
-  .caption{font-size:var(--label)}
+  .signature{flex-direction:column;align-items:start;gap:26px}
+  .initiators ul{display:grid;grid-template-columns:1fr 1fr;gap:5px 25px}
+  footer{padding:16px var(--frame)}
 }
 @media(max-aspect-ratio:7/10){.still img{object-position:50% center}}
 @media(max-width:365px){

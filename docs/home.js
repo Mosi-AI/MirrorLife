@@ -17,11 +17,30 @@ nav.addEventListener('focusout', event => {
   if (event.relatedTarget && !nav.contains(event.relatedTarget) && event.relatedTarget !== toc) setMenu(false)
 })
 
+// Keep playback clear of page controls while the visitor watches the film.
+let controlsTimer
+function revealFilmControls () {
+  stage.classList.remove('immersive')
+  clearTimeout(controlsTimer)
+  if (!stage.classList.contains('screening') || feature.paused || feature.ended || !filmError.hidden) return
+  controlsTimer = setTimeout(() => {
+    if (!feature.paused && filmError.hidden && stage.classList.contains('screening')) {
+      stage.classList.add('immersive')
+    }
+  }, 2600)
+}
+for (const event of ['pointermove', 'pointerdown', 'keydown', 'focusin']) {
+  stage.addEventListener(event, revealFilmControls, {passive: true})
+}
+for (const event of ['playing', 'pause', 'error', 'seeking']) {
+  feature.addEventListener(event, revealFilmControls)
+}
 stage.classList.add('enhanced')
 startFilm.hidden = false
 function returnToPoster () {
   feature.pause()
-  stage.classList.remove('screening')
+  stage.classList.remove('screening', 'immersive')
+  clearTimeout(controlsTimer)
   startFilm.hidden = false
   closeFilm.hidden = true
   filmError.hidden = true
