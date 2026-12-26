@@ -14,12 +14,12 @@ git grep -n QixuePianist -- Unreal/Source/Qilan/QilanPianist.cpp tools/unreal-as
 
 ## 只读检查自带模型
 
-使用 Python 3.10 或更新版本，从仓库根目录执行。把示例中的相对路径换成待检查文件。无需联网。
+使用 Python 3.10 或更新版本，从仓库根目录执行。示例使用 Git 默认忽略的 `build/model/` 存放本地模型。也可以直接指定仓库外的文件。检查过程无需联网。
 
 ```sh
-python -I -B .agents/skills/mirrorlife-character/scripts/character.py scan ./model --deep
-python -I -B .agents/skills/mirrorlife-character/scripts/character.py native ./model/base.humanoit
-python -I -B .agents/skills/mirrorlife-character/scripts/character.py diff ./model/base.humanoit ./model/edited.humanoit
+python -I -B .agents/skills/mirrorlife-character/scripts/character.py scan ./build/model --deep
+python -I -B .agents/skills/mirrorlife-character/scripts/character.py native ./build/model/base.humanoit
+python -I -B .agents/skills/mirrorlife-character/scripts/character.py diff ./build/model/base.humanoit ./build/model/edited.humanoit
 ```
 
 - `scan` 汇总文件分类和体积。加 `--deep` 比较内容摘要，适合核对素材是否变化。

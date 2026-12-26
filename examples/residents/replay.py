@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -38,6 +39,7 @@ def main() -> None:
     parser.add_argument("--glb", type=Path, help="write a complete animated binary glTF")
     parser.add_argument("--local", action="store_true", help="place the first root at the origin in --glb")
     args = parser.parse_args()
+    outputs = {"--bin": args.bin, "--csv": args.csv, "--glb": args.glb}
 
     try:
         catalog = json.loads((args.assets / "motions/index.json").read_bytes())["clips"]
@@ -60,12 +62,12 @@ def main() -> None:
             parser.error("expected a finite time")
         if args.local and not args.glb:
             parser.error("--local requires --glb")
-        paths = [path.resolve() for path in (args.bin, args.csv, args.glb) if path]
-        if len(set(paths)) != len(paths):
+        paths = {option: path.resolve() for option, path in outputs.items() if path}
+        if len(set(paths.values())) != len(paths):
             parser.error("provide different output files")
-        for path in paths:
+        for option, path in paths.items():
             if path.exists():
-                parser.error(f"output already exists, choose a different name: {path}")
+                parser.error(f"{option} output already exists, choose a different name")
 
         if args.edited:
             clip = Clip.from_csv(args.edited, parts=len(slots), hz=entry["hz"])
@@ -90,9 +92,16 @@ def main() -> None:
             origin = clip.at(0, rig["root_slot"])[:3] if args.local else (0, 0, 0)
             animate(args.assets / "robots" / f"{model}.glb", clip, slots, args.glb,
                     origin_cm=origin, close_loop=loop)
-        for path in paths:
-            print("wrote", path)
-    except (OSError, ValueError, KeyError, OverflowError) as exc:
+        for option in paths:
+            print(f"wrote {option} output")
+    except OSError as exc:
+        # File errors can contain private names in both the message and filename.
+        options = {path: option for option, path in outputs.items()}
+        options[args.edited] = "--edited"
+        source = options.get(Path(exc.filename), "--assets") if exc.filename else "file I/O"
+        reason = os.strerror(exc.errno) if exc.errno else "operation failed"
+        parser.error(f"{source}: {reason}")
+    except (ValueError, KeyError, OverflowError) as exc:
         parser.error(str(exc))
 
 

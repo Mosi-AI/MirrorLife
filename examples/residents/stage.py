@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -117,7 +118,7 @@ def add_actor(doc, data, path, role):
 
 def assemble(assets: Path, role: str, output: Path, actor: Path | None = None) -> None:
     if output.exists():
-        raise ValueError(f"output exists, choose another name: {output}")
+        raise ValueError("--output already exists, choose another name")
     if role == "recital" and actor is not None:
         raise ValueError("the recital sample provides a camera and room only")
     roles = json.loads((assets / "characters/index.json").read_bytes())["roles"]
@@ -150,9 +151,14 @@ def main():
     args = parser.parse_args()
     try:
         assemble(args.assets, args.role, args.output, args.actor)
-    except (OSError, ValueError, KeyError, IndexError) as exc:
+    except OSError as exc:
+        options = {args.actor: "--actor", args.output: "--output"}
+        source = options.get(Path(exc.filename), "--assets") if exc.filename else "file I/O"
+        reason = os.strerror(exc.errno) if exc.errno else "operation failed"
+        parser.error(f"{source}: {reason}")
+    except (ValueError, KeyError, IndexError) as exc:
         parser.error(str(exc))
-    print("wrote", args.output)
+    print("wrote staged GLB (--output)")
 
 
 if __name__ == "__main__":

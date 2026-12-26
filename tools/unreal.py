@@ -31,6 +31,23 @@ ASSETS = {".uasset", ".umap", ".ubulk", ".uexp", ".bin", ".json", ".txt", ".png"
 NOTICES = {"", ".md", ".txt", ".json", ".html", ".license"}
 
 
+class AssetError(ValueError):
+    """Public diagnostics may include validated index names, never local paths."""
+
+
+class TransferError(OSError):
+    """Transfer diagnostics without URLs, response text or OS errors."""
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        self.exit(2, "unreal.py: Invalid arguments. Run with --help for usage.\n")
+
+
+def label(name: str) -> str:
+    return name if re.fullmatch(r"[A-Za-z0-9_./-]+", name) else "(asset)"
+
+
 def check_record(item: dict) -> str:
     """Require portable relative paths, byte counts and exact SHA-256 digests."""
     name = item["path"]
@@ -39,7 +56,7 @@ def check_record(item: dict) -> str:
                    for p in name.split("/"))
             or type(item["bytes"]) is not int or item["bytes"] < 0
             or not re.fullmatch(r"[0-9a-f]{64}", item["sha256"])):
-        raise ValueError(f"Invalid asset record {name!r}")
+        raise AssetError("Invalid asset record")
     return name
 
 
@@ -48,7 +65,7 @@ def select(index: dict, requested: list[str], *, authoring: bool = False) -> lis
             or not re.fullmatch(r"[0-9a-f]{40}", index["revision"])
             or not re.fullmatch(r"\w[\w-]*/\w[\w.-]*", index["dataset"], re.ASCII)
             or not isinstance(index["packages"], list) or not index["packages"]):
-        raise ValueError("Invalid project asset index")
+        raise AssetError("Invalid project asset index")
     ids, archives, files = set(), set(), set()
     for pack in index["packages"]:
         key = pack["id"]
@@ -58,9 +75,9 @@ def select(index: dict, requested: list[str], *, authoring: bool = False) -> lis
                 or not re.fullmatch(r"unreal/v\d+\.\d+\.\d+/[\w.-]+\.zip", archive, re.ASCII)
                 or basename in archives or not pack["bytes"]
                 or not isinstance(pack["files"], list) or not pack["files"]):
-            raise ValueError(f"Invalid or duplicate package {key!r}")
+            raise AssetError("Invalid or duplicate package")
         if authoring != (key == "authoring"):
-            raise ValueError("The optional source archive requires --authoring and its bundled index.")
+            raise AssetError("The optional source archive requires --authoring and its bundled index.")
         ids.add(key)
         archives.add(basename)
         for item in pack["files"]:
@@ -70,12 +87,12 @@ def select(index: dict, requested: list[str], *, authoring: bool = False) -> lis
                        or (name.startswith(f"ThirdParty/{key}/") and suffix in NOTICES)
                        or (authoring and name in AUTHOR_FILES))
             if name == "Authoring/read_mesh.py" and item["sha256"] != READER_SHA256:
-                raise ValueError("Unexpected mesh reader version")
+                raise AssetError("Unexpected mesh reader version")
             if not allowed or name.casefold() in files:
-                raise ValueError(f"Invalid or duplicate asset path {name!r}")
+                raise AssetError("Invalid or duplicate asset path")
             files.add(name.casefold())
     if set(requested) - ids:
-        raise ValueError("Unknown pack. Run with --list to see available IDs.")
+        raise AssetError("Unknown pack. Run with --list to see available IDs.")
     return [p for p in index["packages"] if not requested or p["id"] in requested]
 
 
@@ -90,7 +107,7 @@ def local_path(root: Path, name: str) -> Path:
             continue
         if (stat.S_ISLNK(info.st_mode)
                 or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
-            raise ValueError(f"Refusing to follow a link at {path}")
+            raise AssetError("Refusing to follow a link. Check the output and archive folders.")
     return path
 
 
@@ -111,7 +128,7 @@ def missing(root: Path, pack: dict) -> list[dict]:
         if not path.exists():
             result.append(item)
         elif not matches(path, item):
-            raise ValueError(f"Local file differs at {path}. Keep your edits and use a new --out folder.")
+            raise AssetError(f"Local file differs at {label(item['path'])}. Keep your edits and use a new --out folder.")
     return result
 
 
@@ -126,29 +143,29 @@ def receive(url: str, partial: Path, total: int) -> None:
             interval = response.headers.get("Content-Range", "")
             match = re.fullmatch(rf"bytes {offset}-(\d+)/{total}", interval)
             if not match or not offset <= int(match[1]) < total:
-                raise OSError("Server returned an unexpected byte range")
+                raise TransferError("Server returned an unexpected byte range")
             end = int(match[1]) + 1
         elif response.status == 200:
             # A proxy may ignore Range. Never append a full response to a prefix.
             offset, end = 0, total
         else:
-            raise OSError(f"Unexpected HTTP status {response.status}")
+            raise TransferError("Unexpected HTTP status")
         size = response.headers.get("Content-Length")
         if size is not None and int(size) != end - offset:
-            raise OSError("Unexpected download length")
+            raise TransferError("Unexpected download length")
         last = time.monotonic()
         with partial.open("ab" if offset else "wb") as dest:
             while offset < end:
                 block = response.read(min(CHUNK, end - offset))
                 if not block:
-                    raise OSError(f"Interrupted at {offset:,} of {total:,} bytes")
+                    raise TransferError(f"Interrupted at {offset:,} of {total:,} bytes")
                 dest.write(block)
                 offset += len(block)
                 if time.monotonic() - last >= 5:
                     print(f"  {100 * offset / total:.1f}%  {offset / CHUNK:.1f} MiB", flush=True)
                     last = time.monotonic()
             if response.read(1):
-                raise OSError("Download exceeds indexed size")
+                raise TransferError("Download exceeds indexed size")
 
 
 def download(index: dict, pack: dict, partial: Path) -> Path:
@@ -159,7 +176,7 @@ def download(index: dict, pack: dict, partial: Path) -> Path:
         if partial.exists():
             info = partial.stat()
             if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > total:
-                raise ValueError(f"Unexpected partial download at {partial}")
+                raise AssetError(f"Unexpected partial download for {pack['path']}")
         try:
             while not partial.exists() or partial.stat().st_size < total:
                 receive(url, partial, total)
@@ -167,12 +184,15 @@ def download(index: dict, pack: dict, partial: Path) -> Path:
                 return partial
             partial.unlink()
             if attempt:
-                raise ValueError(f"SHA-256 mismatch for {pack['path']}")
-            raise OSError("SHA-256 mismatch, restarting download")
+                raise AssetError(f"SHA-256 mismatch for {pack['path']}")
+            raise TransferError("SHA-256 mismatch, restarting download")
         except (OSError, HTTPException) as error:
+            reason = str(error) if isinstance(error, TransferError) else "Transfer failed"
+            if isinstance(error, HTTPError) and type(error.code) is int:
+                reason = f"HTTP {error.code}"
             if attempt == 4 or (isinstance(error, HTTPError) and error.code in {401, 404}):
-                raise OSError(f"Could not download {pack['path']}. {error}") from error
-            print(f"  {error}. Retrying...", file=sys.stderr)
+                raise TransferError(f"Could not download {pack['path']}. {reason}.") from None
+            print(f"  {reason}. Retrying...", file=sys.stderr)
             time.sleep(2 ** attempt)
             # Request a fresh redirect if the previous signed CDN URL expired.
             url = f"{base}/{pack['path']}?download=true&retry={time.time_ns()}"
@@ -184,9 +204,9 @@ def offline(directory: Path, pack: dict) -> Path:
         path = local_path(directory, name)
         if path.exists():
             if not matches(path, pack):
-                raise ValueError(f"ZIP size or SHA-256 mismatch at {path}")
+                raise AssetError(f"ZIP size or SHA-256 mismatch for {pack['path']}")
             return path
-    raise FileNotFoundError(f"Missing {pack['path']} in {directory}")
+    raise FileNotFoundError(f"Missing {pack['path']}. Check --archives.")
 
 
 def install(archive: Path, root: Path, pack: dict, needed: list[dict]) -> None:
@@ -200,10 +220,10 @@ def install(archive: Path, root: Path, pack: dict, needed: list[dict]) -> None:
                     or member.file_size != records[name]["bytes"] or member.flag_bits & 1
                     or stat.S_IFMT(member.external_attr >> 16) not in {0, stat.S_IFREG}
                     or member.compress_type not in {zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED}):
-                raise ValueError(f"Unexpected ZIP entry {name!r}")
+                raise AssetError(f"Unexpected ZIP entry in {pack['path']}")
             seen.add(name)
         if seen != records.keys():
-            raise ValueError(f"Missing ZIP entries in {pack['path']}")
+            raise AssetError(f"Missing ZIP entries in {pack['path']}")
         with tempfile.TemporaryDirectory(dir=root / ".mirrorlife") as scratch:
             for item in needed:
                 name = item["path"]
@@ -215,7 +235,7 @@ def install(archive: Path, root: Path, pack: dict, needed: list[dict]) -> None:
                         digest.update(block)
                         dst.write(block)
                 if temp.stat().st_size != item["bytes"] or digest.hexdigest() != item["sha256"]:
-                    raise ValueError(f"Asset SHA-256 mismatch for {name}")
+                    raise AssetError(f"Asset SHA-256 mismatch for {label(name)}")
             # Both operations fail if another process created the destination meanwhile.
             for item in needed:
                 dest = local_path(root, item["path"])
@@ -228,7 +248,7 @@ def install(archive: Path, root: Path, pack: dict, needed: list[dict]) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = Parser(prog="unreal.py", description=__doc__)
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--index", type=Path, default=INDEX, help="Trusted project index from this release")
     source.add_argument("--authoring", action="store_true", help="Install the optional raw geometry archive only")
@@ -262,12 +282,15 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{pack['id']} verified")
                 continue
             if args.verify:
-                raise ValueError(f"{pack['id']} missing {len(needed)} files, including {needed[0]['path']}")
+                raise AssetError(f"{pack['id']} missing {len(needed)} files, including {label(needed[0]['path'])}")
             print(f"Installing {pack['id']} ({len(needed)} missing files)...", flush=True)
             cache = local_path(root, ".mirrorlife")
             cache.mkdir(parents=True, exist_ok=True)
             if args.archives:
-                archive = offline(args.archives.resolve(), pack)
+                try:
+                    archive = offline(args.archives.resolve(), pack)
+                except FileNotFoundError:
+                    raise AssetError(f"Missing {pack['path']}. Check --archives.") from None
             else:
                 partial = local_path(root, f".mirrorlife/{pack['sha256']}.part")
                 archive = download(index, pack, partial)
@@ -275,14 +298,22 @@ def main(argv: list[str] | None = None) -> int:
             if not args.archives:
                 archive.unlink()
             print(f"{pack['id']} installed")
-        print(f"Verified {sum(len(p['files']) for p in packs):,} files in {root}")
+        print(f"Verified {sum(len(p['files']) for p in packs):,} files.")
         return 0
-    except (OSError, KeyError, TypeError, ValueError, zipfile.BadZipFile, zlib.error, EOFError) as exc:
+    except (AssetError, TransferError) as exc:
         print(f"unreal.py: {exc}", file=sys.stderr)
-        return 1
+    except FileExistsError:
+        print("unreal.py: Destination already exists. Keep your edits and use a new --out folder.", file=sys.stderr)
+    except (zipfile.BadZipFile, zlib.error, EOFError):
+        print("unreal.py: Invalid archive. Check the ZIP against the asset index.", file=sys.stderr)
+    except (OSError, HTTPException, RuntimeError):
+        print("unreal.py: Cannot read or write files. Check paths, permissions and disk space.", file=sys.stderr)
+    except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+        print("unreal.py: Invalid asset index or server response.", file=sys.stderr)
     except KeyboardInterrupt:
         print("Interrupted. Run the same command to resume.", file=sys.stderr)
         return 130
+    return 1
 
 
 if __name__ == "__main__":

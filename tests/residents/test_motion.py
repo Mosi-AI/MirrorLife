@@ -3,19 +3,25 @@
 
 from __future__ import annotations
 
+import errno
+import io
 import json
 import math
 import struct
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from residents import Clip, Pose, animate
 from residents.glb import read_glb, write_glb
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "examples/residents"))
+import replay
+import stage
 from stage import add_actor, add_camera
 
 START = Pose(100, 200, 300, 0, 0, 0, 1)
@@ -193,6 +199,81 @@ class MotionTest(unittest.TestCase):
         source = doc["animations"][0]["samplers"][0]["output"]
         view = doc["bufferViews"][doc["accessors"][source]["bufferView"]]
         self.assertEqual(struct.unpack_from("<3f", data, view["byteOffset"]), (1, 3, 2))
+
+
+class ResidentCliTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.assets = Path(temp.name) / "private_dataset"
+        for folder in ("motions", "robots", "characters", "scenes"):
+            (self.assets / folder).mkdir(parents=True)
+        motion = dict(frames=2, parts=1, hz=2, model="tea", loop=False)
+        robot = dict(root_slot=0, slots=["body"])
+        camera = dict(camera_m=[0, 0, 3], target_m=[2, 1, 1], view="recital", fov_deg=60)
+        (self.assets / "motions/index.json").write_text(json.dumps({"clips": {"tea": motion}}))
+        (self.assets / "robots/index.json").write_text(json.dumps({"models": {"tea": robot}}))
+        roles = [{"model": None, "anchor": camera}]
+        (self.assets / "characters/index.json").write_text(json.dumps({"roles": roles}))
+        Clip.from_frames([[START], [END]], 2).write(self.assets / "motions/tea.bin")
+        triangle(self.assets / "robots/tea.glb")
+        triangle(self.assets / "scenes/recital.glb")
+        triangle(self.assets / "scenes/kitchen.glb")
+
+    def cli(self, module, *args, error=False):
+        argv = [module.__name__ + ".py", "--assets", str(self.assets), *map(str, args)]
+        out, err = io.StringIO(), io.StringIO()
+        with patch.object(sys, "argv", argv), redirect_stdout(out), redirect_stderr(err):
+            if error:
+                with self.assertRaises(SystemExit) as caught:
+                    module.main()
+                self.assertEqual(caught.exception.code, 2)
+            else:
+                module.main()
+        text = out.getvalue() + err.getvalue()
+        self.assertFalse("private_" in text or str(self.assets.parent) in text, "private path in CLI output")
+        return err.getvalue().splitlines()[-1] if error else out.getvalue()
+
+    def test_exports_and_conflicts(self):
+        csv, binary, model, scene = (self.assets / ("private_export." + ext)
+                                     for ext in ("csv", "bin", "glb", "scene.glb"))
+        summary = self.cli(replay, "--csv", csv, "--bin", binary, "--glb", model)
+        self.assertIn("slot 0 body", summary)
+        self.assertEqual(Clip.from_csv(csv, parts=1, hz=2).frame(0), Clip.read(binary).frame(0))
+        self.assertEqual(len(read_glb(model)[0]["animations"]), 1)
+        self.assertIn("--output", self.cli(stage, "--role", "recital", "--output", scene))
+        self.assertEqual(read_glb(scene)[0]["extras"]["role"], "recital")
+        for option, path in (("--csv", csv), ("--bin", binary), ("--glb", model)):
+            self.assertIn(option, summary)
+            self.assertIn(option, self.cli(replay, option, path, error=True))
+        self.assertIn("--output", self.cli(stage, "--role", "recital", "--output", scene, error=True))
+
+    def test_validation_context(self):
+        target = self.assets / "private_export.csv"
+        self.assertIn("different output files", self.cli(replay, "--csv", target, "--bin", target, error=True))
+        self.assertFalse(target.exists())
+        target.write_bytes(b"invalid header\n")
+        self.assertIn("CSV header", self.cli(replay, "--edited", target, error=True))
+        self.assertIn("truncated GLB", self.cli(stage, "--role", "tea", "--actor", target,
+                                               "--output", self.assets / "private_room.glb", error=True))
+
+    def test_file_error_message_is_not_echoed(self):
+        failure = PermissionError(errno.EACCES, "private_message", str(self.assets / "private_index"))
+        output = self.assets / "private_scene.glb"
+        with patch.object(Path, "read_bytes", side_effect=failure):
+            self.assertIn("--assets", self.cli(replay, "--list", error=True))
+            self.assertIn("--assets", self.cli(stage, "--role", "tea", "--output", output, error=True))
+
+    def test_file_errors(self):
+        missing = self.assets / "private_missing" / "private_file"
+        for option in ("--edited", "--csv", "--bin", "--glb"):
+            self.assertIn(option, self.cli(replay, option, missing, error=True))
+        self.assertIn("--actor", self.cli(stage, "--role", "tea", "--actor", missing,
+                                          "--output", self.assets / "private_room.glb", error=True))
+        self.assertIn("--output", self.cli(stage, "--role", "recital", "--output", missing, error=True))
+        self.assets = missing
+        self.assertIn("--assets", self.cli(replay, "--list", error=True))
+        self.assertIn("--assets", self.cli(stage, "--role", "tea", "--output", missing, error=True))
 
 
 if __name__ == "__main__":
