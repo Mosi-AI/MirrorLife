@@ -44,7 +44,7 @@ The origin of part 39 at frame 246 is about `[29.429331, 1.246519, 9.078994]` me
 
 ### Build the examples
 
-Use CMake 3.16+ and a C++17 compiler. The five tests run offline.
+Use CMake 3.16+ and a C++17 compiler. The lightweight SDK includes five offline tests. The full checkout also tests gouache brushes, paper replacement and reset without installing Unreal Engine or downloading 3D assets.
 
 ```bash
 cmake -S . -B build

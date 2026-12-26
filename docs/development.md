@@ -44,7 +44,7 @@ python examples/residents/replay.py --assets assets --clip tea --time 4.1 --slot
 
 ### 编译仿真示例
 
-要求 CMake 3.16+ 和 C++17 编译器。下面的五个测试无需联网。
+要求 CMake 3.16+ 和 C++17 编译器。轻量 SDK 包含五项离线测试。完整仓库还会检查水粉画笔、换纸和重置，无需安装虚幻引擎或下载三维资产。
 
 ```bash
 cmake -S . -B build

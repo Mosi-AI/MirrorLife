@@ -50,4 +50,14 @@ if(BUILD_TESTING)
     add_test(NAME rally_angle COMMAND simulate_ball --stroke chop --angle 2)
     add_test(NAME rally_match COMMAND rally_events)
     add_test(NAME clean_run_self_test COMMAND clean_run --self-test)
+
+    # The standalone SDK omits the Unreal project. The full checkout needs
+    # only this portable header, no engine installation or downloaded assets.
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Unreal/Source/Qilan/QilanGouacheField.h")
+        add_executable(gouache_tests tests/physics/gouache_tests.cpp)
+        target_compile_features(gouache_tests PRIVATE cxx_std_17)
+        target_include_directories(gouache_tests PRIVATE Unreal/Source/Qilan)
+        set_target_properties(gouache_tests PROPERTIES CXX_EXTENSIONS OFF)
+        add_test(NAME gouache_paper COMMAND gouache_tests)
+    endif()
 endif()

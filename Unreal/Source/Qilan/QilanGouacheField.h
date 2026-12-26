@@ -88,7 +88,8 @@ struct Brush:Puddle
 };
 struct Artist
 {
-    Fibre Cells[H][W]{};
+    // Reset clears every cell. An aggregate initializer here expands over 269,568 fibres on MSVC.
+    Fibre Cells[H][W];
     bool Damp[NY][NX]{};
     Brush Tips[2];
     Puddle Pool[3],Waterjar;
