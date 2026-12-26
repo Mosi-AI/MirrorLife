@@ -17,6 +17,8 @@ python -m unittest discover -s tests/assets
 python -m unittest discover -s tests/residents
 ```
 
+修改 Skills 时，运行 `python -B -m unittest discover -s tests/skills`，核对命名、示例路径和导出报告。安装 Pillow 后也会检查图片元数据。提交前请人工看一遍截图里的文字和画面。
+
 修改 UE 时，按[工程地图](docs/engine-map.md)找到对应机位和操作。修改物理示例时，使用 CMake 编译后运行 `ctest --test-dir build -C Release --output-on-failure`。
 
 一次 Pull Request 解决一个具体问题。请写明如何复现、已经测过什么、哪些还没有验证。只提交相关源码、说明或补丁，保留素材来源与许可。请把下载的资源包、缓存、私人文件和访问凭据留在本机。
