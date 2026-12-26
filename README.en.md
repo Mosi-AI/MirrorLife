@@ -8,7 +8,7 @@
 <p align="center"><strong>A home for people and robots</strong></p>
 
 <p align="center">
-  <a href="https://www.cvlab.site/mirrorlife/"><img width="78" height="32" src="docs/media/nav/home-visit-en.svg?v=93c5692" alt="Play online"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/README.md" title="Windows x64 · 7.47 GB · Download and controls"><img width="78" height="32" src="docs/media/nav/home-windows-en.svg?v=93c5692" alt="Windows"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets"><img width="78" height="32" src="docs/media/nav/home-build-en.svg?v=93c5692" alt="3D assets"></a>
+  <a href="https://www.cvlab.site/mirrorlife/"><img width="78" height="32" src="docs/media/nav/home-visit-en.svg?v=93c5692" alt="Play online"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/README.en.md" title="Windows x64 · 6.87 GB · Download and controls"><img width="78" height="32" src="docs/media/nav/home-windows-en.svg?v=93c5692" alt="Windows"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets"><img width="78" height="32" src="docs/media/nav/home-build-en.svg?v=93c5692" alt="3D assets"></a>
 </p>
 
 [![Qixue and the robots gather for a family portrait. Click to play the full film with English and Chinese subtitles.](docs/media/site/family.webp)](https://mosi-ai.github.io/MirrorLife/)
@@ -19,9 +19,9 @@ MirrorLife is a 3D home you can explore. Niangao comes running across the lawn. 
 
 ### Come in for tea
 
-Join the browser queue for a ten-minute visit. For offline play, download the 7.47 GB Windows ZIP. Allow 18 GB on a 64-bit Windows PC with DirectX 12 and Shader Model 6.
+Join the queue for a ten-minute visit in your browser. To play offline, download the 6.87 GB Windows 0.2.0 Beta ZIP. Allow 16 GB of free space on a 64-bit Windows PC with DirectX 12 and Shader Model 6.
 
-Extract the entire folder and launch `MirrorLife.exe`. Press `L` for English and `Enter` to start. Use `Shift + 3` to visit the kitchen, then `N` to take a sip when the tea is ready. Some characters look different in the film.
+Extract the ZIP into a new folder and open `MirrorLife.exe`. If the main menu is in Chinese, press `L` to switch to English. Select **Explore the villa** and press `Enter`. Press `Shift + 3` to visit the kitchen. Stay by the stove and press `N` when you see “Tea is ready”. Hold `]` to watch the sun set. Press `L` to resume the day cycle. Qixue’s in-game appearance differs from the film.
 
 ### Open the whole home
 

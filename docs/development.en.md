@@ -8,7 +8,7 @@ You can inspect the home, edit a motion and verify a rally without Unreal Engine
 
 | Download | Contents |
 | --- | --- |
-| [Windows Beta 1](https://github.com/Mosi-AI/MirrorLife/releases/tag/v0.1.0-beta.1) | 7.47 GB ZIP for offline play. The full villa is packaged for the game |
+| [Windows 0.2.0 Beta](https://github.com/Mosi-AI/MirrorLife/releases/tag/v0.2.0) | 6.87 GB ZIP for offline play with standard and compatibility launchers |
 | [Standalone SDK](https://github.com/Mosi-AI/MirrorLife/releases/download/v0.1.0-beta.1/MirrorLife-v0.1.0-SDK.zip) | 148 KB of independent Python and C++ examples for data v0.1.1. Clone the repository for AI workflows |
 | [Unreal Engine 5.9 and C++](../Unreal/README.en.md) | v0.2.0, 6.26 GB of matching assets for rooms, garden, materials, in-game robots, motion and the development pianist. Edit lighting, weather and physics in source |
 | Source geometry | Optional 1.11 GB with `python tools/unreal.py --authoring`. Includes 2,765 meshes, layout, materials and contact data for individual OBJ export or UE import |

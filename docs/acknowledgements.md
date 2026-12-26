@@ -40,7 +40,7 @@ Blender 和 Cycles 用于建模与预览。Poly Haven、ambientCG 的作者分�
 
 感谢宇树、银河通用、iRobot 和 NTNU 的模型作者。年糕的步态、阿木的手指和小满的旋翼都需要独立运动。我们为此拆分了原模型的运动部件，调整坐标、法线和材质。
 
-Windows Beta 1 中，栖雪的身体和手部基于 MakeHuman 社区的素材，面部拟合使用 Google GNM。球室里握拍和发球的手来自 Miodrag Sejic。
+Windows 试玩版中，栖雪的身体和手部基于 MakeHuman 社区的素材，面部拟合使用 Google GNM。球室里握拍和发球的手来自 Miodrag Sejic。
 
 <details>
 <summary>按角色查看模型与许可</summary>
@@ -81,7 +81,7 @@ Alexander Holm 录制的钢琴采样和 kinwie 制作的 FLAC 版，让我们能
 
 - 自研代码按 [Apache-2.0](../LICENSE) 发布。再分发请附上许可，保留适用的版权和 [NOTICE](../NOTICE) 声明，并标明修改。
 - 自研开发资产和示例 CSV 采用 CC BY 4.0。请署名、链接许可、注明改动，并保留此前的修改说明。[署名示例](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/LICENSE.md)
-- 第三方素材、品牌、展示媒体和[游戏](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/TERMS.txt)适用各自的条款。游戏使用 [Unreal Engine](https://www.unrealengine.com/eula/unrealengine)。随包的 `CREDITS.txt`、`NOTICES.txt` 和 `Licenses/` 保留各来源的完整声明。致谢不代表作者或机构为本项目背书。
+- 第三方素材、品牌、展示媒体和[游戏](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/v0.2.0/TERMS.txt)适用各自的条款。游戏使用 [Unreal Engine](https://www.unrealengine.com/eula/unrealengine)。随包的 `CREDITS.txt`、`NOTICES.txt` 和 `Licenses/` 保留各来源的完整声明。致谢不代表作者或机构为本项目背书。
 
 </details>
 

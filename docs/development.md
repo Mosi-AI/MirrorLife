@@ -8,7 +8,7 @@
 
 | 内容 | 文件与用途 |
 | --- | --- |
-| [Windows Beta 1](https://github.com/Mosi-AI/MirrorLife/releases/tag/v0.1.0-beta.1) | 7.47 GB 的完整别墅试玩包。可离线运行，不能用作编辑器工程 |
+| [Windows 0.2.0 Beta](https://github.com/Mosi-AI/MirrorLife/releases/tag/v0.2.0) | 6.87 GB 的离线试玩包，含完整别墅、标准和兼容两种启动方式 |
 | [轻量 SDK](https://github.com/Mosi-AI/MirrorLife/releases/download/v0.1.0-beta.1/MirrorLife-v0.1.0-SDK.zip) | 148 KB，Python 和 C++ 示例，使用开发数据 v0.1.1。AI 协作请取整个 GitHub 仓库 |
 | [UE 5.9 工程和 C++](../Unreal/README.md) | v0.2.0 工程和 6.26 GB 配套资产，含室内外、材质、实机机器人、动作与开发版栖雪。光照、天气和物理交互可改源码 |
 | 原始几何 | 可选 1.11 GB，`python tools/unreal.py --authoring`。含 2,765 个网格及布局、材质与接触数据。可导出 OBJ 或单独导入 UE |
@@ -64,6 +64,6 @@ cd ..
 
 ### 许可
 
-工程内第三方文件和放映厅媒体的使用范围见 [Unreal 声明](../Unreal/NOTICE.md)。自研代码使用 [Apache-2.0](../LICENSE)，请保留适用声明和 [NOTICE](../NOTICE)。自研开发数据按 [CC BY 4.0](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/LICENSE.md) 授权，请署名 MirrorLife · Mosi-AI、链接许可并注明改动。第三方、品牌、展示媒体和 [Windows 程序](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/TERMS.txt) 适用各自条款。
+工程内第三方文件和放映厅媒体的使用范围见 [Unreal 声明](../Unreal/NOTICE.md)。自研代码使用 [Apache-2.0](../LICENSE)，请保留适用声明和 [NOTICE](../NOTICE)。自研开发数据按 [CC BY 4.0](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/LICENSE.md) 授权，请署名 MirrorLife · Mosi-AI、链接许可并注明改动。第三方、品牌、展示媒体和 [Windows 程序](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/v0.2.0/TERMS.txt) 适用各自条款。
 
 了解[住宅里的实验与开发计划](inside.md)，或浏览[六个区域的 68 个视角](https://mosi-ai.github.io/MirrorLife/house/)。
