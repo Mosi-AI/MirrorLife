@@ -27,15 +27,17 @@
 脚本 [compare_views.py](../scripts/compare_views.py) 只分析已经截好的画面。以下 PowerShell 示例从仓库根目录运行，输入、输出均由调用方指定。分析脚本需要 Python 3.10+ 和 Pillow 10+。已有环境满足依赖时可用 `python` 代替 `uv run`。
 
 ```powershell
-$skill = (Resolve-Path -LiteralPath '.agents/skills/afterlight').Path
+$skill = (Resolve-Path -LiteralPath '.agents/skills/mirrorlife-lighting').Path
 $compare = Join-Path $skill 'scripts/compare_views.py'
 uv run $compare ./a ./b --view-roi entry.png shade 190 250 100 24 --view-roi side.png shade 210 272 56 24 --html ./compare.html
 uv run $compare ./a/entry.png ./b/entry.png --roi shade 200 250 40 20
+uv run $compare ./a ./b --share ./review
 ```
 
 - 两个目录以相对路径配对，例如 `a/door/forward.png` 和 `b/door/forward.png`。两边文件集合、对应图片尺寸、色彩配置需一致。也可传两张独立文件。使用不透明、相同显示变换的 8 位 PNG。不要把 HDR 数据和已经映射的截图混在一起比较。
 - `--roi` 后依次为名称、左上角像素 x、y、宽、高，原点为图片左上角。按实图选区，可重复指定。所有机位共用的坐标用 `--roi`。同一物体在不同机位的位置变化时，用 `--view-roi` 指定相对路径及各自坐标，路径分隔符用 `/`。上面示例中的机位名和坐标需要换成实测值。
-- `--html` 新建本地滑块报告，目录须已存在。用“显示采样框”核对区域是否落在目标面上，排除遮挡和高光边缘。报告引用原始文件，移动时保留相对位置。
+- `--html` 生成仅供本地使用的滑块报告。把报告放在两组图片的共同上级目录。相对链接保留原文件名，移动时须保持目录结构。用“显示采样框”核对区域是否落在目标面上。
+- `--share` 生成一个全新目录，包含 `index.html`、`metrics.json` 和编号的 RGB 图片。图片只保留可见像素，区域用编号替代，原始文件名和图片元数据不写入分享包。导出前确认色彩空间，分享副本不带 ICC 配置。打开报告逐张检查，画面中可见的个人信息仍会保留。分享时只选生成的目录。两个参数不能同时使用。
 - 标准输出为 JSON。`mae` 表示 RGB 通道的平均绝对差，`changed_pct` 是任一通道绝对差超过 `--threshold` 的像素百分比，默认差值阈值 8。`before_luma` 与 `after_luma` 是画面灰度均值，范围 0–255。它们不能衡量真实辐照度。
 - 默认成功返回 0。`--max-mae` 可按已实测的噪声上限检查**整帧**，任一整帧超限返回 1。无效输入或报告重名返回 2。局部问题看选区和原图，整体均值可能掩盖小面积的严重错误。刻意切换间接光时预期有差异，不套用相同画面的容差。
 

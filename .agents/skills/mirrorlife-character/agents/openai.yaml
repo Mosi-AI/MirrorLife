@@ -1,0 +1,4 @@
+interface:
+  display_name: "MirrorLife · 角色制作"
+  short_description: "检查角色模型、骨架和材质，核对穿戴、动作与交互物的接触"
+  default_prompt: "用 $mirrorlife-character 只读检查指定模型目录，给出演奏姿态的验证步骤。"

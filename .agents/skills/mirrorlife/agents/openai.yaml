@@ -1,0 +1,4 @@
+interface:
+  display_name: "MirrorLife"
+  short_description: "查找 MirrorLife 源码和示例，修改机器人动作并验证贡献"
+  default_prompt: "用 $mirrorlife 从公开示例导出沏茶动作，说明如何检查改动。"

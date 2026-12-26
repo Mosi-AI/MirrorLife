@@ -11,7 +11,7 @@ Avetis Zakharyan 和 Humanoit 社区分享的编辑器与拟合指南，帮助�
 
 - 角色制作　[Humanoit](https://github.com/azakhary/humanoit)　[上游 Skills](https://github.com/azakhary/humanoit/tree/d808f7e7489907dcfe56f89d9ce6b816b25e8b45/skills)　[拟合指南](https://github.com/azakhary/humanoit/blob/d808f7e7489907dcfe56f89d9ce6b816b25e8b45/skills/humanoit-fitting/SKILL.md)　[MIT license](https://github.com/azakhary/humanoit/blob/main/LICENSE)
 - 灯光参考　[Afterlight 的制作过程](https://developers.openai.com/blog/building-afterlight-with-astra)
-- 本项目指南　[角色制作 / Character production](../.agents/skills/humanoit-character/SKILL.md)　[场景与照明 / Lighting](../.agents/skills/afterlight/SKILL.md)　[工程开发 / Development](../.agents/skills/robotlife-dev/SKILL.md)
+- 本项目指南　[角色制作 / Character production](../.agents/skills/mirrorlife-character/SKILL.md)　[场景与照明 / Lighting](../.agents/skills/mirrorlife-lighting/SKILL.md)　[工程开发 / Development](../.agents/skills/mirrorlife/SKILL.md)
 - 建模与交换　[Blender & Cycles](https://www.blender.org/)　[OpenUSD](https://github.com/PixarAnimationStudios/OpenUSD)　[Khronos glTF](https://github.com/KhronosGroup/glTF)　[glTF Validator](https://github.com/KhronosGroup/glTF-Validator)
 - 几何运算　[Shapely](https://github.com/shapely/shapely)　[mapbox-earcut](https://github.com/skogler/mapbox_earcut_python)　[Embree](https://github.com/RenderKit/embree)　[embreex](https://github.com/trimesh/embreex)　[meshoptimizer](https://github.com/zeux/meshoptimizer)
 - 地形与图像　[Rasterio](https://github.com/rasterio/rasterio)　[Pillow](https://github.com/python-pillow/Pillow)　[sharp](https://github.com/lovell/sharp)　[NumPy](https://github.com/numpy/numpy)　[SciPy](https://github.com/scipy/scipy)

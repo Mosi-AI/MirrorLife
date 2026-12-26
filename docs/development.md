@@ -58,7 +58,7 @@ cd ..
 
 ### 用 AI 助手继续开发
 
-克隆完整仓库后，让助手先读 [AGENTS.md](../AGENTS.md) 和[项目 Skills](../.agents/skills/)。可复制下面的任务。
+克隆完整仓库后，用 [$mirrorlife](../.agents/skills/mirrorlife/SKILL.md) 开始。编辑住宅、灯光和角色的专用入口见 [AGENTS.md](../AGENTS.md)。可以从下面的任务试起。
 
 > 只用公开文件验证沏茶动作。先找到第 246 帧、39 号部件的位姿，再在新文件里把指尖沿 glTF 的 Y 轴向上移动 1 厘米。保留原始数据，检查修改前后的坐标差和相邻帧，输出一份可在 Blender 里对照的动画。不要把回放当成真实抓取成功。
 

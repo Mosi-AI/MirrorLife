@@ -1,0 +1,4 @@
+interface:
+  display_name: "MirrorLife · Unreal"
+  short_description: "编辑 UE 住宅、物件摆放与碰撞，验证游戏交互和运行效果"
+  default_prompt: "用 $mirrorlife-unreal 查找天台长桌的餐叉，核对摆放与碰撞。"

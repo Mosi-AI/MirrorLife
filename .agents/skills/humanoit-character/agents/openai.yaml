@@ -1,4 +1,0 @@
-interface:
-  display_name: "Humanoit 写实角色制作"
-  short_description: "先用形象图定稿，再按实渲生成优化参考，回到 Humanoit 和 Blender 精修角色"
-  default_prompt: "用 $humanoit-character 先生成角色形象图，照图建模，再以模型实渲为底生成优化参考，按差异修改 3D 资产并从原机位和侧面重渲给我看。"

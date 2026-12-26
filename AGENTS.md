@@ -1,13 +1,18 @@
 # MirrorLife
 
-从[项目首页](README.md)确认目标，遵循 [$robotlife-dev](.agents/skills/robotlife-dev/SKILL.md)。命令从仓库根目录运行。先检查已有改动，保留用户的作品和原始资产。
+从仓库根目录运行命令。先看 [MirrorLife 开发指南](.agents/skills/mirrorlife/SKILL.md)，再按目标选择工具。支持 Skills 的助手可以直接使用下列名称。
 
-- **改别墅或玩法**　先读 [$mirrorlife-unreal](.agents/skills/mirrorlife-unreal/SKILL.md) 和[工程地图](docs/engine-map.md)。完整住宅用 `python tools/unreal.py` 获取资产，编译和启动见 [UE 5.9 工程](Unreal/README.md)。
-- **改灯光或人物**　按需读 [$afterlight](.agents/skills/afterlight/SKILL.md) 或 [$humanoit-character](.agents/skills/humanoit-character/SKILL.md)。开发版栖雪与影片造型不同。
-- **做独立实验**　用 [Python 和 C++ 示例](docs/development.md) 及 `tools/download_assets.py`。GLB 和动作回放可以单独使用。
+| 想做什么 | Skill | 从哪里开始 |
+| --- | --- | --- |
+| 读场景、调整动作或提交代码 | [$mirrorlife](.agents/skills/mirrorlife/SKILL.md) | [Python 和 C++ 示例](docs/development.md) |
+| 改别墅里的摆件、碰撞或玩法 | [$mirrorlife-unreal](.agents/skills/mirrorlife-unreal/SKILL.md) | [工程地图](docs/engine-map.md) |
+| 比较房间的日照、灯具和反射 | [$mirrorlife-lighting](.agents/skills/mirrorlife-lighting/SKILL.md) | [同机位对照](.agents/skills/mirrorlife-lighting/references/review.md) |
+| 检查开发版角色或自带的模型 | [$mirrorlife-character](.agents/skills/mirrorlife-character/SKILL.md) | [角色资产检查](.agents/skills/mirrorlife-character/references/assets.md) |
 
-第一次可以让助手做这个任务。
+## 第一次尝试
+
+下面的任务可以在取得 [UE 工程资产](Unreal/README.md) 后进行。
 
 > 将天台长桌上的 `EmberFork`（编号 26479）沿 X 正方向移动 1 厘米，偏航角增加 3 度。把摆放和碰撞一起导出到新目录，核对只改了这一把餐叉。保留原件，给出复现命令和验证结果。
 
-不要提交本机路径、访问凭据、缓存或下载的资产包。交接时分开说明文件校验、编译和实机观察各自验证了什么。
+只用源码也可以从 `python -B -m unittest discover -s tests/residents` 开始。保留已有改动。提交时排除下载的资产、缓存、本机路径、访问凭据和未经许可的材料。说明实际运行的检查及仍需实机验证的内容。

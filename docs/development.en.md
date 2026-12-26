@@ -58,7 +58,7 @@ Try a different paddle angle with the [ball simulation](../examples/simulate_bal
 
 ### Work with an AI assistant
 
-Clone the whole repository and start with [AGENTS.md](../AGENTS.md) and the [project skills](../.agents/skills/). Try the following task.
+Clone the full repository and start with [$mirrorlife](../.agents/skills/mirrorlife/SKILL.md). [AGENTS.md](../AGENTS.md) lists the Unreal, lighting and character skills. Try this first task.
 
 > Using only public files, find part 39 at frame 246 of the tea clip. In a new file, move the fingertip up one centimetre along glTF Y. Check its displacement and adjacent frames and export an animation for Blender. Keep the original data intact. Report what the replay shows and whether contact was simulated.
 
