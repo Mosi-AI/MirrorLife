@@ -1457,8 +1457,13 @@ void AQilanPawn::UpdateExposure(float Dt,bool Reset)
         (1.f-Ease(float(FMath::Abs(P.X-29.6)),1.25f,3.65f))*
         (1.f-Ease(float(FMath::Abs(P.Y-9.2)),1.52f,3.62f))*
         (1.f-Ease(float(FMath::Abs(P.Z-1.51)),.95f,1.83f));
-    Pp.AutoExposureBias-=.43f*CounterDay;
-    Pp.WhiteTemp+=690.f*CounterDay;
+    // The dark hob and brass kettle sit under a deep hood. Keep the
+    // meter on the hands as the camera crosses the white island.
+    const float HobDay=CounterDay*(1.f-Ease(float(FMath::Abs(P.Y-8.92)),.74f,2.29f));
+    const float PorchDay=Day*(1.f-Basement)*(1.f-Ease(float(FMath::Abs(P.X-22.53)),.78f,1.39f))*
+        (1.f-Ease(float(FMath::Abs(P.Y-2.99)),.64f,1.58f))*(1.f-Ease(float(P.Z),2.36f,3.45f));
+    Pp.AutoExposureBias+=.21f*CounterDay+.53f*HobDay+.46f*PorchDay;
+    Pp.WhiteTemp-=1220.f*CounterDay;
     // Maintain the separate lobby meter behind the scenes. Closed cabin
     // exposure, white point, tone curve and fill are invariant to floor, time
     // and camera heading. Preserve the user's explicit EV adjustment.
@@ -1471,18 +1476,30 @@ void AQilanPawn::UpdateExposure(float Dt,bool Reset)
     // through open doors. Never alter the independent basement or lift meter.
     static const IConsoleVariable* HWLighting=IConsoleManager::Get().FindConsoleVariable(TEXT("r.Lumen.HardwareRayTracing"));
     const bool SoftwareSky=!IsRayTracingEnabled() || !HWLighting || HWLighting->GetInt()==0;
-    if(SoftwareSky && bBounce && !InCab && DayWeight>0.f)
+    if(SoftwareSky && bBounce && !InCab && (DayWeight>0.f || PorchDay>0.f))
     {
-        const float WindowLight=DayWeight*(1.f-Independent);
-        float Trim=1.25f, SkyBalance=1450.f, Skylight=.62f;
+        // The recessed entrance is shaded even on the outside of the
+        // door pivot. Fade on both sides so a moving eye never jumps.
+        const float WindowLight=FMath::Max(DayWeight,PorchDay)*(1.f-Independent);
+        float Trim=1.25f, SkyBalance=2700.f, Skylight=.62f;
 #if !UE_BUILD_SHIPPING
         FParse::Value(FCommandLine::Get(),TEXT("MLSoftEV="),Trim);
         FParse::Value(FCommandLine::Get(),TEXT("MLSoftWarm="),SkyBalance);
         FParse::Value(FCommandLine::Get(),TEXT("MLSoftGI="),Skylight);
 #endif
         Pp.AutoExposureBias-=FMath::Clamp(Trim,0.f,2.5f)*WindowLight;
-        Pp.WhiteTemp+=FMath::Clamp(SkyBalance,0.f,3400.f)*WindowLight;
+        Pp.WhiteTemp+=FMath::Clamp(SkyBalance,0.f,3400.f)*WindowLight+2260.f*CounterDay;
+        Pp.AutoExposureBias-=.24f*HobDay;
         Pp.IndirectLightingIntensity*=FMath::Lerp(1.f,FMath::Clamp(Skylight,0.f,1.f),WindowLight);
+    }
+    if(SoftwareSky && bBounce && !InCab && B2>0.f)
+    {
+        // Indirect light from the ceiling coves falls off early in the
+        // lower corridor in software Lumen. Keep the theatre and pool
+        // meters independent and leave a dark, unlit corridor dark.
+        const float Passage=B2*Ease(float(P.X),15.24f,17.12f)*(1.f-Ease(float(P.X),25.41f,27.08f))*
+            (1.f-Ease(float(FMath::Abs(P.Y-8.12)),.51f,1.13f));
+        Pp.AutoExposureBias+=.59f*Passage;
     }
     if(InCab)
     {

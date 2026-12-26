@@ -6,7 +6,7 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
 
-namespace QTread
+namespace QTreadmill
 {
     using namespace QPace;
     inline FVector Unreal(V q){return {q.x,q.y,q.z};}
@@ -22,7 +22,7 @@ namespace QTread
 }
 FString FQilanStride::Action(int32 Id)
 {
-    return Key(Id)?FString(QTread::Tags[Id-QPace::Mains]):FString();
+    return Key(Id)?FString(QTreadmill::Tags[Id-QPace::Mains]):FString();
 }
 FString FQilanStride::Help(int32 Id)
 {
@@ -44,7 +44,7 @@ FString FQilanStride::Help(int32 Id)
 
 bool FQilanStride::Add(const FString& Name,UStaticMeshComponent* Part,const TArray<FTransform>& Home)
 {
-    using namespace QTread;
+    using namespace QTreadmill;
     if(!Part || Home.IsEmpty())return false;
     auto* Set=Cast<UInstancedStaticMeshComponent>(Part);
     if(Set)
@@ -75,7 +75,7 @@ void FQilanStride::Bind(const FString& Name,UMaterialInstanceDynamic* MID)
 }
 bool FQilanStride::Setup()
 {
-    using namespace QTread;
+    using namespace QTreadmill;
     Station=Owner.Stations.IndexOfByPredicate([](const auto& Mark){return Mark.Name==TEXT("Stride");});
     if(Station<0)return !Lugs.IsValid() && !Display.IsValid();
     if(!Owner.Hands || !Lugs.IsValid() || !Drums.IsValid() || !Line.IsValid() ||
@@ -92,7 +92,7 @@ bool FQilanStride::Aboard() const{return Own(Owner.Station) && Owner.bSeated;}
 bool FQilanStride::Near() const
 {
     return Aboard() || (Ready && !Owner.bSeated && !Owner.bFly && Owner.Leap==0. && Owner.LeapSpeed==0. &&
-        !Owner.bInCar && !Owner.WetLane && QPace::zone(QTread::Local(Owner.GetActorLocation())));
+        !Owner.bInCar && !Owner.WetLane && QPace::zone(QTreadmill::Local(Owner.GetActorLocation())));
 }
 bool FQilanStride::Held() const
 {
@@ -100,7 +100,7 @@ bool FQilanStride::Held() const
 }
 bool FQilanStride::Loaded(int32 Path) const
 {
-    using namespace QTread;
+    using namespace QTreadmill;
     for(const auto& Item:Owner.Hands->Items)
     {
         const auto* Body=Item.Shape.Get();
@@ -118,14 +118,14 @@ void FQilanStride::UseSide(int32 Path)
 {
     if(Side==Path)return;
     Side=Path;
-    Owner.Stations[Station].Walk=QTread::Site(QPace::aisle(Path));
+    Owner.Stations[Station].Walk=QTreadmill::Site(QPace::aisle(Path));
     Owner.NextSignal=0.f;
 }
 bool FQilanStride::ExitFree(int32 Path) const
 {
     if(Loaded(Path))return false;
     double Base=QPace::Slab*100.;
-    FVector P=QTread::Site(QPace::aisle(Path))+FVector(0.,0.,152.);
+    FVector P=QTreadmill::Site(QPace::aisle(Path))+FVector(0.,0.,152.);
     return Owner.TryStep(P,P,Base) && FMath::Abs(Base-QPace::Slab*100.)<1.7;
 }
 void FQilanStride::Tell(int32 Why)
@@ -144,7 +144,7 @@ void FQilanStride::Sense()
 bool FQilanStride::Able() const
 {
     if(!Ready || Drive.active() || Held() || !Near())return false;
-    const auto P=QTread::Local(Owner.GetActorLocation());
+    const auto P=QTreadmill::Local(Owner.GetActorLocation());
     return !Aboard() && QPace::approach(P) && !Loaded(0) && !Loaded(QPace::side(P));
 }
 bool FQilanStride::MayBoard()
@@ -156,7 +156,7 @@ bool FQilanStride::MayBoard()
     if(Held()){Tell(Hands);return false;}
     if(Loaded(0)){Tell(Loose);return false;}
     const bool FromFloor=Near();
-    int32 Path=FromFloor?side(QTread::Local(Owner.GetActorLocation())):-1;
+    int32 Path=FromFloor?side(QTreadmill::Local(Owner.GetActorLocation())):-1;
     if(!ExitFree(Path))
     {
         // A direct view can use either aisle. A nearby walker may not jump
@@ -199,7 +199,7 @@ void FQilanStride::Enter()
     if(!MayBoard())return;
     if(!Able()){Tell(QPace::Aisle);return;}
     const FVector Start=Owner.GetActorLocation();
-    const FVector End=QTread::Site(QPace::aisle(Side));
+    const FVector End=QTreadmill::Site(QPace::aisle(Side));
     double Base=Owner.FootZ;
     FVector Previous=Start;
     const int32 N=FMath::Max(1,FMath::CeilToInt(FVector::Dist2D(Start,End)/5.));
@@ -216,7 +216,7 @@ int32 FQilanStride::Select(const FVector& Eye,const FVector& Dir,double& Distanc
 {
     if(!Near())return -1;
     double Range=Distance*.01;
-    const int32 K=QPace::pick(QTread::Local(Eye),QTread::World(Dir),Range,Drive.cord,Aboard());
+    const int32 K=QPace::pick(QTreadmill::Local(Eye),QTreadmill::World(Dir),Range,Drive.cord,Aboard());
     if(!Key(K) || (K==QPace::Board && !Able()) ||
         ((K==QPace::RunFast || K==QPace::Walk) && !Drive.powered()))return -1;
     Distance=Range*100.;
@@ -239,7 +239,7 @@ void FQilanStride::Press(int32 Id)
 bool FQilanStride::Input(const FString& Op)
 {
     if(!Ready)return false;
-    for(int32 Id=QPace::Mains;Id<QPace::Limit;++Id)if(Op.Equals(QTread::Tags[Id-QPace::Mains],ESearchCase::CaseSensitive))
+    for(int32 Id=QPace::Mains;Id<QPace::Limit;++Id)if(Op.Equals(QTreadmill::Tags[Id-QPace::Mains],ESearchCase::CaseSensitive))
     {
         Press(Id);return true;
     }
@@ -247,7 +247,7 @@ bool FQilanStride::Input(const FString& Op)
 }
 
 
-namespace QTread
+namespace QTreadmill
 {
     static void ApplyPose(UInstancedStaticMeshComponent* Mesh,const TArray<FTransform>& Now,
                           TArray<FTransform>& Prior,bool Reset)
@@ -263,11 +263,11 @@ namespace QTread
 }
 void FQilanStride::Track()
 {
-    using namespace QTread;
+    using namespace QTreadmill;
     const double Offset=positive(Drive.travel,Loop);
     for(int32 I=0;I<Cleats;++I)
     {
-        const auto Point=belt(Offset+(I+.5)*Pitch);
+        const auto Point=belt(Offset+(I+.5)*QPace::Pitch);
         Treads[I]=FTransform(FQuat(FVector::ForwardVector,Point.roll),Site({0.,Point.y,Point.z}));
     }
     // A long hitch must not emit a motion streak across the return roller.
@@ -282,7 +282,7 @@ void FQilanStride::Track()
 }
 void FQilanStride::Console()
 {
-    using namespace QTread;
+    using namespace QTreadmill;
     for(int32 I=0;I<6;++I)
     {
         FTransform Pose=CapHome[I];
@@ -328,7 +328,7 @@ void FQilanStride::Draw()
 }
 void FQilanStride::Tick(double Dt)
 {
-    using namespace QTread;
+    using namespace QTreadmill;
     if(!Ready)return;
     const bool Here=Aboard(),Branch=Owner.MEP.Live(QSupply::PStride);
     Owner.MEP.Frame.Load(QSupply::PStride,Drive.watts()+.6);

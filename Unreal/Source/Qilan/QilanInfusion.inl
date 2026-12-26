@@ -23,6 +23,17 @@ namespace QDrinkMesh
             if(auto* Found=Recipe(Cup,Name))return Found;
         return nullptr;
     }
+    // Slots can already hold a live drink. A dynamic material cannot
+    // itself be a parent. Copy its overrides without tinting the source.
+    static UMaterialInstanceDynamic* NewServingMaterial(UMaterialInterface* Source,UObject* Outer)
+    {
+        auto* Existing=Cast<UMaterialInstanceDynamic>(Source);
+        auto* Parent=Existing?Existing->Parent.Get():Source;
+        if(!Parent || Parent->IsA<UMaterialInstanceDynamic>())return nullptr;
+        auto* Result=UMaterialInstanceDynamic::Create(Parent,Outer);
+        if(Result && Existing)Result->CopyParameterOverrides(Existing);
+        return Result;
+    }
     struct FServing
     {
         UMaterialInterface* Head=nullptr;
@@ -99,7 +110,7 @@ namespace QDrinkMesh
             {
                 if(!C.TeaSkin.IsValid())
                 {
-                    C.TeaSkin=UMaterialInstanceDynamic::Create(Parent,C.Surface.Get());
+                    C.TeaSkin=NewServingMaterial(Parent,C.Surface.Get());
                     C.TeaLast=-1.;
                 }
                 TeaStrength(C);

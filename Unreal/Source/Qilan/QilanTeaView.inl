@@ -212,7 +212,7 @@ void FQilanDrinks::TickTea(double Dt)
             auto* Base=QDrinkMesh::Original(Cups,TEXT("BlackTea"));
             if(!Base)Base=QDrinkMesh::Original(Cups,TEXT("Coffee"));
             if(!Base)return;
-            auto* M=UMaterialInstanceDynamic::Create(Base,Draw.Skin.Get());
+            auto* M=QDrinkMesh::NewServingMaterial(Base,Draw.Skin.Get());
             if(!M)return;
             M->SetVectorParameterValue(TEXT("Pigment"),FLinearColor(.064f,.051f,.012f,1.f));
             M->SetScalarParameterValue(TEXT("Finish"),.34f);
