@@ -8,7 +8,7 @@ Run from the repository root with Python 3.10+ and the standard library. Open th
 
 ```sh
 python tools/download_assets.py --pack kitchen --pack residents --out assets
-python examples/residents/stage.py --assets assets --role tea --output kitchen.glb
+python examples/residents/stage.py --assets assets --role tea --output kitchen-tea.glb
 ```
 
 在 4.1 秒处，阿木的左手指尖靠近壶柄。要修改动作，导出 CSV，编辑位姿后再拼回厨房。保留帧号、槽号和单位四元数。

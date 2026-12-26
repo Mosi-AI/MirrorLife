@@ -1,10 +1,11 @@
 # 加载场景 / Load a scene
 
-从 [MirrorLife Assets](https://huggingface.co/datasets/umiskky/MirrorLife-Assets) 下载 [table_tennis.glb](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/scenes/table_tennis.glb) 到本地。单个 GLB 已含所需贴图。以下示例从代码仓库根目录执行，假设下载的文件放在相邻的 `assets/scenes` 或 `assets/objects` 目录中。可换成任意本地路径。仅需 Python 3.10 或更高版本和标准库。
+从 [MirrorLife Assets](https://huggingface.co/datasets/umiskky/MirrorLife-Assets) 下载 [table_tennis.glb](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/v0.1.1/scenes/table_tennis.glb) 到本地。单个 GLB 已含所需贴图。以下示例从代码仓库根目录执行，假设下载的文件放在仓库根目录的 `assets/scenes` 或 `assets/objects` 目录中。可换成任意本地路径。仅需 Python 3.10 或更高版本和标准库。
 
 ```bash
-python examples/load_scene/load_scene.py ../assets/scenes/table_tennis.glb --list
-python examples/load_scene/load_scene.py ../assets/scenes/table_tennis.glb --node RallyPlayingSurface --rally 0 0 0.02
+python tools/download_assets.py --pack table_tennis --out assets
+python examples/load_scene/load_scene.py assets/scenes/table_tennis.glb --list
+python examples/load_scene/load_scene.py assets/scenes/table_tennis.glb --node RallyPlayingSurface --rally 0 0 0.02
 ```
 
 程序从三角面顶点和节点变换计算包围盒。`measured.size_m` 约为 `[2.740, 0.025, 1.525]`，对应桌板的长、厚、宽。`world_point_m` 为 `[24.75, -6.25, 0.56]`，表示球心在桌面中心上方 2 cm。
@@ -14,8 +15,9 @@ python examples/load_scene/load_scene.py ../assets/scenes/table_tennis.glb --nod
 下载 [kettle.glb](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/objects/kettle.glb) 后可分别查看壶盖在器物自身和厨房世界坐标系中的位置。
 
 ```bash
-python examples/load_scene/load_scene.py ../assets/objects/kettle.glb --node KitchenKettle_Lid
-python examples/load_scene/load_scene.py ../assets/objects/kettle.glb --node KitchenKettle_Lid --world
+python tools/download_assets.py --pack objects --out assets
+python examples/load_scene/load_scene.py assets/objects/kettle.glb --node KitchenKettle_Lid
+python examples/load_scene/load_scene.py assets/objects/kettle.glb --node KitchenKettle_Lid --world
 ```
 
 输出为 JSON。`bounds_m` 是文件中完整资产的包围盒，`measured` 是此次测量的单个节点。`--world` 先计算节点在器物中的位置，再应用文件保存的初始世界位姿。器物质量和碰撞数据是仿真参数。可用 [工具](../../tools/scene/README.md) 核对下载的资产或将单个 GLB 转换为 USD。
