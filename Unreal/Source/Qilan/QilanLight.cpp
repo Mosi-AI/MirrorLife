@@ -1613,6 +1613,14 @@ void AQilanPawn::UpdateExposure(float Dt,bool Reset)
     // Meter the additional daylight only in above-ground rooms, easing out
     // through open doors. Never alter the independent basement or lift meter.
     const bool SoftwareSky=QLight::SoftwareOcclusion(GetWorld());
+    // Expose for the hands under the hood when looking across the kitchen
+    // toward the windows. Fade the correction as the camera leaves the hob.
+    if(!SoftwareSky && bBounce && !InCab && HobDay>0.f)
+    {
+        const float LookingAcross=Ease(float(-Lens->GetForwardVector().X),.18f,.78f);
+        const float NearHob=1.f-Ease(float(FMath::Abs(P.X-30.72)),.28f,1.12f);
+        Pp.AutoExposureBias+=.62f*HobDay*LookingAcross*NearHob;
+    }
     if(SoftwareSky && bBounce && !InCab && (DayWeight>0.f || PorchDay>0.f))
     {
         // The recessed entrance is shaded even on the outside of the

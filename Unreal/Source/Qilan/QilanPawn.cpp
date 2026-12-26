@@ -285,11 +285,12 @@ bool AQilanPawn::ReadSite()
         const bool Marked=V->TryGetArrayField(TEXT("seasonHours"),Hours) && Hours && Hours->Num()==4;
         FStation& Stamp=Stations.Last();
         if(Stamp.Name==TEXT("G1Kettle")){
-            // Match the tea shot from the film without changing the world clock.
-            Stamp.Eye=FVector(3055.,882.8,137.);
-            Stamp.Aim=FRotator(-10.378756,161.108959,0.);
-            Stamp.Fov=53.f;
-            Stamp.FocusCm=118.f;
+            // Follow the whole tea route from one position, including the sink and the cup.
+            const FVector WorkArea(2962.,948.,96.);
+            Stamp.Eye=FVector(3072.,891.,142.);
+            Stamp.Aim=(WorkArea-Stamp.Eye).Rotation();
+            Stamp.Fov=84.f;
+            Stamp.FocusCm=float(FVector::Dist(WorkArea,Stamp.Eye));
         }
         V->TryGetBoolField(TEXT("seat"),Stamp.Seat);
         if(Stamp.Seat)Stamp.Caption=String(V,TEXT("title")).ReplaceCharWithEscapedChar();
