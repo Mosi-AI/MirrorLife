@@ -1,0 +1,20 @@
+MirrorLife
+Copyright 2026 MirrorLife contributors · Mosi-AI
+https://github.com/Mosi-AI/MirrorLife
+
+The original code in src/, examples/, tests/, tools/ and the build scripts
+is distributed under the Apache License, Version 2.0 unless a file specifies
+a different license. Preserve the applicable notices when redistributing.
+
+The MirrorLife name and logo identify the project. This code license does
+not grant trademark rights. Showcase images, films, audio, third-party
+models, the packaged Windows residence and the Unreal Engine runtime are
+outside the scope of the code license.
+
+The accompanying asset collection has separate terms. See its LICENSE.md,
+source manifests and any applicable third-party notices.
+https://huggingface.co/datasets/umiskky/RobotLife-Assets
+
+The CSV fixtures in examples/replay_rally/data/ are simulation data from
+MirrorLife · Mosi-AI, licensed under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/

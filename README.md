@@ -8,6 +8,8 @@
 <p align="center"><strong>A Living World for Humans and Robots.</strong><br>人类与机器人共同生活、学习和演化的世界</p>
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md" lang="en">English</a></p>
 
+<p align="center"><a href="https://huggingface.co/datasets/umiskky/RobotLife-Assets">3D 开发资产</a> · <a href="#quick-start">运行代码示例</a> · <a href="NOTICE">署名与许可</a></p>
+
 <p align="center">
   <a href="docs/media/residence.mp4"><img src="https://github.com/user-attachments/assets/2ce4fe18-28fe-467a-9709-e0ba6f2b7159" width="23%" height="68" alt="项目预告"></a>
   <a href="#tour"><img src="https://github.com/user-attachments/assets/5005cff8-52c2-452e-91f9-b68a4c085c3d" width="23%" height="68" alt="住宅导览"></a>
@@ -107,11 +109,46 @@
 
 我们希望玩家能用动作捕捉和力反馈手套示范如何稳住手腕。研究者可以回到拿起杯子的那一刻，换一套控制策略，比较耗时和洒出的水量。
 
+<a id="quick-start"></a>
+
 ## 🚀 快速体验 <sub>Getting Started</sub>
 
-下载并解压仓库后，用浏览器打开 `docs/index.html` 进入展示站，或打开 `docs/house/index.html` 直接看[住宅导览](#tour)。点击房间编号选景，按左右方向键切换，点击画面放大。
+### 让阿木在厨房里动起来
 
-展示站、导览和[动图预览](docs/media/preview/)均可离线使用。实时操控需要连接运行中的 UE5 实例。
+安装 Python 3.10 或更新版本，在仓库根目录运行以下命令。示例只使用标准库，约需下载 106 MiB。把生成的 `kitchen.glb` 导入 Blender，切到场景相机并播放时间轴，就能看到阿木在灶台前伸手握壶。
+
+```bash
+python tools/download_assets.py --pack kitchen --pack residents --out assets
+python examples/residents/stage.py --assets assets --role tea --output kitchen.glb
+```
+
+用 `python tools/download_assets.py --list` 查看各组的下载大小。下载器逐项检查 SHA-256，保留已修改的本地文件。`--pack all` 获取全部开发数据，跳过 Windows 试玩包。
+
+| 你想做的第一件事 | 起点 |
+| --- | --- |
+| 查看球台尺寸和回球落点的世界坐标 | [读取 GLB 与机位](examples/load_scene/) |
+| 换掉茶壶，或导入 OpenUSD 场景 | [场景转换、检查和渲染](tools/scene/) |
+| 修改一段动作，或让扫地机绕开障碍 | [动作读写、场景拼合与巡扫](examples/residents/) |
+| 改变拍面角度，看看球能否过网 | [C++17 球路仿真](examples/simulate_ball/) |
+| 从场内观测复验六次回球 | [回球复验与数据](examples/replay_rally/) |
+
+### 编译仿真示例
+
+准备 CMake 3.16 以上版本和 C++17 编译器。以下示例与测试可以离线运行。
+
+```bash
+cmake -S . -B build
+cmake --build build --config Release
+cd build
+ctest -C Release --output-on-failure
+cd ..
+```
+
+在 Windows 的 Visual Studio 构建中，运行 `.\build\Release\simulate_ball.exe --stroke normal --spin-rps 12 --angle 12`。把最后的 `12` 改成 `10`，对比球的过网高度。使用单配置生成器时，可执行文件在 `build/` 内。
+
+### 浏览展示站
+
+本地打开 `docs/index.html` 进入展示站，或打开 `docs/house/index.html` 查看[住宅导览](#tour)。选择房间编号，按左右方向键切换，点击画面放大。展示站、导览和[动图预览](docs/media/preview/)可离线查看。
 
 **住宅短片**　[四季与昼夜 · 20 秒](docs/media/seasons-day.mp4) · [《再挤一挤》预告](docs/media/residence.mp4) · [交互演示](docs/media/simulation.mp4)
 
@@ -130,7 +167,9 @@
 
 我们把开发经验整理成三套 Skill，涵盖[项目开发与验证](.agents/skills/robotlife-dev/SKILL.md)、[写实场景搭建](.agents/skills/afterlight/SKILL.md)和[数字人制作](.agents/skills/humanoit-character/SKILL.md)。后续将逐步开放制作工具、资产规范和仿真接口。
 
-<p><a href="https://huggingface.co/datasets/umiskky/RobotLife-Assets">Hugging Face · MirrorLife 3D 资产库</a>　筹备中</p>
+[Hugging Face · MirrorLife 3D 资产库](https://huggingface.co/datasets/umiskky/RobotLife-Assets) 已开放四个静态场景、25 件器物、88 组材质、五套原创机器人模型与六组动作。建筑模型保留住宅主体和庭院，开发用模型与实时游戏的细节有所区别。GitHub 公开可独立运行的仿真、动作和场景工具，完整 UE 工程未包含在本次源码中。
+
+自研代码使用 [Apache-2.0](LICENSE)，再分发请保留适用的版权声明和 [NOTICE](NOTICE)。自研开发资产和示例 CSV 使用 [CC BY 4.0](https://huggingface.co/datasets/umiskky/RobotLife-Assets/blob/main/LICENSE.md)，可商用，请署名 **MirrorLife · Mosi-AI**、链接许可并说明修改。第三方素材、展示媒体、品牌和 Windows 试玩程序按各自条款使用。
 
 **住宅是起点。** 从家到学校、医院和工厂，我们希望和大家一起，把这些地方连成社区，建成城市。
 

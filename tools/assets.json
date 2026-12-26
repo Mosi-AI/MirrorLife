@@ -1,0 +1,3562 @@
+{
+  "schema": 1,
+  "revision": "v0.1.0",
+  "dataset": "umiskky/RobotLife-Assets",
+  "packs": [
+    {
+      "id": "table_tennis",
+      "description": "Table-tennis room, GLB and source information"
+    },
+    {
+      "id": "kitchen",
+      "description": "Kitchen scene, GLB and source information"
+    },
+    {
+      "id": "recital",
+      "description": "Recital room, GLB and source information"
+    },
+    {
+      "id": "residence",
+      "description": "Architecture and garden, GLB and source information"
+    },
+    {
+      "id": "scenes",
+      "description": "All four embedded GLB scenes"
+    },
+    {
+      "id": "objects",
+      "description": "25 GLB props, source information and available physics metadata"
+    },
+    {
+      "id": "materials",
+      "description": "PBR textures and source information"
+    },
+    {
+      "id": "usd",
+      "description": "OpenUSD rooms and props with maps, transforms and source information"
+    },
+    {
+      "id": "residents",
+      "description": "Five robot designs, six motion clips and role metadata"
+    },
+    {
+      "id": "rally",
+      "description": "Virtual rally traces, reconstructed samples and metrics"
+    },
+    {
+      "id": "previews",
+      "description": "Scene stills and animated robot previews"
+    }
+  ],
+  "files": [
+    {
+      "path": "characters/index.json",
+      "bytes": 7747,
+      "sha256": "7cde399766f6e599084fa499bf738957d5a77e08e51e2eeb30f821ae266d1756",
+      "packs": [
+        "residents"
+      ]
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 2039,
+      "sha256": "b6b1b6dd112721de2b7c308d7351dd5ebb98f8aa90aa3156554f9970c91b07e7",
+      "packs": [
+        "table_tennis",
+        "kitchen",
+        "recital",
+        "residence",
+        "scenes",
+        "objects",
+        "materials",
+        "usd",
+        "residents",
+        "rally",
+        "previews"
+      ]
+    },
+    {
+      "path": "materials/manifest.json",
+      "bytes": 144816,
+      "sha256": "c9ba6b02812afdabaed4e1620ba4131d7cde0c929c637b2adf7b9f873824b5ff",
+      "packs": [
+        "materials",
+        "usd",
+        "scenes",
+        "objects",
+        "table_tennis",
+        "kitchen",
+        "recital",
+        "residence"
+      ]
+    },
+    {
+      "path": "materials/maps/acg_Travertine001_baseColor.jpg",
+      "bytes": 74182,
+      "sha256": "d8c43ac0f7cf104192cf4c01159f9dc65f65b42af86670b65ec1731b847d067c",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/acg_Travertine001_normal.jpg",
+      "bytes": 8194,
+      "sha256": "3bc9b269c91b5c852eef87c4185c42e41a0035bf9646885353e122e5bcf484ce",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/acg_Travertine001_orm.jpg",
+      "bytes": 17307,
+      "sha256": "1e195bc2ee4339d5c3b1c5a50b92528be55a47130b10f1cccd2eca07f0a30e4c",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/acg_Travertine009_baseColor.jpg",
+      "bytes": 57059,
+      "sha256": "be42f9449fd2466453da2c48150ae85bf24f264d4b8851ac2178e7ab62de699a",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/acg_Travertine009_normal.jpg",
+      "bytes": 7868,
+      "sha256": "fb3f5f19aa5f4cc900564d7029253e30aa3c5b34e8815334b679659c1f523a54",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/acg_Travertine009_orm.jpg",
+      "bytes": 14422,
+      "sha256": "4a785b98b3dc097fa6e48fb8172b3ad4b182a8f77c3e0f2333aa071531fc08e1",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_ABSFinish_baseColor.jpg",
+      "bytes": 54329,
+      "sha256": "f5e21376c80d69c315ee7cda84591ad743374363ee425bc917f51bbcad0c69d5",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_ABSFinish_normal.jpg",
+      "bytes": 38397,
+      "sha256": "dd9e660ab9dc7e4e7e57a05a6a793626d197fe0627085e4a7d3c45e8a0236c5e",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_ABSFinish_orm.jpg",
+      "bytes": 81699,
+      "sha256": "09eb828579447c35a90da09280a22336945765df4637f0f46dfa3c3ee1669eaf",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_AgedBronze_baseColor.jpg",
+      "bytes": 37797,
+      "sha256": "9c0c6158f340a847556c1ec8430ec75ee590d030b1be9a3af1a7b92dd58bedb0",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_AgedBronze_normal.jpg",
+      "bytes": 53331,
+      "sha256": "0f8d62cc7161f5178edc0741a68a7f0d42b7295872a5c5924cf7c50ff2f6130a",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_AgedBronze_orm.jpg",
+      "bytes": 57725,
+      "sha256": "eb3c658c38958ff7d53638af6c5714f76abd7c10e6abb9b19dfee51fb31aa206",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_BakedEnamel_baseColor.jpg",
+      "bytes": 19588,
+      "sha256": "a3914f5062ae2c4fc33cce7874c6f8ddd461a82ee5ba8be62dd5d61c7b91d875",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_BakedEnamel_normal.jpg",
+      "bytes": 63547,
+      "sha256": "7f8151938dabc0c756f8b4e1d7998c6861cdd790ddfa2581d1e8e1da33386254",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_BakedEnamel_orm.jpg",
+      "bytes": 42141,
+      "sha256": "8317c9b8d06052948c5a48e69c536e940e368f6b1d56f33b91cd8889a852869d",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_BareClay_baseColor.jpg",
+      "bytes": 64827,
+      "sha256": "84fce18223b393092217d947de1d130599c996d4449bcb5d107c4b5560f4a1c7",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_BareClay_normal.jpg",
+      "bytes": 84812,
+      "sha256": "39e453a8a26ff91d2c8cb34e57cea021ca220541a2b557e0faf228e51be1837c",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_BareClay_orm.jpg",
+      "bytes": 59376,
+      "sha256": "c0950d1191ffa6923c555abcdb8ec6fa62f3bee616a0b2629c9ddc983ceb1b8c",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_BasaltStucco_baseColor.jpg",
+      "bytes": 29037,
+      "sha256": "a97b852ec1866120c062d99c66f5d6f16252fd744824247c6fbb101c578e6a17",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_BasaltStucco_normal.jpg",
+      "bytes": 30460,
+      "sha256": "7cbbbf6eb7a80b1d24c9b253c298ceffc42c754f3a5fcfddf2ce24fc31c4d7ba",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_BasaltStucco_orm.jpg",
+      "bytes": 30673,
+      "sha256": "fffefae54a0391ec7a0c3a01f93241fd63c2dede5e689b04a9ec8721048ffc05",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Basket_baseColor.jpg",
+      "bytes": 98262,
+      "sha256": "d11ac6fd5a15042066071e72d969b0a65be23ff7649bcc1e36aab8f6053aace7",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Basket_normal.jpg",
+      "bytes": 335475,
+      "sha256": "2ca5478d6813057e4c191dc4fa7aaf27650082cf34764a1f8b2076f32506e9da",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Basket_orm.jpg",
+      "bytes": 80369,
+      "sha256": "8d5aa3c12c2cb46a7b9ad75991d5b622484ad805a37a1de2a8f5239b8c4b7b2a",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Binding_baseColor.jpg",
+      "bytes": 68033,
+      "sha256": "953dc0add1ae6326805fe9177fdb43f9522aeeed6a298e95c0776a0e0ce6276d",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Binding_normal.jpg",
+      "bytes": 176982,
+      "sha256": "ff1de9bafeb48e5e9d7108761178b22d8459a0707da59ca64df00eb02e73d872",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Binding_orm.jpg",
+      "bytes": 69660,
+      "sha256": "8a5c05529c367f33b433c5c5912f8da5a58727b812696230db7f899e873b2b9a",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_BrightNickel_baseColor.jpg",
+      "bytes": 22458,
+      "sha256": "9bd3022db14cc13bbf4006935ff1b01f307de8265ace5f107933fa3c0e50260d",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_BrightNickel_normal.jpg",
+      "bytes": 29553,
+      "sha256": "b4dfc07feff7887c80140446d1e64f2f087b5edf7adc7bd3d4f16761df757a9c",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_BrightNickel_orm.jpg",
+      "bytes": 24404,
+      "sha256": "abdba2f99e47214d0682b9c46a003a5b31c7a0605efa1d4a0da2e19c647ace31",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Brocade_baseColor.jpg",
+      "bytes": 202513,
+      "sha256": "708bbe2b103773911910d3fef618a0a497e85b04bc9d8e6cd75af62781dc5be3",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Brocade_normal.jpg",
+      "bytes": 295953,
+      "sha256": "a0e5db77f3bfe103df246622c561a83a0394d4af8fd023d5934fe4f5e6f6b2c1",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Brocade_orm.jpg",
+      "bytes": 88493,
+      "sha256": "6ad45c61d7c69a6f3689510903326e640f4bb0aee3faf321ee28fc0c0fe07a3c",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_CaseCoat_baseColor.jpg",
+      "bytes": 49740,
+      "sha256": "77f6047209d67b3eb831d19158531fa0c251210bb8ee48071909387dd6e7dff3",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_CaseCoat_normal.jpg",
+      "bytes": 67714,
+      "sha256": "0fe4eeda47e1856e1ea5d2b1f77e9e345e97cad93d0c6f9ba7cc224a9a4a6a60",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_CaseCoat_orm.jpg",
+      "bytes": 61777,
+      "sha256": "bfcccad3995f42f8dc3e0a44f28ad02b782d8722e8d823d5caed427c0ec9540e",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Check_baseColor.jpg",
+      "bytes": 99317,
+      "sha256": "fa1fc1326dc9f27c3645b2d7275857196b26a31c2d5d4065def8d8dc66826873",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Check_normal.jpg",
+      "bytes": 353814,
+      "sha256": "3884b48f3350287ef6be184eabf74bad89ea4a1f0f4ea23a2afa4b3ee0d9bdf0",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Check_orm.jpg",
+      "bytes": 70006,
+      "sha256": "42a72e3611fe56d142dc608f1c0a3cc81d7d88a8d835b9ecdca44105a889d28d",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Coated25_baseColor.jpg",
+      "bytes": 329432,
+      "sha256": "64d026c1755341e5506ec2554dfdf821ac124a460a7320d9a79a28fa8c106fcd",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Coated25_normal.jpg",
+      "bytes": 240406,
+      "sha256": "9c8aacaa3a25dec404b682cbb398c15d72984d3e0d58a7859f126bc12e10fa96",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Coated25_orm.jpg",
+      "bytes": 453487,
+      "sha256": "f4cd0b01d7f77582a44cc47ce0cfb117091e5a84949ae6080917d0731c851d44",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Fired_baseColor.jpg",
+      "bytes": 48258,
+      "sha256": "6f2ce7743468b83de39df5bfa5a33dde0ffa427d43afeb32779e39a063dd5730",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Fired_normal.jpg",
+      "bytes": 92712,
+      "sha256": "5154546827eeee815af5198dcb28a5699c93ae2c5b1f092b087123fae8aecb73",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Fired_orm.jpg",
+      "bytes": 52375,
+      "sha256": "e7708a749b5dab5d94ae270ae0808d6f555daa48c5e8d93853dc49dc50ed98d0",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Grasscloth_baseColor.jpg",
+      "bytes": 34621,
+      "sha256": "a69cadb90fdb5473a48574691a8502272727e2ba8654cf90a2cf33c7a969cd94",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Grasscloth_normal.jpg",
+      "bytes": 73874,
+      "sha256": "47451b82148a99fad8c6f56446508a0c9273fbdcaba716a5a2865d9005513a6f",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Grasscloth_orm.jpg",
+      "bytes": 36115,
+      "sha256": "afc103c1050a18444bb0c0ba5c8dc8fad8fbccbe7f5ce973335abee85e35fc30",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Grip_baseColor.jpg",
+      "bytes": 59423,
+      "sha256": "9fc3c1f1c95faa2ab63fdebe4b2fc711d103f7e3a3adb89f766e08b6da12b035",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Grip_normal.jpg",
+      "bytes": 111601,
+      "sha256": "246fa65d479982dba699cce2ae46bb9a6d46b1da099b6ddee692cde0648947ec",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Grip_orm.jpg",
+      "bytes": 45667,
+      "sha256": "9dd0ae6191470b5ae706761d3e5a4c781eb52c7358422c314daacebf473c82ed",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Guan_baseColor.jpg",
+      "bytes": 66575,
+      "sha256": "a67a1644f5bcdd0c20ca57cacc34497f96b901e8f76c650fde4dece2b96e04d0",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Guan_normal.jpg",
+      "bytes": 10101,
+      "sha256": "1107631c274db2b4ae7b700fc155dc148f425e7bc85a8ec0291e2c9a5878d3a6",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Guan_orm.jpg",
+      "bytes": 28585,
+      "sha256": "09d010a832579568405596cab156b67262970a6040d8c2eef0f88bd40b5effe2",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Hairline_baseColor.jpg",
+      "bytes": 49195,
+      "sha256": "2e97f3da5e45e1da0ac694773ee8b0667971c42cfb116d3d45cf61b25e46fa20",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Hairline_normal.jpg",
+      "bytes": 143276,
+      "sha256": "2be9c978a1fb2a88d95ae725d6120b87c5da3c478dfdfbce6f794e53a9bbf554",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Hairline_orm.jpg",
+      "bytes": 50917,
+      "sha256": "13e2297f843f7b1b0084b3ecbb66d12db8e58837aa30dda12e8c1903b25b2da0",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_IronSpot_baseColor.jpg",
+      "bytes": 55300,
+      "sha256": "363b9cd2f0dc934200bf3ae0fc8a768d387aecf961589d127925fc337ceee111",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_IronSpot_normal.jpg",
+      "bytes": 106519,
+      "sha256": "61da567b0f94bbff3ba238042d1dd4b45c32528f0d12e309a6130188e2f733c2",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_IronSpot_orm.jpg",
+      "bytes": 56078,
+      "sha256": "761235a35d0074e4acc79d166b7f80bd35d58bd23a2d988243522e098f36d5a2",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Knit_baseColor.jpg",
+      "bytes": 94414,
+      "sha256": "6087bad72334bf84cc585a07976b60bdaa420e1d85a24f895942f76379d183d3",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Knit_normal.jpg",
+      "bytes": 373814,
+      "sha256": "64cd0dccf91fa8b4f6754624e2ccb2d48894bbb2e722c79c4e636b637f44447a",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Knit_orm.jpg",
+      "bytes": 82417,
+      "sha256": "d0d691e17111c75cba40c6eb5b142ac10da7cd7212fe358b2c997c3a5ae2fde2",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Kuro_baseColor.png",
+      "bytes": 1040874,
+      "sha256": "70eadbe2570c4df326226ce2bce9f91d4949e7cc52d3263dc8b91dcab962f477",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Kuro_normal.jpg",
+      "bytes": 294254,
+      "sha256": "bb8dfc863809d012a3763c13f42635936e25be4e0fe7a52f2ac0528813171d66",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Kuro_orm.jpg",
+      "bytes": 110664,
+      "sha256": "2ccfca39251ad9bfebd754a8c0dff7f54a16986e0368c05e9357e61978a922f7",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_LacArgent04_baseColor.jpg",
+      "bytes": 25506,
+      "sha256": "80c9443056d2a57335108e7ee5e354a8e45f7cf2f5d1de517b9e994e46ac1cab",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_LacArgent04_normal.jpg",
+      "bytes": 20285,
+      "sha256": "0f9b74f92f815d82f49fdf71c803fb2de7fade0141a45de33fcb2eef3b50b3f4",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_LacArgent04_orm.jpg",
+      "bytes": 19317,
+      "sha256": "60f769026e708265674435138c6fb2304c699557707cf94a65e5db6b1155a981",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_LacNickel04_baseColor.jpg",
+      "bytes": 26547,
+      "sha256": "2c52449f08a5d5d7bd8674c5688ef1cecf4c43ca622a266c91873e2cbea0b132",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_LacNickel04_normal.jpg",
+      "bytes": 41030,
+      "sha256": "8ec220489c796399dfcbfcd9cdcadab3d2c1a3c67f385701d588d5a09cb5ea9d",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_LacNickel04_orm.jpg",
+      "bytes": 26828,
+      "sha256": "3db7e338ef678e6c7b1517e16e43e6ba3df1f0418475e478e18bf6b688bda0e2",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_LaidPaper_baseColor.jpg",
+      "bytes": 32306,
+      "sha256": "b78476b9848758fdcc34a73d45eee86faa64b34e6b1b1101d85d3d77b38b2873",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_LaidPaper_normal.jpg",
+      "bytes": 82656,
+      "sha256": "09712ff5352e42e07c5f5944f910f8f28fb1369c0bc7ba2354d74c0b8b16f342",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_LaidPaper_orm.jpg",
+      "bytes": 37633,
+      "sha256": "c4b118dbd3e7cc5330a533120265695294a231e639f2d6109c425cca7ed2d078",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_LeafSkin_baseColor.jpg",
+      "bytes": 40323,
+      "sha256": "8562e408c5f9c4e017d7a758b8a8076634743855ab0ce85a8c055cd993d9f6db",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_LeafSkin_normal.jpg",
+      "bytes": 127517,
+      "sha256": "9818a5e20113fa18c53e56419020b0ab53062a471892f18a58e6671dec995ff4",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_LeafSkin_orm.jpg",
+      "bytes": 27191,
+      "sha256": "b8fbdb880a5f45ef2a18716145417cd60bce429666a50c276064a7ae2a0f365c",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_MaquetteFelt_baseColor.jpg",
+      "bytes": 148208,
+      "sha256": "b728c30c676dbd8b98ae3c9499b77958c1e8092dd7284ebfcc6f05a5f74f8449",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_MaquetteFelt_normal.jpg",
+      "bytes": 226646,
+      "sha256": "6d060e20dd516fef0a2beff0dc5648aeb85793d8fb29c043875a3462d0b88e84",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_MaquetteFelt_orm.jpg",
+      "bytes": 101435,
+      "sha256": "92a666bf0c785507470168ca2cc90e2c455daf955dadbd243364de748d813761",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Marmorino_baseColor.jpg",
+      "bytes": 22165,
+      "sha256": "d0b575c36c0701662e02f9c3b0acf555bfb116ea62dc1b904d784bde0e7384a9",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Marmorino_normal.jpg",
+      "bytes": 26336,
+      "sha256": "d01d00b24bd861219dbda73fa931ed02238df8ee3746ee83809686874b17ca6a",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Marmorino_orm.jpg",
+      "bytes": 38450,
+      "sha256": "7039bac2eae0cf4b112371bf3e6004c0cb7897053aac2e202098d8327353ed0b",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_MousseCore_baseColor.jpg",
+      "bytes": 3788,
+      "sha256": "3756a7f8804f605f323055cba66c71cfb08c4f68a92c66a0d1cb6597a4df4f13",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_MousseCore_normal.jpg",
+      "bytes": 1554,
+      "sha256": "4d0db64f16819ce9ad306413020c3ec6d849a5ec6f95aacae0afb1b158911aae",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_MousseCore_orm.jpg",
+      "bytes": 2113,
+      "sha256": "3e38d96a847bf186cb265fe7e3322e18026da63ba83042248b34750ef5ae0c51",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Nub_baseColor.jpg",
+      "bytes": 74352,
+      "sha256": "e1af0759e7e1bfd0adb81b16f48b077d484c822339712d343b4ad0fbfd4b4c44",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Nub_normal.jpg",
+      "bytes": 356267,
+      "sha256": "b0d98689280e4d380bbe5666e2b3944d63809b953061192b4d50c330f23fc265",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Nub_orm.jpg",
+      "bytes": 68012,
+      "sha256": "f9f370e5112f34142b06272fdf80f35b386acaf972a4d1a3efd3b494f28b83bb",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Panama_baseColor.jpg",
+      "bytes": 111293,
+      "sha256": "7fffb1c9308f97d4cec3435acd357037eb145791461d004cf3821f6007b63ed4",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Panama_normal.jpg",
+      "bytes": 290653,
+      "sha256": "80ad4f3e4b68aefd0215d1194bdf2528b28e03b0bb9ebfc05ea3142fb27b6490",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Panama_orm.jpg",
+      "bytes": 40257,
+      "sha256": "f5e5bf9538688e8d3ee56cfd26b595b5c77c127e29c38262b113d6f2c93818c9",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_PietraBianca_baseColor.jpg",
+      "bytes": 265677,
+      "sha256": "8f6f42594ee9e2dfacdf05b5ecc39ac750597ec97686d42d03ce7ff566d00f55",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_PietraBianca_normal.jpg",
+      "bytes": 290237,
+      "sha256": "f93bc78814f57696f0c5c2787611724b7d89ec26e26f3b173d1f9ca58aee0e4d",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_PietraBianca_orm.jpg",
+      "bytes": 232394,
+      "sha256": "3cf7091432b9061abe38b2daaa79f6a4fe82c9c4d598ebad85f80c206bf582cb",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_PietraOro_baseColor.jpg",
+      "bytes": 274957,
+      "sha256": "452382146992024fff322b6d5cda64bf1767413221b184a9dc3a1b9c60087299",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_PietraOro_normal.jpg",
+      "bytes": 258576,
+      "sha256": "cdffdab55f2277f53a5e605b320d6cbba8bc718910b30b326e8ffb11b30b8861",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_PietraOro_orm.jpg",
+      "bytes": 240402,
+      "sha256": "93371b590513f61d381aa4db22f2dd3bf531877752fbfd82d2e7936cc0d1b993",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Powdered_baseColor.jpg",
+      "bytes": 36881,
+      "sha256": "3b273d39cfad37d31c62ecb0dc1817d00a4d8b92ae2b76bf7b3b506aabde711e",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Powdered_normal.jpg",
+      "bytes": 93521,
+      "sha256": "c2b532b10c4f42b044348a7af8553e073ae00aab31c0d49b79f7db451972aa0f",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Powdered_orm.jpg",
+      "bytes": 48955,
+      "sha256": "e6e8c841d8a67546c1e628a66e5f7b86cca877f373e6b1f4ee64bfb61ce42919",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Rootfelt_baseColor.jpg",
+      "bytes": 424328,
+      "sha256": "01516e4506680120b28bacde16c86004723d69535b123db4b616e8b554604af1",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Rootfelt_normal.jpg",
+      "bytes": 976076,
+      "sha256": "933524f75b69ffbf8eb727ed02cb69c2199c62d2d7225c50b67f9a2593888211",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Rootfelt_orm.jpg",
+      "bytes": 270567,
+      "sha256": "2e5e3c83eeac43169dec2a72df87ddf8c06b93c1e3c4638489ddab3c171b1267",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_RubberCrimson_baseColor.jpg",
+      "bytes": 148211,
+      "sha256": "6d53c6f8790e6f40f2e81b4e3ed5789d3a2b409446e2c6b0a3e5f9cd94542710",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_RubberCrimson_normal.jpg",
+      "bytes": 238497,
+      "sha256": "8473e2d375326900eb37fdc30cc1f09de9770b1630a8186c1d2deb14d79db605",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_RubberCrimson_orm.jpg",
+      "bytes": 212454,
+      "sha256": "445117ba4b3c382a56357d45ede8f1cba7c4f361eca8b6fa4b2720232ad9aafb",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_RubberPitch_baseColor.jpg",
+      "bytes": 148168,
+      "sha256": "bfe0eaa159792b9117b09503f6399a12a10fb24b8c690b1c0554e1e849f3d524",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_RubberPitch_normal.jpg",
+      "bytes": 238102,
+      "sha256": "a291ebe679de7bbfb1bb0f0fd1d0f8bbb5c8c549cd619a6dced372f5a32a2aeb",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_RubberPitch_orm.jpg",
+      "bytes": 212488,
+      "sha256": "6cee0982d77180d5cd3d59cf785c47305cc3d09c56621749a2c22023eadc2907",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_SatinSteel_baseColor.jpg",
+      "bytes": 40717,
+      "sha256": "2302ef4f95c318d1487936a35c7bd10e6556dc781a1d64c9581b1d648088dcc9",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_SatinSteel_normal.jpg",
+      "bytes": 73693,
+      "sha256": "ca6789c678d87381d93bba34ae4999137a36542e67bc784fda10b8e628d870ea",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_SatinSteel_orm.jpg",
+      "bytes": 61405,
+      "sha256": "4ef1673be5b0a1268aa7ca12faaa961d6aa6019dc86be640f7f4c1c259a14883",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Shifu_baseColor.jpg",
+      "bytes": 64318,
+      "sha256": "9c11ae39e4f486950a4e847c7e261500759b55a7183ffc2d0242ded1fd7d8c20",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Shifu_normal.jpg",
+      "bytes": 153554,
+      "sha256": "df3710d85ddd22c6de17477f4af8c5916849aaf3d3bf9ced590a3ab52e98458e",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Shifu_orm.jpg",
+      "bytes": 49680,
+      "sha256": "2fde7294979cc897fa19e3532f9a3eb52716c6c605463ca6a750e26eb9b7eae1",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Slipcast_baseColor.jpg",
+      "bytes": 11022,
+      "sha256": "df3612320b7fd2abff00cb8c95435203095c89e6bb1f7484e21bd7fe853b39f6",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Slipcast_normal.jpg",
+      "bytes": 4329,
+      "sha256": "62ec39ac80b62dedc3d27fc625c8e1897954e7ed6c4ba25bc4a9eae661072540",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Slipcast_orm.jpg",
+      "bytes": 13133,
+      "sha256": "dabd2cf7419e6dfb0712d3fd47dab43dea7f57a30a0946fe0135085102f0cfd5",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_SomeiLeaf_baseColor.jpg",
+      "bytes": 66966,
+      "sha256": "cc72b40606cb70645635a9383035440077b292426ffb750b832d0ce9a7fe7aab",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_SomeiLeaf_normal.jpg",
+      "bytes": 82788,
+      "sha256": "9aece27dd7334bbc19b8711be6b8384b03434066edf3685562f748e10c643412",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_SomeiLeaf_orm.jpg",
+      "bytes": 60308,
+      "sha256": "7c0a4475ad772d26f1566bee9b293e35a149628460bb87cd6918f72e2bb09658",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Splint_baseColor.jpg",
+      "bytes": 77395,
+      "sha256": "02cac43623629e607774c07adc58a4f8d22a2acef472c11b73b12449fc5bddfb",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Splint_normal.jpg",
+      "bytes": 197206,
+      "sha256": "ec752f8fb2fe569e6176e8504423cdc46670388b9a5d2f3a3adc9ac584e522fe",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Splint_orm.jpg",
+      "bytes": 64014,
+      "sha256": "30a11bd21e62a53b44fb7e37b39d7fb7006a1ac89e72dd5d3993f2f5bb695187",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_TableSilk_baseColor.jpg",
+      "bytes": 44354,
+      "sha256": "8e599f193857ea3ec56e2a0ec40d1d759dd3d65b5c2f1a6168572dac8ffeac69",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_TableSilk_normal.jpg",
+      "bytes": 26931,
+      "sha256": "1556b677a4216a24f5c080a1e04331e5f24eac3a69cb800f93713d3adbb60f6f",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_TableSilk_orm.jpg",
+      "bytes": 31676,
+      "sha256": "280fcce5f4ab3eb2aaf950a3186182ddd2aa4099ca0d701f8f63cb99a2e4a646",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Tadelakt_baseColor.jpg",
+      "bytes": 19757,
+      "sha256": "a791e98d7343f2f86865fe0b8591c7dae6e816a3d5087ccbe2bebe18d0e4e7f9",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Tadelakt_normal.jpg",
+      "bytes": 16274,
+      "sha256": "71c310b24b0a921e85255ab254f67bc00daf4784910044ce421b1c8af7f3fe10",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Tadelakt_orm.jpg",
+      "bytes": 37285,
+      "sha256": "39c88fd86ccd89ffbc32098ab01e03037702523a29e63d5566938c5ead4a476e",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Tessera_baseColor.jpg",
+      "bytes": 112685,
+      "sha256": "0dcb2c7c231d891259641010c4cc6d6dd8826171cf13e1dc10e8086836d2e74c",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Tessera_normal.jpg",
+      "bytes": 142911,
+      "sha256": "5f111f6522ddd39f1fc1ea0562ce324242ffad052ebfd32060224ab246a754d9",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Tessera_orm.jpg",
+      "bytes": 116677,
+      "sha256": "aff1c16e4bbf99bc599708498fd8bfad42a899f88266c676bc4c4944bad35624",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Tiller_baseColor.jpg",
+      "bytes": 51893,
+      "sha256": "cc88fcc37051cb170c5beae674074d31a022e040dbce24175b0796757828e932",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Tiller_normal.jpg",
+      "bytes": 73518,
+      "sha256": "7525952a668f0ae981dee56f55afbb79f618eb3a21520cd65d945e2b9608b2e9",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Tiller_orm.jpg",
+      "bytes": 57484,
+      "sha256": "8a3920b46672541706462a89bbc11227ef363c27d38ef268c7d14e04a933a7fe",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Torinoko_baseColor.jpg",
+      "bytes": 44791,
+      "sha256": "21dd15286cd1fc14727812d89444e2255859e8095eccf78889b669bff1da976b",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Torinoko_normal.jpg",
+      "bytes": 47435,
+      "sha256": "4e6cfd8a42ebe61a64b52efd4dfbda9f6ad090fdb84c89aa12d5aace4ba3b266",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Torinoko_orm.jpg",
+      "bytes": 30530,
+      "sha256": "2b53c899601d5927859aaabdeda8f88806a11174e92ad813c770394a6b225903",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Tufa_baseColor.jpg",
+      "bytes": 73032,
+      "sha256": "42fe737905d5707c829365fbd7d6f2054eb9196fc272e3e5eab209675792357a",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Tufa_normal.jpg",
+      "bytes": 101026,
+      "sha256": "b8faff5076c8d5bddc4aa7ed78e8d4d3bcdb2d18d2a356d3aacd1fbb03818589",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Tufa_orm.jpg",
+      "bytes": 66296,
+      "sha256": "38ae253f77444c5bcf175a40aafdd1da8ad9317ae4d8d41bb4822a66868994e6",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Tuft_baseColor.jpg",
+      "bytes": 93891,
+      "sha256": "5dec42ab4b57afd995a868cdc793cc210d4988180007b0f84e04608500e27c96",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Tuft_normal.jpg",
+      "bytes": 422532,
+      "sha256": "beb71b44d07862a6bf652faf26e9ebd1add60513c0f8ce6f972da95587ca564a",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_Tuft_orm.jpg",
+      "bytes": 123233,
+      "sha256": "f4c72782f286a0a7ce45395f2a8f753ec32f22578eb9f9a6fb7dc0d3e592a3af",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_WaffleWool_baseColor.jpg",
+      "bytes": 77704,
+      "sha256": "1719e6a08dfc9977f2dfd71f32ac2d5904a9f1cb399c2cba46a89abb366f04f0",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_WaffleWool_normal.jpg",
+      "bytes": 195964,
+      "sha256": "744b40b754f6f548993ade4f57768eba21f659d89eb70288ffa348bd0046cf03",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ml_WaffleWool_orm.jpg",
+      "bytes": 19625,
+      "sha256": "6cbd8b9f0ffb28d993b2b96c6eff039151a79db34d9f99d77b545b17385da0fa",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_ash_veneer_baseColor.jpg",
+      "bytes": 50247,
+      "sha256": "b97d376f2c745cbd67506439f840ff559b96fbe9816892cd9bd094793e5aae3f",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_ash_veneer_normal.jpg",
+      "bytes": 37810,
+      "sha256": "fcba62a606fe4dfd71e208b3816d790dc0312f79a51b97c79c961832e1294aab",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_ash_veneer_orm.jpg",
+      "bytes": 59466,
+      "sha256": "33861749a31fc5f288f2cef408196f8039fb9b07a907e2dfdfdac15562c212f6",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_asphalt_02_baseColor.jpg",
+      "bytes": 117333,
+      "sha256": "28c580cf1a7737423e47eb54dd19c8d84d19a29ba4e4ed73b978dc6e136ca9f4",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_asphalt_02_normal.jpg",
+      "bytes": 227133,
+      "sha256": "784337868cef891b85cde50e05d9843a052f83e0894096b121990c0e93e13c4f",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_asphalt_02_orm.jpg",
+      "bytes": 137966,
+      "sha256": "17ccf03c7480437661d4dbd23de1e92f1c09a851346ce85c65eee09606e2a349",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_bar_chair_round_01_baseColor.jpg",
+      "bytes": 79457,
+      "sha256": "ceeb65df50bdbbbfc233fe47217495f7891ecc2ae1c04788854f1a7159899c48",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_bar_chair_round_01_normal.jpg",
+      "bytes": 83259,
+      "sha256": "c3b22b18b4bf09d962da874684cbb22c7eaaa003116eeb1491d1f0b5a2376909",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_bar_chair_round_01_orm.jpg",
+      "bytes": 108400,
+      "sha256": "88fe8608d7c86f8724551991207f3cf4a361cd078c2d850a1968491252bfc0e6",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_brown_leather_baseColor.jpg",
+      "bytes": 68758,
+      "sha256": "3f04e6a0d9e218f53fc72f110735c258d4463b58215992cfb6895f50bc58a0bb",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_brown_leather_normal.jpg",
+      "bytes": 180345,
+      "sha256": "e7217611730058100d4058f20da6a1682387ff4ac0f33bd0cdaa44c35dedb3f0",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_brown_leather_orm.jpg",
+      "bytes": 169916,
+      "sha256": "5456503632fc7fbcb2cdd063ac3767c91e72c9cf5f211eb6cd35a2c71fa4d413",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_concrete_floor_03_baseColor.jpg",
+      "bytes": 144455,
+      "sha256": "8a0044d56261caddeb23f89e692bcc80c76398a32edc01ffdd9ff6a728a5ee5e",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_concrete_floor_03_normal.jpg",
+      "bytes": 214313,
+      "sha256": "358901622ad44ef7dbf14fa961dd250a84356066b9183a63361828cdf7cb5d00",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_concrete_floor_03_orm.jpg",
+      "bytes": 85194,
+      "sha256": "ef4dfadd99b583b155781b4739808bb3a7a908a55564742e929f813a2ef0a2fb",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_concrete_slab_wall_02_baseColor.jpg",
+      "bytes": 58233,
+      "sha256": "07e07411e988241e66008ba71972b4b073c7974552ecfee62eed76ca29d57d4d",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_concrete_slab_wall_02_normal.jpg",
+      "bytes": 77646,
+      "sha256": "3cc080bdab8095722b303ed712a1944dae6cd93a1e6c029ed073b1eca9373a6b",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_concrete_slab_wall_02_orm.jpg",
+      "bytes": 46018,
+      "sha256": "813e277611bdb417416655ecefcb9cae62d5565532ea60685b0825bcbc56d163",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_farm_soil_baseColor.jpg",
+      "bytes": 80283,
+      "sha256": "8d61e053855096a4ce7c2f29a6fc3eaa820c2fa4201fc4792e4da9c2b49c509f",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_farm_soil_normal.jpg",
+      "bytes": 433175,
+      "sha256": "39068f7bd77a46698b24e386686677046ec5ba1e18ee6a3655d7f99857775725",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_farm_soil_orm.jpg",
+      "bytes": 168857,
+      "sha256": "712f083f21d14741d0d4d1161a89cd2fb1a3ced7e190b9a2238fbf8a830183a3",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_fir_sapling_medium_baseColor.png",
+      "bytes": 797502,
+      "sha256": "1926a924295c5ef7ced6f3838842f283c8f1a44812297f2f6667b2820a45cf0b",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_fir_sapling_medium_normal.jpg",
+      "bytes": 439280,
+      "sha256": "a687ff1c9eec3c61a4c9a4d751a5eb64863b66aaf638039a6388dce53290be71",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_fir_sapling_medium_orm.jpg",
+      "bytes": 169865,
+      "sha256": "8f3f2c5c616f2740523bf543afc5355728108e9814044e662d9f541dd0aaf5cc",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_fish_knife_baseColor.jpg",
+      "bytes": 85219,
+      "sha256": "e72b03031399a9af6bbc6ab9fd8f3a8290db880bfd8c66f5c59ebc7ba8d879cc",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_fish_knife_normal.jpg",
+      "bytes": 146346,
+      "sha256": "d7419ac8a6d1fefb85f496d3b49eb270abc1e69423ddad8f8eb39bd8f5d93b0a",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_fish_knife_orm.jpg",
+      "bytes": 110736,
+      "sha256": "0ef3390e737ff7506f2a66f68c69075b90744482988ae5730bad0ddf2e47dec6",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_food_apple_01_baseColor.jpg",
+      "bytes": 97158,
+      "sha256": "54a4040957fd8cf687a886c5e20ca9f2c7834b40f9969742469ccf5de22006a9",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_food_apple_01_normal.jpg",
+      "bytes": 48564,
+      "sha256": "021582994e34b2bd79010f7b2ef2330cb43d4cd48127605b48d1d5ab5483eb3a",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_food_apple_01_orm.jpg",
+      "bytes": 37982,
+      "sha256": "80f0d4205eb5022f6c673925ac1eda4aeada2be2999d7c67601864f97c8d0e3b",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_food_avocado_01_baseColor.jpg",
+      "bytes": 45699,
+      "sha256": "0694e892f9a4dd203294d98e2b90b9602f60c0bb980d46ef87a80864cd978958",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_food_avocado_01_normal.jpg",
+      "bytes": 121671,
+      "sha256": "f4a6f16bfd6f4361ef3d3a09d545e24be4b33ca75a6fc3a9e4dcb4c6d1276899",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_food_avocado_01_orm.jpg",
+      "bytes": 80768,
+      "sha256": "e2fcfc456dfe3af7b077a1fcec99485863170f01afabc36bc1e00bdaae647bab",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_food_kiwi_01_baseColor.jpg",
+      "bytes": 93887,
+      "sha256": "379cbd3e8913607aee8e06d372b78c75c83463ebfa8a9b6c58d88ccbdf70c47e",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_food_kiwi_01_normal.jpg",
+      "bytes": 122707,
+      "sha256": "284070fa1fdc1bc45edec580de8d2883e0ceba16ffec4077d7250fd92b35f6a0",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_food_kiwi_01_orm.jpg",
+      "bytes": 93264,
+      "sha256": "90443215ec795ab25beda952c1e2c48393b5a22c915ee49ee1d7d9f4f1b03322",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_food_pomegranate_01_baseColor.jpg",
+      "bytes": 84456,
+      "sha256": "81d6a256a297ca5b2395df728551d87367ee7386ff2312ac7790a65abf61be66",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_food_pomegranate_01_normal.jpg",
+      "bytes": 65591,
+      "sha256": "044da1fd642f0a8e61a29b635602864e8e4a5a70d66e6ce21ddb038157924052",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_food_pomegranate_01_orm.jpg",
+      "bytes": 73808,
+      "sha256": "34d716252b350a629c2ad116c9817ab9774af071856d5c655cf2f08992ce87aa",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_forest_ground_05_baseColor.jpg",
+      "bytes": 55283,
+      "sha256": "1fc91349e5cc46260ae836e4cb6a2ce3cfcdef5a4929920a2cecb7e0acb1b14f",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_forest_ground_05_normal.jpg",
+      "bytes": 251034,
+      "sha256": "11bfbf69903b7cd11a0e90e0f1faefdd4d494d6d6cbfee9272c8a2467c2e5b42",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_forest_ground_05_orm.jpg",
+      "bytes": 111190,
+      "sha256": "df9c744e710620cec1dc16b7c15b8cdcf419505a6d062189145d475aa7d18e4d",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_granite_tile_03_baseColor.jpg",
+      "bytes": 128054,
+      "sha256": "9405e9ce1c8a595746724051c0526ab3567095ab1c8defb6d90caa755fe1c850",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_granite_tile_03_normal.jpg",
+      "bytes": 118479,
+      "sha256": "709528469e2f1619de017da2e71e3771ed6068b32db3ef0b8b244f927098e2f0",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_granite_tile_03_orm.jpg",
+      "bytes": 37792,
+      "sha256": "d9cd4163861d85e1de9cbc5186e805f5dfa70b63585858b5a338b2b15772ed46",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_hangar_concrete_floor_4k_baseColor.jpg",
+      "bytes": 229407,
+      "sha256": "1ffb0e0eac781c0aae772b1e831207bdbd4bd41af19c2a418200acf7016ade8f",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_hangar_concrete_floor_4k_normal.jpg",
+      "bytes": 560024,
+      "sha256": "7c96799780cd8e073c6c9f8f3234126ac6fba0eb3cd7d73bb784b2784b9faf56",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_hangar_concrete_floor_4k_orm.jpg",
+      "bytes": 245016,
+      "sha256": "cf4d4b1db8dd6912f90957947f2e4222dd48409e2fa0df9af698a82d62733ee2",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_hinoki_planks_baseColor.jpg",
+      "bytes": 56844,
+      "sha256": "81d8530d0dfefc6ea5f46c4948a5b18d504ef78657b23edd2b85de3c0685d0d8",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_hinoki_planks_normal.jpg",
+      "bytes": 45605,
+      "sha256": "192ee417b9f555fee268c147d3eba03ebfa998a819ff599dcd16da903400479a",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_hinoki_planks_orm.jpg",
+      "bytes": 48580,
+      "sha256": "a260cd5134ece5a6a8ecec04b8a8172c60ced94490fa890ca49a2a64b4e4de41",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_island_tree_02_baseColor.png",
+      "bytes": 155136,
+      "sha256": "19126d21ed86e45172ea7010a9ebd38613279ba55173101682e8888eb9bc14b3",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_island_tree_02_normal.jpg",
+      "bytes": 86604,
+      "sha256": "a97b05ee5fc5884fd3959448dff8a5fa1d50d6f213958b14a06fe255f7b9d6a6",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_island_tree_02_orm.jpg",
+      "bytes": 60572,
+      "sha256": "b57121ad8c8cdab6efeb91c5bc4bdafffa1dead5f498166b03c0c1f22d0e5f13",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_jacaranda_tree_baseColor.png",
+      "bytes": 368375,
+      "sha256": "e4979c7674d87aa9b13888f192250a168cdd8e6c99ec7ab29bbc9308a980cf6e",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_jacaranda_tree_normal.jpg",
+      "bytes": 216183,
+      "sha256": "fa04b127428af4513e7ba82e280b073dee438d4002dff54ccaaec76c52db67ca",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_jacaranda_tree_orm.jpg",
+      "bytes": 33739,
+      "sha256": "fa34839e8a2e71a7a67f01cdee51f080dfa9232a327cc10c6a48808efc07fa48",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_japanese_camphor_bark_baseColor.jpg",
+      "bytes": 124364,
+      "sha256": "e16bf8e7078ccf2970cacd889138d7652db7d9fd6a78b21095a41fa117b0f6c1",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_japanese_camphor_bark_normal.jpg",
+      "bytes": 328203,
+      "sha256": "df38f2bffb965f483f97ab1c1f361bca00ec2a5dcb83539691b161a20f66f2d6",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_japanese_camphor_bark_orm.jpg",
+      "bytes": 151670,
+      "sha256": "727881bad7120e264f35a8a99ce352fa743381047eb2f7ae64b470eb5850b841",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_lemon_baseColor.jpg",
+      "bytes": 52934,
+      "sha256": "ef45dc0dccce2fabb7a2979986dfc24e3c246804794b39bb23223d403fc5581b",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_lemon_normal.jpg",
+      "bytes": 239933,
+      "sha256": "eb09c413b9375a6e83e4e8ea21f2ed0073245f8291d6c705cf522f857b1d561b",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_lemon_orm.jpg",
+      "bytes": 71490,
+      "sha256": "e7a8b0e0afef50bfe4a3ef6086d59d88272dd22c94b294aa3e9225a14374bc55",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_marble_01_baseColor.jpg",
+      "bytes": 46179,
+      "sha256": "57f509a0da2b0a30e821a6c5a93f17e23a25a8fda26bc32643d4865f70d50f26",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_marble_01_normal.jpg",
+      "bytes": 22141,
+      "sha256": "0b7b490d2f00c3d5e430f691d35098c54887bce4d9a78a64c844f22cd579d2ca",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_marble_01_orm.jpg",
+      "bytes": 26419,
+      "sha256": "4f1bc9963d463ae2eef05fe9cef65d9a556592acb0f9bf8b11055701334aab01",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_marble_rock_01_baseColor.jpg",
+      "bytes": 131789,
+      "sha256": "57c1175bf2d64fb8b46395c7b507a940cb24e191605e0e5c08cac725c5c93477",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_marble_rock_01_normal.jpg",
+      "bytes": 190875,
+      "sha256": "80b1e0726c96f4f3bb773dbfb698dcb8d77a7ada50ce9a97a0b23a0551fb1a1a",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_marble_rock_01_orm.jpg",
+      "bytes": 77542,
+      "sha256": "4e59a3e808e10dd650a3ac9dda576642b16767bca9606bd203fdf72ba5d3f055",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_mossy_rock_baseColor.jpg",
+      "bytes": 153898,
+      "sha256": "f3d6f1b3bc62e62c0a89d321332304e709fa710a21f78aa2d444d327af913757",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_mossy_rock_normal.jpg",
+      "bytes": 216323,
+      "sha256": "e3f647c8749b6ec05f9ca00d61419668e9cf09ce13203f5e454e8b08e1fcd92b",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_mossy_rock_orm.jpg",
+      "bytes": 83050,
+      "sha256": "2f58adbb1dfd92a16cb7d9681ec16ba4d05f30e716ac2f3178d9a528ca8a52db",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_mud_forest_baseColor.jpg",
+      "bytes": 119261,
+      "sha256": "275da0e218fdbb0b8260f54f0bdadc56ed8432f0269520821e606213a793b7a7",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_mud_forest_normal.jpg",
+      "bytes": 400143,
+      "sha256": "9a9cca241cf704a366063af731144e683a5354acfac1bfa70ccc6db840206b64",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_mud_forest_orm.jpg",
+      "bytes": 109043,
+      "sha256": "0c6cb2d2623b46106842f1710181f1362b7ff3287fbdd38ebecd32e92e671a36",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_natural_walnut_veneer_4k_baseColor.jpg",
+      "bytes": 268900,
+      "sha256": "25b3042bf3293a1139f1ad7b07fef3731cdc9005f64a0f2e47eed7058bf3d401",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_natural_walnut_veneer_4k_normal.jpg",
+      "bytes": 228282,
+      "sha256": "e921de8e9f20f79db8d45916df3e3859f9b5e7875597449017870c92c4c9a350",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_natural_walnut_veneer_4k_orm.jpg",
+      "bytes": 169672,
+      "sha256": "fd318e64afb6e5ff202e52ebb0d53f1604035454912cd0cf08750a1e4be64ad8",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_natural_walnut_veneer_baseColor.jpg",
+      "bytes": 74606,
+      "sha256": "fe55ffafd0e5810b286530a1b6df7a2fe55d7027383cbad155da9692ca670939",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_natural_walnut_veneer_normal.jpg",
+      "bytes": 54943,
+      "sha256": "74421a09928d7ba48c0b2d8ffb7aaab438aa5aee0c2720faf3d3ac7a06204840",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_natural_walnut_veneer_orm.jpg",
+      "bytes": 42766,
+      "sha256": "4348ef117d8df898f2cbe244268db853a1d27cd61eff177f52d847b2b66bdb0d",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_oak_veneer_01_4k_baseColor.jpg",
+      "bytes": 257306,
+      "sha256": "6ba0de26509927662fe0e6b8b316e85af306732ccfe088f83cfaa9e647c8c332",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_oak_veneer_01_4k_normal.jpg",
+      "bytes": 259739,
+      "sha256": "d8cc290fc4e1ee053194b94c8e40f0a3f1bc4a173299b02eb5919f7413c2b13e",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_oak_veneer_01_4k_orm.jpg",
+      "bytes": 396794,
+      "sha256": "14b727b5df72acec2e68ad72e130b2aab0a98d78e89b489c1171d0ef81a48921",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_plastered_wall_02_4k_baseColor.jpg",
+      "bytes": 136203,
+      "sha256": "8003d574b265ae23c19d859783324415261d75c9d138e6e1dcac8f856cd5bdf8",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_plastered_wall_02_4k_normal.jpg",
+      "bytes": 834393,
+      "sha256": "3cf4f85a469c2716d51d7c01b11561d5721f33627661355ae88ac74f089fb7d9",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_plastered_wall_02_4k_orm.jpg",
+      "bytes": 209036,
+      "sha256": "6b13712339e4b39f9f4a4b0ba649ed97acf23d8ba754ac3504c68bc3a1447091",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_poly_wool_herringbone_baseColor.jpg",
+      "bytes": 90058,
+      "sha256": "45ee3767488aa4852f0afed0eaf46e58c49bc50ad844ec46a5873757db4c65d0",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_poly_wool_herringbone_normal.jpg",
+      "bytes": 167532,
+      "sha256": "57fc9053d3e9a841d261f3b7182d4c5aa8df022c28df0205b77077db79a8ba3e",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_poly_wool_herringbone_orm.jpg",
+      "bytes": 114534,
+      "sha256": "2deef6ace36b22db048fe798c0f5418dd900661e30478c885b47b7ff619e92be",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_potted_plant_04_baseColor.jpg",
+      "bytes": 84233,
+      "sha256": "68102b980b4d3588717e72b513d359799f2086d0416c889524f14b703dbd0020",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_potted_plant_04_normal.jpg",
+      "bytes": 205646,
+      "sha256": "2b32e4257a3d5be6a2293b1121ac4515d7dd402de55ac51f743e5f346faa4138",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_potted_plant_04_orm.jpg",
+      "bytes": 70889,
+      "sha256": "8e83e522a8e0a5e18fb312b6f9fd095a384b7e53f4a059e10325356bf9d91809",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_rock_pitted_mossy_baseColor.jpg",
+      "bytes": 150015,
+      "sha256": "a76da45891d57c404b46cb069bc8287510e5fa0426d8076ec593843584270981",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_rock_pitted_mossy_normal.jpg",
+      "bytes": 292865,
+      "sha256": "afa46122136abe05097fcdb5615afb6f7cdcfa14ac09d7932e3c6775132f41f8",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_rock_pitted_mossy_orm.jpg",
+      "bytes": 79292,
+      "sha256": "2a3c18eec3bf04c033817b8531934c8139fdeceac8cdce9933e40f96cd2c556e",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_rough_linen_baseColor.jpg",
+      "bytes": 49880,
+      "sha256": "fa152048866873abb053bf351138772fced1d60d2a0301354c28ecdb97f8be0a",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_rough_linen_normal.jpg",
+      "bytes": 124791,
+      "sha256": "26e484eb03350e9ed62b57605ffaf5e246e4c5e72920e0e91030816f7e00c778",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_rough_linen_orm.jpg",
+      "bytes": 128980,
+      "sha256": "824c1008e4ed83acb5445186b209094252314b4e98cb361f88da722826959d4c",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_trident_maple_bark_baseColor.jpg",
+      "bytes": 78398,
+      "sha256": "c60e3518ab187a471cd437bbd81e28514a9b9147fad5990980f98b1dd1548650",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_trident_maple_bark_normal.jpg",
+      "bytes": 275509,
+      "sha256": "66e82c1826b93d2edb8b6899957dcbbe686d548b75683aeca10170a58d2ae267",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_trident_maple_bark_orm.jpg",
+      "bytes": 103553,
+      "sha256": "3ba78da659f52fcb6ef43f30b52e7ce2c9ee5c16005fe18c73c52ec6003b4d4c",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_white_oak_veneer_4k_baseColor.jpg",
+      "bytes": 225089,
+      "sha256": "0bc600a807a0b83e0e28f00bff6ffb05c6de7e50b4cc29826ff22cc9dc709fbc",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_white_oak_veneer_4k_normal.jpg",
+      "bytes": 369721,
+      "sha256": "4c6fe3a59e9309b82c2044189c61327bec7fbcc741e01c08082309c7e7f98ca7",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_white_oak_veneer_4k_orm.jpg",
+      "bytes": 186323,
+      "sha256": "be827849f2847a1639542a6dce8dc03241aa118c2343f6536624b05170b5b7a7",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_white_oak_veneer_baseColor.jpg",
+      "bytes": 49887,
+      "sha256": "b7c9ce69fe37f61d9fafc05b26e659f44ef47426fd53b2df7d43a9732d168681",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_white_oak_veneer_normal.jpg",
+      "bytes": 69823,
+      "sha256": "0dc345df1fc6e5623c35c6f3b707cc0ab0e97f2c23d3dbb78cb4ac680f2cd26a",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_white_oak_veneer_orm.jpg",
+      "bytes": 37907,
+      "sha256": "efe3f941678e36ac48cbc8cd85fe96dbebc12c3f911e2016dac08bdd877f4240",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_white_plaster_02_4k_baseColor.jpg",
+      "bytes": 435043,
+      "sha256": "ffa37a02acb5e7fa5d3eb462e6d3002945de44974f194056ab4aca3f27922e69",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_white_plaster_02_4k_normal.jpg",
+      "bytes": 790039,
+      "sha256": "a6700eb5da9513cdd27ee363ef72bad5bdcc0728c71cffa9e272b77b6a8444d4",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_white_plaster_02_4k_orm.jpg",
+      "bytes": 515536,
+      "sha256": "ebde03858d8fd6fb12c4538868c23e6a35f10ee9fae364ab4f1e0b36c94320b0",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_wooden_cutting_board_baseColor.jpg",
+      "bytes": 95207,
+      "sha256": "f7e1905a9db61728b838646ab5fb3eb1dffeb6acdd1a89553307c49a36c46490",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_wooden_cutting_board_normal.jpg",
+      "bytes": 101018,
+      "sha256": "bf2427e053b3f20690352a32d8bdcc90cc6625422de0a6c896ed8f72fef8aa74",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/maps/ph_wooden_cutting_board_orm.jpg",
+      "bytes": 28392,
+      "sha256": "9efa0a12706df5f7706bb47e20b776c8ee07bdf1e789919455d5801a5ceb85ca",
+      "packs": [
+        "materials",
+        "usd"
+      ]
+    },
+    {
+      "path": "materials/README.md",
+      "bytes": 2825,
+      "sha256": "d125d6cc9b6412ca2fffebef929509c3cc290850e507b83fd10a10dc934c2e08",
+      "packs": [
+        "materials",
+        "usd",
+        "scenes",
+        "objects",
+        "table_tennis",
+        "kitchen",
+        "recital",
+        "residence"
+      ]
+    },
+    {
+      "path": "materials/SOURCES.md",
+      "bytes": 19782,
+      "sha256": "b4e631c988b684aff56a87dda90373709f37012be44422fc6da649c304758493",
+      "packs": [
+        "materials",
+        "usd",
+        "scenes",
+        "objects",
+        "table_tennis",
+        "kitchen",
+        "recital",
+        "residence"
+      ]
+    },
+    {
+      "path": "motions/court_a.bin",
+      "bytes": 1814668,
+      "sha256": "2fef6195f52002705da14e9e8e51f3e4199f3640eefb06c6b28fa9b970667dc5",
+      "packs": [
+        "residents"
+      ]
+    },
+    {
+      "path": "motions/court_b.bin",
+      "bytes": 1814668,
+      "sha256": "85b79094edb9120c4414471670722c682424a7b5b29ecd7c04704ee43b40a718",
+      "packs": [
+        "residents"
+      ]
+    },
+    {
+      "path": "motions/court_objects.csv",
+      "bytes": 1875212,
+      "sha256": "41000b74f88a0895e786e4dad54ad56ff3fdc1efd7bfb758f9280dce9532bc3c",
+      "packs": [
+        "residents"
+      ]
+    },
+    {
+      "path": "motions/flight.bin",
+      "bytes": 319216,
+      "sha256": "99791f35d996c699c5743a35824f894d1fb146c3854b58fa2f3f6cae6b11cf3d",
+      "packs": [
+        "residents"
+      ]
+    },
+    {
+      "path": "motions/index.json",
+      "bytes": 10515,
+      "sha256": "7c36614b4eb084f8476666b9f5d37521c0fe5c70171860ef448f25ea2be402e0",
+      "packs": [
+        "residents"
+      ]
+    },
+    {
+      "path": "motions/meadow.bin",
+      "bytes": 1120044,
+      "sha256": "d8920fb6558d2fb3a03cda91c0a5a3ec6af722ed0ddd45ef2127fdcf57ebdb15",
+      "packs": [
+        "residents"
+      ]
+    },
+    {
+      "path": "motions/sweep.bin",
+      "bytes": 91212,
+      "sha256": "4f09b41cbb0bafc43bb6f0cfe5eafec13a3095e4932d364a82f8c565803d2691",
+      "packs": [
+        "residents"
+      ]
+    },
+    {
+      "path": "motions/sweep_drive.csv",
+      "bytes": 210650,
+      "sha256": "e9b475ef3b313fa97c540f7ff7b8dc1851fb0739535290da31e7c49e98642b82",
+      "packs": [
+        "residents"
+      ]
+    },
+    {
+      "path": "motions/tea.bin",
+      "bytes": 1315064,
+      "sha256": "cc7de49dd59cf2a3f47e884c67471ddc4228b40ffab51f662bca71d35c8a7469",
+      "packs": [
+        "residents"
+      ]
+    },
+    {
+      "path": "objects/ball.glb",
+      "bytes": 467008,
+      "sha256": "ecd18a5723a96a30a9febf5498caf620fc358bf7e6e2a3bf3c356abf3a863dcf",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/ball.usdc",
+      "bytes": 174134,
+      "sha256": "f8c4f742cfdc74c35a7e4bf28c548339cdb2ab6c345376fdf76470207d34b805",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/bowl.glb",
+      "bytes": 573876,
+      "sha256": "81979234143ebe61bdc5ff88c69e5e4e8c438b79281836f5a1f82dcde7bcfc07",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/bowl.usdc",
+      "bytes": 112311,
+      "sha256": "e92e851f6a07300d3f7b4cb0be28b12ffdc0f3a039380e7c176656f365dc3e81",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/cooking_spoon.glb",
+      "bytes": 1136752,
+      "sha256": "a86e3986ca354bf73eda408a049b80b449b9666715e33491aa1552f2bce4f60e",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/cooking_spoon.usdc",
+      "bytes": 131941,
+      "sha256": "d47d7f327125edcac33a5ec60b5e5b37c342072fe45b101df41d87d6a0759720",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/espresso_cup.glb",
+      "bytes": 438048,
+      "sha256": "4df5e313afcb36313aa134f3f7b6366afe9264a7a5c9d65c23bf19919ccf2400",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/espresso_cup.usdc",
+      "bytes": 144328,
+      "sha256": "84f6f97ab35a7122172bebc38d6b61b9e9dbb6c589291bac0c64ef00ebdfcdf1",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/fork.glb",
+      "bytes": 338236,
+      "sha256": "0c799e0752f012d89388ff8e30b18a3c1328f882d30a7fa5f8baac514c3a675b",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/fork.usdc",
+      "bytes": 66172,
+      "sha256": "0a48f4fe8e95db8d35cb7b8a3959324ba0823bbbdcfc6e22861ec0e2ee9fba9d",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/glass.glb",
+      "bytes": 875092,
+      "sha256": "14b5d4d6207501fde36bd0543392f4284ca6e0f131f9454370852d5d17ce6497",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/glass.usdc",
+      "bytes": 614570,
+      "sha256": "6319255001a3820541a12d4cf33306f5f4ff571545161994247a92b11bfa3ddb",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/kettle.glb",
+      "bytes": 1656692,
+      "sha256": "38c2999e4cdddd2a491eed4cb44a238029958e6bfaf8dddde55344a580e0bdc3",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/kettle.usdc",
+      "bytes": 353930,
+      "sha256": "1c0318cfb62db99000707e1d650119aef032467172768e69d8c591bed74fbe5f",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/manifest.json",
+      "bytes": 52203,
+      "sha256": "877388adac238293477f48201355642a34763755fedef8a04c33c395a7705bd0",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/milk_jug.glb",
+      "bytes": 625316,
+      "sha256": "6ad13f8be3d8e13b0d551323bcf84eeece3da13652d65058c20795ee5e074df5",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/milk_jug.usdc",
+      "bytes": 134632,
+      "sha256": "831221bcd7165e540ec72d58872e2987d724c8b50a1b246bc3f89fe809bed26c",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/net.glb",
+      "bytes": 4814732,
+      "sha256": "23398759c4f836886ecd2b10609424660fd9e4431a751598bb435d470d294ea6",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/net.usdc",
+      "bytes": 2401562,
+      "sha256": "27a79e008859ecdf9672edb2c2b556a291af5e82240a78488544fbdc104bf18e",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/paddle.glb",
+      "bytes": 2938928,
+      "sha256": "556d97365a7dd7688d57f411e5844f8f88dad68b528273f69cec60352154127f",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/paddle.usdc",
+      "bytes": 400892,
+      "sha256": "3a21e2174a19353a2dc0c0d8ebaf89230160a825de95cd515a323f09aba9d83c",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/pan.glb",
+      "bytes": 748728,
+      "sha256": "265ca684bce8664c8f421c663e09e339fa25869577a21c4d50015c5c5e5631e2",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/pan.usdc",
+      "bytes": 313192,
+      "sha256": "7b1d2f6b0f24d9dcba595eb9dffc3e15b30d6cce65d40be7adbee3cda34f2491",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/ball.json",
+      "bytes": 233,
+      "sha256": "ae8d48f20fea5480c77ef8ae1bc7a373a92a491e8094bbcf227b18f2dfe4d847",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/bowl.json",
+      "bytes": 176421,
+      "sha256": "e15b9bd7e5a147bf4b67a69076d14b944a433c02b4d75a6535fe37be6002630c",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/cooking_spoon.json",
+      "bytes": 49267,
+      "sha256": "dc1d9bb0c7c2c45ed352abd18ec537d45a2a871d6ba6a66cfb4a8c39b411d44e",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/espresso_cup.json",
+      "bytes": 205695,
+      "sha256": "7d5cad57cbe47294118eab2d23cdb3601ee77bbaa8294403cde5e84643120275",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/fork.json",
+      "bytes": 97081,
+      "sha256": "ba40c8f19ddaa15c0867c3fc122787060f938ccebdf74e7a0ac328006489d570",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/glass.json",
+      "bytes": 424491,
+      "sha256": "bfaa53c58ee8f6c50ee3cceddeac813a01b64ccba4a17f643ad6a99e3778ba67",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/kettle.json",
+      "bytes": 103790,
+      "sha256": "7c554a213dac165276d3a32dd2a168de770b53636989711803922add58dfddb9",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/milk_jug.json",
+      "bytes": 208282,
+      "sha256": "02fc6fe1d78dfd9d60803b8e10e9af4ae8d1624946063f9e713a84e8141fcb19",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/pan.json",
+      "bytes": 334618,
+      "sha256": "c19ccd0842f0220df264e23ec371189d92acd1d84d1fef9cb3594e337f3872c1",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/pitcher.json",
+      "bytes": 197897,
+      "sha256": "ef2acb6af71b32e0f34448894f4152426396ce2bd36d567a25575991c9bda069",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/plate.json",
+      "bytes": 152510,
+      "sha256": "3518a248a9b53d2d171210a723b29c088c4d6d64e86e0a2e78b037a24bd344f5",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/soap_dispenser.json",
+      "bytes": 54070,
+      "sha256": "3a00ba7faf40eb57a3dc4dcb9643272d09fe67c8ce1ac93986018426e9c9063d",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/spatula.json",
+      "bytes": 94694,
+      "sha256": "215ecaf09a37796201eac633603e05221221f11c77d81390601de59adac79404",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/spice_jar.json",
+      "bytes": 56558,
+      "sha256": "f5a1b4a06e0c8c642388536d198bd12516e4cd300c1349bd147398734c48392b",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/spoon.json",
+      "bytes": 31207,
+      "sha256": "86661be11a425cf890e447941d6f2ade110254b4c0f60d8ad1e7889c2687d225",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/table_knife.json",
+      "bytes": 48824,
+      "sha256": "fe771b435058df5cca3754a1434cb0f28b37e264e976c6c5a65c0d12b3936923",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/tamper.json",
+      "bytes": 49146,
+      "sha256": "b6d9d446e3f56c98fefcad679f1ff5c2ca154ef4f1a15960fa70b2870303c79d",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/teacup.json",
+      "bytes": 230609,
+      "sha256": "fa37bcbed5958b58ae2ce7db31799781f673243a7e9da0c09f0c871fea8017ef",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/teapot.json",
+      "bytes": 80060,
+      "sha256": "8660e93ed76bb333be4aa3003abaa82129e5910e9e62cdefec269ea8f82a22c9",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/physics/tongs.json",
+      "bytes": 24671,
+      "sha256": "37c913948a94f5c07d1b68a4966bd9f9601a8e38d5b86cbd3205c3b6c9524a7c",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/piano.glb",
+      "bytes": 13583920,
+      "sha256": "ad0ee45c72323e347f67d8b6700a075862e496d74350079ed55bd31e42ceab8e",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/piano.usdc",
+      "bytes": 6310918,
+      "sha256": "86d90de0c779aba54d986786de74c85686d02004b32d399806e041c977f25db4",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/pitcher.glb",
+      "bytes": 783944,
+      "sha256": "79b4457485cc92fe6ef473aafcc093fed8fe21559f53ea6e04ea750deb4f362e",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/pitcher.usdc",
+      "bytes": 167341,
+      "sha256": "f90e22ef9553df5edbf6fbcd18b393dbdd2b7d47fabdfd8023f27ee1d498a000",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/plate.glb",
+      "bytes": 374596,
+      "sha256": "9b9d01c7d6ca834d3ba0db3f0a06102bb9fa25644c53256befac4cf89a1bfb17",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/plate.usdc",
+      "bytes": 100959,
+      "sha256": "d9285b783c8c750c97dbac819eb8af804a3787ccb8530319dd3f8cd1eb4509c5",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/README.md",
+      "bytes": 6656,
+      "sha256": "53754ab20f689b1d17ee6106bb880606fe4e6f2e91f63eda8b224ef85cae64e7",
+      "packs": [
+        "objects",
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/scoreboard.glb",
+      "bytes": 1181680,
+      "sha256": "d4ad92d20919d1ded75d758c55bda972bc8e605ea1258f5f0bc4451ef106ebad",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/scoreboard.usdc",
+      "bytes": 187391,
+      "sha256": "21105efc962a67d6c58b9b3f44cab114f7a20bacfb232aa50e144023b3493be5",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/soap_dispenser.glb",
+      "bytes": 803380,
+      "sha256": "459893b408c9d49f7e44bb4d0ac175eafe4ba6f6877bc901ec0d8be66074315e",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/soap_dispenser.usdc",
+      "bytes": 135255,
+      "sha256": "15aff1c0e0a68ab1a357b8dd3b3123700bba44f553d196ceb30db33c82561db0",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/spatula.glb",
+      "bytes": 1276356,
+      "sha256": "5cff8ae773a99189aef932cc60cfc18bf5dba2971daf5a2be48419917eb38dfa",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/spatula.usdc",
+      "bytes": 135983,
+      "sha256": "99daf466774882b6e2aae98bd1ad4b009bad9f84c32f2a5acfbfeb8b7afa0c3b",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/spice_jar.glb",
+      "bytes": 1325020,
+      "sha256": "13be9ad13f939ad604fe555dab5ab338a1bb530d83876403d091fb6dfcb60b17",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/spice_jar.usdc",
+      "bytes": 51571,
+      "sha256": "61cc0b52669434f4ea74d4aa520edce27ae01a58ffc2674bdbebad9f7b5ce553",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/spoon.glb",
+      "bytes": 322320,
+      "sha256": "a808097fa370459e16545190124b23612b07972edadd08707a187740217f8d87",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/spoon.usdc",
+      "bytes": 50459,
+      "sha256": "ae41e87ded65c6b444d397a5a199e2a46f0b4309ae22aef833c1b43e9448fa1b",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/table.glb",
+      "bytes": 12621808,
+      "sha256": "38ef36e1c58d3939d28ff1bd2f30d295eba70dcaa71de1529adb1827e1015950",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/table.usdc",
+      "bytes": 5090513,
+      "sha256": "44d20e2f794c569852b0cd0c801726b722c49a7d5c719519668e39a0ca6622a4",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/table_knife.glb",
+      "bytes": 298368,
+      "sha256": "56c23e1847be38517547f227041b580d35537363e81bb192c98dc626206a6a26",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/table_knife.usdc",
+      "bytes": 39722,
+      "sha256": "b6d7b38e77aea6c7cf5a0aefa1de81cf2c5f19b0d8eacafeaa8d96075e7d0d94",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/tamper.glb",
+      "bytes": 1047404,
+      "sha256": "47235e21b3f3dea50af240da36116912beb487e3bba5cd73bbacc03d883adea5",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/tamper.usdc",
+      "bytes": 41892,
+      "sha256": "3311e7b9b7b985ea06657468ed61504293ab8fc3561429d7f5c7b0cbbf1a5967",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/teacup.glb",
+      "bytes": 807076,
+      "sha256": "4ba720701d1f69f1e8548f2947db1872313b5ee7d40474af0dc8bbdb324cad11",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/teacup.usdc",
+      "bytes": 253177,
+      "sha256": "bfa0e771ef7e3b246714794194b01a8acc78ad9fbc381c2b34fb86240ccbe8f1",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/teapot.glb",
+      "bytes": 3757336,
+      "sha256": "73a0c50bea40088a5c21ce1c194f13c53525658bd13dd81c51c9599f1c7abd31",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/teapot.usdc",
+      "bytes": 1187947,
+      "sha256": "7d573fc07ce12a9db86c14c5ce266136e77e68de9f7794a6fd5519d744dad474",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "objects/tongs.glb",
+      "bytes": 1403900,
+      "sha256": "f33984232ee6f142d117ee9cbe37b0326d898d8d8593873b71c5f02af718567b",
+      "packs": [
+        "objects"
+      ]
+    },
+    {
+      "path": "objects/tongs.usdc",
+      "bytes": 196470,
+      "sha256": "8977f164fdf32680b20c15b98e61c262ab4163dffe3be90f3bb3e7b8277abcbb",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "previews/residents/court.glb",
+      "bytes": 9077928,
+      "sha256": "08eceb59b489878f72d36bc5c61609b01741d7d206295c4a371c94fe0aa51a4e",
+      "packs": [
+        "residents",
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/residents/court.png",
+      "bytes": 1147604,
+      "sha256": "0504938ee95f93cbc3f18698b6d47deebc6197093079531119457f14cfab4480",
+      "packs": [
+        "residents",
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/residents/flight.glb",
+      "bytes": 1293492,
+      "sha256": "fa43846db4a24727cea269d28b9f7b9a6125874a774a2330d84a8c64da41346a",
+      "packs": [
+        "residents",
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/residents/flight.png",
+      "bytes": 1368978,
+      "sha256": "54f2cd61aa1d716f2a5c0ccbc50958c642fd51b0f50e7436aa9c4a738cdcc07e",
+      "packs": [
+        "residents",
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/residents/meadow.glb",
+      "bytes": 2693112,
+      "sha256": "47bccc21190ef923cd935716b5fae720b2083088612e8230a52635389c1cbb8d",
+      "packs": [
+        "residents",
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/residents/meadow.png",
+      "bytes": 1404106,
+      "sha256": "f0f2257ce9dac38e903cd01f13a2ed8a366a9ca93a2fc87cc5f57e7e0121d6a5",
+      "packs": [
+        "residents",
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/residents/sweep.glb",
+      "bytes": 541552,
+      "sha256": "bfaed9bc7dd672875bdb228bb8e702135a645dddac81f8853dc809b65a5b4467",
+      "packs": [
+        "residents",
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/residents/sweep.png",
+      "bytes": 1336624,
+      "sha256": "8774453f5f1dc749f7ed014ffca3470c4a32fdf8b926800e9d179bf327ce89f8",
+      "packs": [
+        "residents",
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/residents/tea.glb",
+      "bytes": 3502696,
+      "sha256": "8d1647e3f6af328e0e13b0fbc1f772a27d85e119b1a84169cc0df530f64f5b1a",
+      "packs": [
+        "residents",
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/residents/tea.png",
+      "bytes": 1341628,
+      "sha256": "951db43966bfdcb9be13d5441dfbbc86564da1a0774ac3993dc7e6bd63b704f4",
+      "packs": [
+        "residents",
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/scene/brew.png",
+      "bytes": 1512816,
+      "sha256": "7e19e1c0a28d011ca6709a294bc600410a74aaf18b38f40889dcc4983c087089",
+      "packs": [
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/scene/garden.png",
+      "bytes": 1570265,
+      "sha256": "46016287a9573470d7bde9b40762ed8aec4fa08a98c4fe14429edb024092fd40",
+      "packs": [
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/scene/kettle.png",
+      "bytes": 1194110,
+      "sha256": "781b6d5969648f6b7a34c5274b9544fc54d3cb5a6ae608f7d3eaa8956db206c8",
+      "packs": [
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/scene/keys.png",
+      "bytes": 1521746,
+      "sha256": "dbb94de87a985efdc2369e74c09e7264ab852b6471100b96fa99e1d3085ae0a5",
+      "packs": [
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/scene/kitchen.png",
+      "bytes": 1694790,
+      "sha256": "ff4830b89f04ac7f398ab7e2e3cf0e081692f43cefecb086d2a93dd70482a135",
+      "packs": [
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/scene/manifest.json",
+      "bytes": 20624,
+      "sha256": "a8075101641cc8da607077705942c26318a3dab019c012bf18f4385bcec68077",
+      "packs": [
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/scene/net.png",
+      "bytes": 1639010,
+      "sha256": "8f14166e0e1a4a9a3ba16b560c5f6f96c5d8711edf89226617fcd7bf1249534f",
+      "packs": [
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/scene/paddle.png",
+      "bytes": 1125600,
+      "sha256": "a24099c8485fed5d7c3d890d59e4d1f955ed5631a6300e1a0a709604dd57a55d",
+      "packs": [
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/scene/racket.png",
+      "bytes": 1400607,
+      "sha256": "a3fce7ab1991440018632c579f6485a65ea7ef39ece3fa4240827262404afabc",
+      "packs": [
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/scene/README.md",
+      "bytes": 2123,
+      "sha256": "f59f8270d21eaf80f166edbe9ee93d331e31fdc2e749f74a51055e9c73b0a08c",
+      "packs": [
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/scene/recital.png",
+      "bytes": 1640359,
+      "sha256": "2e6da878189cad0aca47e5bc16e57313e409733ced4d938966aaf96ac88b6944",
+      "packs": [
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/scene/residence.png",
+      "bytes": 1479879,
+      "sha256": "d530f64d985185b6fceff6cadff6b85027a17ef6e0504a5fc7288a26f101cebf",
+      "packs": [
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/scene/table_tennis.png",
+      "bytes": 1534587,
+      "sha256": "1028cba624e72f978d8d80e8b199b28d5f4ef1f12364f0856ef4f6b44cbaf4f4",
+      "packs": [
+        "previews"
+      ]
+    },
+    {
+      "path": "previews/scene/teapot.png",
+      "bytes": 1174857,
+      "sha256": "7b7e05383ab5ed783ec50f0ddfefac84fc1f197a138936a946adc3def3146c16",
+      "packs": [
+        "previews"
+      ]
+    },
+    {
+      "path": "robots/court.glb",
+      "bytes": 1989848,
+      "sha256": "a764219d830038ad654231893a6d3ed3e950bfcc8854301c6df9936a379cc77a",
+      "packs": [
+        "residents"
+      ]
+    },
+    {
+      "path": "robots/flight.glb",
+      "bytes": 962624,
+      "sha256": "0638ba81757d352acda7a504d26896f48092ad0974f20d3784ff8dc16e914dba",
+      "packs": [
+        "residents"
+      ]
+    },
+    {
+      "path": "robots/index.json",
+      "bytes": 4854,
+      "sha256": "168cc56a306b0b3af1befa591dc467817233f4f447347e5631cdcf8925ed339c",
+      "packs": [
+        "residents"
+      ]
+    },
+    {
+      "path": "robots/meadow.glb",
+      "bytes": 1555296,
+      "sha256": "aa4d4e0444bf138342b5740bac704962e1c2c5f5840eb1ddc1525197827e493e",
+      "packs": [
+        "residents"
+      ]
+    },
+    {
+      "path": "robots/sweep.glb",
+      "bytes": 436636,
+      "sha256": "8a5f8ce2cb4c7d8c62ed02129497ffee049a817539c5a72c93241ed7384c737e",
+      "packs": [
+        "residents"
+      ]
+    },
+    {
+      "path": "robots/tea.glb",
+      "bytes": 2161516,
+      "sha256": "66c0ef7f8abe735d111fe9dd1ae9f86b934c73818c4ecbc0f17fb09b0ea3f625",
+      "packs": [
+        "residents"
+      ]
+    },
+    {
+      "path": "scenes/kitchen.glb",
+      "bytes": 71463084,
+      "sha256": "9e1ddc8fc6ba47db2264a8f8b8c506d4db7d55f3a4d83a2731b7f9216911dcb9",
+      "packs": [
+        "scenes",
+        "kitchen"
+      ]
+    },
+    {
+      "path": "scenes/kitchen.usdc",
+      "bytes": 33576464,
+      "sha256": "b71c2f857838e7fc971f926e031c607298564366d827b6f54888292bbab6c419",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "scenes/manifest.json",
+      "bytes": 256085,
+      "sha256": "6fe2420d6a5a802abe7ab3535797b4c43b8fe8eb03b91c179ec70b3cb8cbe423",
+      "packs": [
+        "scenes",
+        "usd",
+        "table_tennis",
+        "kitchen",
+        "recital",
+        "residence"
+      ]
+    },
+    {
+      "path": "scenes/README.md",
+      "bytes": 3720,
+      "sha256": "62bf3d4b26c90fc3e78bc9bbecdeb0c11fe25aeaffd3de0b91b128e53e490f2a",
+      "packs": [
+        "scenes",
+        "usd",
+        "table_tennis",
+        "kitchen",
+        "recital",
+        "residence"
+      ]
+    },
+    {
+      "path": "scenes/recital.glb",
+      "bytes": 38491880,
+      "sha256": "e1e82909c494cebb532334455aade0c1623308cae442f38e063ba8de3c6b468e",
+      "packs": [
+        "scenes",
+        "recital"
+      ]
+    },
+    {
+      "path": "scenes/recital.usdc",
+      "bytes": 18747353,
+      "sha256": "d60f50d1d1ecbe4b621d44c35dcc828d15a5d82fc133387550e1f0655a61847b",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "scenes/residence.glb",
+      "bytes": 321085520,
+      "sha256": "a33077c6593af72908288e564158914b110b669d20d627e7d97f343dac1bc4c3",
+      "packs": [
+        "scenes",
+        "residence"
+      ]
+    },
+    {
+      "path": "scenes/residence.usdc",
+      "bytes": 165576438,
+      "sha256": "5f160e81c9bd35974e2b57ad262076425fb694aa819e654a3e7c5427ebe4f6a8",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "scenes/table_tennis.glb",
+      "bytes": 20658940,
+      "sha256": "877c7aad727b559fb31832655e6e8c1c627ef65d84d8d99797d9f2c7b9162d78",
+      "packs": [
+        "scenes",
+        "table_tennis"
+      ]
+    },
+    {
+      "path": "scenes/table_tennis.usdc",
+      "bytes": 7555432,
+      "sha256": "78b300a654837221aa67d0404db074536af01f282fd716529d599bbef2d401c0",
+      "packs": [
+        "usd"
+      ]
+    },
+    {
+      "path": "trajectories/rally/metrics.csv",
+      "bytes": 1095,
+      "sha256": "6cba937cd35c30b466182376b0fd84f0c621f946be3d867006f225f7bc9af192",
+      "packs": [
+        "rally"
+      ]
+    },
+    {
+      "path": "trajectories/rally/provenance.json",
+      "bytes": 3734,
+      "sha256": "988fe39d3a5133f7961e5b98f21a131dd2e03e02da801f684665a30f714e86a1",
+      "packs": [
+        "rally"
+      ]
+    },
+    {
+      "path": "trajectories/rally/README.md",
+      "bytes": 4888,
+      "sha256": "b2008c17b71c604af637a2ef47f025dee6ce068ea4068b37546dfacfc65cfc0c",
+      "packs": [
+        "rally"
+      ]
+    },
+    {
+      "path": "trajectories/rally/replay.csv",
+      "bytes": 123039,
+      "sha256": "1be909a2ab92976ef0fb5e44e35bf423d9feb03ffdaf3a7d13c86c4131818bf1",
+      "packs": [
+        "rally"
+      ]
+    },
+    {
+      "path": "trajectories/rally/samples.csv",
+      "bytes": 1380,
+      "sha256": "236a939f8ca5956357164764c0f0cf92ba83fc4530fd46f406a8c89f1d96d4de",
+      "packs": [
+        "rally"
+      ]
+    },
+    {
+      "path": "trajectories/rally/shots.csv",
+      "bytes": 853,
+      "sha256": "a16f7650e9c9f2805cc2bbb7e2d5441fdf30e534e60a5064ac548b1cd442174e",
+      "packs": [
+        "rally"
+      ]
+    }
+  ]
+}

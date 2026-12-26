@@ -1,0 +1,14 @@
+# Generated files from the quick starts
+/build/
+/assets/
+/tea.glb
+/kitchen.glb
+/match.glb
+/edited.bin
+/sweep.csv
+*.py[cod]
+__pycache__/
+.venv/
+.pytest_cache/
+.vs/
+.DS_Store

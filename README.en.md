@@ -8,6 +8,8 @@
 <p align="center"><strong>A Living World for Humans and Robots.</strong></p>
 <p align="center"><a href="README.md" lang="zh-CN">简体中文</a> · <strong>English</strong></p>
 
+<p align="center"><a href="https://huggingface.co/datasets/umiskky/RobotLife-Assets">3D assets</a> · <a href="#quick-start">Run the examples</a> · <a href="NOTICE">Credits and licenses</a></p>
+
 <p align="center">
   <a href="docs/media/residence.mp4"><img src="https://github.com/user-attachments/assets/1641b128-d9b2-4e92-aca4-876dbbdac9ad" width="23%" height="68" alt="Trailer"></a>
   <a href="#tour"><img src="https://github.com/user-attachments/assets/86ead5c5-2acc-4ecd-a8d0-4f7dbe4b8d28" width="23%" height="68" alt="House tour"></a>
@@ -107,11 +109,46 @@ We moved the same cup of coffee **6.4 cm** sideways in the simulation. A slow mo
 
 We want people to demonstrate steady wrist movements with motion capture and force-feedback gloves. Researchers could then restore the moment the cup was lifted, swap control policies and compare completion times and spillage.
 
+<a id="quick-start"></a>
+
 ## 🚀 Getting Started
 
-Download and extract this repository. Open `docs/index.html` in a browser for the showcase, or `docs/house/index.html` for the [house tour](#tour). Select a room number, use the arrow keys to change views and click an image to enlarge it.
+### Bring Amu into the kitchen
 
-The showcase, tour and [motion previews](docs/media/preview/) work offline. Live control requires a running UE5 instance.
+From the repository root, run the following commands with Python 3.10 or later. They use the standard library and download about 106 MiB. Import `kitchen.glb` into Blender, switch to the scene camera and play the timeline to see Amu reach for the kettle.
+
+```bash
+python tools/download_assets.py --pack kitchen --pack residents --out assets
+python examples/residents/stage.py --assets assets --role tea --output kitchen.glb
+```
+
+Run `python tools/download_assets.py --list` to see download sizes. Each file is checked against its SHA-256 digest. The downloader leaves local edits intact. `--pack all` fetches the development data and skips the Windows game.
+
+| First experiment | Start here |
+| --- | --- |
+| Inspect the playing surface and world coordinates | [Read a GLB and its cameras](examples/load_scene/) |
+| Swap the kettle or import an OpenUSD room | [Convert, check and render scenes](tools/scene/) |
+| Change a motion or put an obstacle in the sweeper's path | [Motion editing, staging and cleaning](examples/residents/) |
+| Change the paddle angle to clear the net | [Simulate a return in C++17](examples/simulate_ball/) |
+| Check six returns against recorded simulation samples | [Replay a rally](examples/replay_rally/) |
+
+### Build the simulations
+
+Use CMake 3.16 or later and a C++17 compiler. These examples and tests work offline.
+
+```bash
+cmake -S . -B build
+cmake --build build --config Release
+cd build
+ctest -C Release --output-on-failure
+cd ..
+```
+
+With Visual Studio on Windows, run `.\build\Release\simulate_ball.exe --stroke normal --spin-rps 12 --angle 12`. Change the final `12` to `10` and compare net clearance. Single-configuration generators put executables directly in `build/`.
+
+### Browse the showcase
+
+Open `docs/index.html` in a browser or `docs/house/index.html` for the [house tour](#tour). Select a room number, use the arrow keys to change views and click an image to enlarge it. The showcase, tour and [motion previews](docs/media/preview/) work offline.
 
 **Films** · [Four seasons in 20 seconds](docs/media/seasons-day.mp4) · [A Little Closer trailer](docs/media/residence.mp4) · [Interactions](docs/media/simulation.mp4)
 
@@ -130,7 +167,9 @@ The showcase, tour and [motion previews](docs/media/preview/) work offline. Live
 
 Three skills capture our workflows for [development and verification](.agents/skills/robotlife-dev/SKILL.md), [realistic scenes](.agents/skills/afterlight/SKILL.md) and [digital characters](.agents/skills/humanoit-character/SKILL.md). We plan to release creation tools, asset specifications and simulation interfaces in stages.
 
-<p><a href="https://huggingface.co/datasets/umiskky/RobotLife-Assets">Hugging Face · MirrorLife 3D Assets</a> · In preparation</p>
+[MirrorLife 3D Assets on Hugging Face](https://huggingface.co/datasets/umiskky/RobotLife-Assets) includes four static scenes, 25 props, 88 materials, five original robot models and six motion clips. The architectural model covers the building and garden. The real-time game has additional detail. This source release covers standalone simulation, motion and scene tools. The complete UE project remains separate.
+
+Original code uses [Apache-2.0](LICENSE). Retain applicable copyright notices and [NOTICE](NOTICE) on redistribution. Original developer assets and example CSV data use [CC BY 4.0](https://huggingface.co/datasets/umiskky/RobotLife-Assets/blob/main/LICENSE.md). Commercial use is allowed. Credit **MirrorLife · Mosi-AI**, link the license and note changes. Third-party material, showcase media, branding and the Windows game retain separate terms.
 
 **A home is the starting point.** Together, we hope to build schools, hospitals and factories, then connect them into neighbourhoods and cities.
 
