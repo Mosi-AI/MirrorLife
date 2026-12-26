@@ -19,6 +19,8 @@ __pycache__/
 
 # Local Unreal downloads, generated projects and build results
 /Unreal/Binaries/
+/Unreal/Build/Windows/FileOpenOrder/CookerOpenOrder.log
+/Unreal/Build/Windows/FileOpenOrder/EditorOpenOrder.log
 /Unreal/Content/
 /Unreal/DerivedDataCache/
 /Unreal/Intermediate/
