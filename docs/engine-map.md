@@ -16,6 +16,22 @@
 
 `tools/unreal-assets.json` 记录包名、文件路径、大小与 SHA-256。上述数据路径相对 `Unreal/Content/`。季节参数 `0–3` 对应春夏秋冬，`QHour` 用十进制小时。开发版栖雪由 `QilanPianist.cpp` 加载，造型与电影不同。
 
+## 在同一机位比较灯光
+
+用同一台电脑和同一画质观察厨房。先让窗外的树影落在台面上，再看入夜后铜壶的高光来自哪盏灯。以下命令在 Windows PowerShell 里启动已编译的编辑器工程。每次关掉游戏窗口再执行下一条。
+
+```powershell
+$editor = "$env:UE_ROOT\Engine\Binaries\Win64\UnrealEditor.exe"
+$homeProject = "$PWD\Unreal\Qilan.uproject"
+& $editor $homeProject -game -QView=Island -QSeason=1 -QHour=10 -QLines=32767
+& $editor $homeProject -game -QView=Island -QSeason=1 -QHour=21 -QLines=32767
+& $editor $homeProject -game -QView=Island -QSeason=1 -QHour=21 -QLines=32765
+```
+
+最后两次只改厨房回路。观察水槽边缘和中岛的投影，隔壁客厅仍有灯光。`QLines` 的低两位分别控制客厅与厨房。天光随太阳高度和天气变化，表面材质不再额外叠加一层统一的提亮色。
+
+替换中岛模型时，用 `-QNoIslandBacking` 关闭原水槽在软件 Lumen 下的五块间接光遮挡板。它们不参与碰撞。若修改了水槽开口，还要同步检查 `Valve_Island.tap` 和 `QilanLight.cpp` 中的 `BackIslandBasin`。
+
 ## 让助手移动一把餐叉
 
 把 [AGENTS.md](../AGENTS.md) 中的任务交给助手，或直接复现。先在已安装的工程中定位天台长桌的三把同名餐叉。

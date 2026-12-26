@@ -12,6 +12,9 @@
 #include "QilanDesk.h"
 #include "QilanGT.h"
 #include "QilanBasin.h"
+#include "QilanPlumbing.h"
+#include "Engine/World.h"
+#include "SceneInterface.h"
 #include "QilanRain.h"
 #include "QilanFabrics.h"
 #if WITH_EDITOR
@@ -31,6 +34,8 @@
 #include "Components/SpotLightComponent.h"
 #include "Dom/JsonObject.h"
 #include "Engine/Scene.h"
+#include "Engine/StaticMesh.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/TextureLightProfile.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "QilanAerial.inl"
@@ -40,6 +45,109 @@
 
 namespace QLight
 {
+static bool SoftwareOcclusion(const UWorld* World)
+{
+#if RHI_RAYTRACING
+    // The active scene can fall back even with HWRT enabled in the project.
+    // Match the renderer's distance-field registration for this platform.
+    static const IConsoleVariable* Hardware=IConsoleManager::Get().FindConsoleVariable(TEXT("r.Lumen.HardwareRayTracing"));
+    if(World && World->Scene && Hardware && Hardware->GetInt()!=0)
+    {
+        const EShaderPlatform Platform=World->Scene->GetShaderPlatform();
+        return !(IsRayTracingEnabled(Platform) && CanUseInlineRayTracing(Platform));
+    }
+#endif
+    return true;
+}
+
+// The thin stainless steel liner is below the mesh distance field resolution.
+// Back its four walls and bed inside the island. Only indirect rays see this
+// shell. The visible bowl, drain, tap, water and physics all retain their mesh.
+static void BackIslandBasin(AActor* House,const FQilanPlumbing* Plumbing)
+{
+    if(!House || !Plumbing || !SoftwareOcclusion(House->GetWorld()) ||
+       FParse::Param(FCommandLine::Get(),TEXT("QNoIslandBacking")))return;
+    UStaticMeshComponent* Host=nullptr;
+    for(UActorComponent* Member:House->GetComponents())
+    {
+        if(!Member)continue;
+        if(Member->GetFName()==TEXT("Q_IslandBacking_0"))return;
+        if(Member->GetFName()==TEXT("Q_IslandKitchen_CastCore"))
+            Host=Cast<UStaticMeshComponent>(Member);
+    }
+    if(!Host || !Host->IsRegistered() || Host->IsA<UInstancedStaticMeshComponent>() ||
+       Host->GetMobility()!=EComponentMobility::Static || !Host->GetStaticMesh() ||
+       Host->GetStaticMesh()->GetPathName()!=TEXT("/Game/Qilan/Meshes/SM_IslandKitchen_CastCore.SM_IslandKitchen_CastCore") ||
+       !Host->GetRelativeTransform().Equals(FTransform::Identity,1.e-5) ||
+       !Host->GetComponentTransform().Equals(FTransform::Identity,1.e-5))
+    {
+        return;
+    }
+    const int32 Slot=Host->GetMaterialIndex(TEXT("Spoon"));
+    UMaterialInterface* Steel=Slot==INDEX_NONE?nullptr:Host->GetMaterial(Slot);
+    UStaticMesh* Block=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube"));
+    if(!Steel || !Block || !Block->GetBounds().Origin.IsNearlyZero(.01) ||
+       !Block->GetBounds().BoxExtent.Equals(FVector(50.,50.,50.),.01))
+    {
+        return;
+    }
+
+    // world.json Valve_Island.tap dimensions in cm. The actual rim is 94.644 cm.
+    // Keep every panel behind its wall, below the rim, above the drawer,
+    // within the closed cabinet, and out of the aperture and water domain.
+    constexpr double CX=2962.6,CY=1060.8,HalfX=20.05,HalfY=28.75,ZBed=75.8;
+    // A replacement world can reuse this mesh name. Check both sides of the
+    // actual opening in the live water model before adding the hidden shell.
+    constexpr double Rim=94.644,Tolerance=.1;
+    const FVector Centre(CX,CY,(ZBed+Rim)*.5);
+    for(const FVector& Edge : {FVector(HalfX,0.,0.),FVector(-HalfX,0.,0.),
+                               FVector(0.,HalfY,0.),FVector(0.,-HalfY,0.)})
+    {
+        const FVector Margin=Edge.GetSafeNormal()*Tolerance;
+        if(!Plumbing->Captures(Centre+Edge-Margin) || Plumbing->Captures(Centre+Edge+Margin))return;
+    }
+    if(!Plumbing->Captures(FVector(CX,CY,Rim)) || Plumbing->Captures(FVector(CX,CY,Rim+.5)) ||
+       !Plumbing->Captures(FVector(CX,CY,ZBed)) || Plumbing->Captures(FVector(CX,CY,ZBed-1.5)))return;
+
+    constexpr double Gap=1.5,Thick=6.0,Lo=ZBed-1.6,Hi=91.8;
+    constexpr double X=HalfX+Gap,Y=HalfY+Gap,Cz=(Lo+Hi)*.5;
+    struct FPiece { FVector C; FVector Size; };
+    const FPiece Shell[]={
+        {{CX-X-Thick*.5,CY,Cz},{Thick,2.*(Y+Thick),Hi-Lo}},
+        {{CX+X+Thick*.5,CY,Cz},{Thick,2.*(Y+Thick),Hi-Lo}},
+        {{CX,CY-Y-Thick*.5,Cz},{2.*X,Thick,Hi-Lo}},
+        {{CX,CY+Y+Thick*.5,Cz},{2.*X,Thick,Hi-Lo}},
+        {{CX,CY,Lo-Thick*.5},{2.*(X+Thick),2.*(Y+Thick),Thick}}
+    };
+    int32 Sequence=0;
+    for(const FPiece& Piece:Shell)
+    {
+        const FName Label(*FString::Printf(TEXT("Q_IslandBacking_%d"),Sequence++));
+        UStaticMeshComponent* Part=NewObject<UStaticMeshComponent>(House,Label,RF_Transient);
+        House->AddInstanceComponent(Part);
+        Part->SetupAttachment(Host);
+        Part->SetMobility(EComponentMobility::Static);
+        Part->SetStaticMesh(Block);
+        Part->SetMaterial(0,Steel);
+        Part->SetRelativeTransform(FTransform(FQuat::Identity,Piece.C,Piece.Size*.01));
+        Part->SetCanEverAffectNavigation(false);
+        Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Part->SetGenerateOverlapEvents(false);
+        Part->SetVisibleInRayTracing(false);
+        Part->SetHiddenInGame(true);
+        // StaticMeshSceneProxy::HasDistanceFieldRepresentation requires
+        // dynamic shadow capability. Hidden geometry casts no direct shadow
+        // because CastHiddenShadow stays false.
+        Part->SetCastShadow(true);
+        Part->SetCastHiddenShadow(false);
+        Part->SetAffectDistanceFieldLighting(true);
+        Part->SetAffectDynamicIndirectLighting(true);
+        Part->SetAffectIndirectLightingWhileHidden(true);
+        Part->RegisterComponent();
+    }
+    UE_LOG(LogTemp,Display,TEXT("ML_BASIN registered %d software Lumen panels"),Sequence);
+}
+
     // Smoothly change exposure, lamp response and the two atmosphere lights on either
     // side of the horizon. No hard boundary when the clock wraps at midnight.
     static float Ease(float X,float A,float B)
@@ -334,9 +442,8 @@ void AQilanPawn::BuildLight(const TSharedPtr<FJsonObject>& Data)
         L->ContactShadowLength=Botanical?4.2f:2.9f;
         L->ContactShadowCastingIntensity=Botanical?.65f:.48f;
     }
-    // Contact rays are a separate near-field A/B. Keep the clustered path
-    // unless requested. The two unshadowed cabinet strips are never promoted.
-    if(HoodLED && FParse::Param(FCommandLine::Get(),TEXT("QTaskContact")))
+    // Resolve the small gap between the kettle and its trivet at the hob.
+    if(HoodLED)
     {
         L->ContactShadowLengthInWS=true;
         L->ContactShadowLength=1.24f;
@@ -349,7 +456,20 @@ void AQilanPawn::BuildLight(const TSharedPtr<FJsonObject>& Data)
     const float Kelvin=Screen==2?5930.f:Screen==3?5480.f:
         float(Data->GetNumberField(TEXT("temp")))+(CounterLED?(HoodLED?412.f:237.f):0.f);
     L->SetTemperature(Kelvin);
-    L->SetCastShadows(bUnderCabinet || FixtureRole==TEXT("lift"));
+    // Keep each pendant local to its counter or table. The visible paper
+    // shade is wider than the bulb that casts the contact shadow underneath.
+    const bool bIsland=Zone==TEXT("Kitchen");
+    const bool bPendant=!Panel && !Spot && FixtureRole==TEXT("paper") &&
+        Optic==TEXT("Washi") && (bIsland || Zone==TEXT("Dining")) && Data->HasField(TEXT("handLamp"));
+    if(bPendant)
+    {
+        auto* Bulb=CastChecked<UPointLightComponent>(L);
+        Bulb->bAllowMegaLights=false;
+        Bulb->SetSourceRadius(bIsland?6.f:12.f);
+        Bulb->SetSoftSourceRadius(bIsland?10.f:17.f);
+        Bulb->SetAttenuationRadius(bIsland?182.f:238.f);
+    }
+    L->SetCastShadows(bPendant || bUnderCabinet || FixtureRole==TEXT("lift"));
     // The broad diffuse fill has no corresponding emitter in a mirror.
     const bool Fill=FixtureRole==TEXT("fill") || (!Panel && !Spot && Size>=.24f && FixtureRole==TEXT("ambient"));
     const bool Strip=FixtureRole==TEXT("inspect") || FixtureRole==TEXT("garage");
@@ -358,7 +478,7 @@ void AQilanPawn::BuildLight(const TSharedPtr<FJsonObject>& Data)
     const bool Covered=FixtureRole==TEXT("ribPaper") || FixtureRole==TEXT("opalTable")
         || FixtureRole==TEXT("deskCone") || FixtureRole==TEXT("linenLamp")
         || FixtureRole==TEXT("paper") || FixtureRole==TEXT("fabric");
-    if(Covered)
+    if(Covered && !bPendant)
     {
         if(UPointLightComponent* Bulb=Cast<UPointLightComponent>(L))
             Bulb->SetSoftSourceRadius(FMath::Max(Size*100.f,FixtureRole==TEXT("paper") ? 19.f : 13.f));
@@ -420,15 +540,15 @@ void AQilanPawn::BuildLight(const TSharedPtr<FJsonObject>& Data)
         Night=FMath::Clamp(float(Dark),.04f,4.f);
     // Allocation favours nearby modelling lights. A broad luminous shade
     // must not steal the shadow map from the small spot grazing the wall.
-    const bool ShadowEligible=!Fill && !Covered && (bUnderCabinet || LocalOptic || DeskSource || Botanical || Power>81.f || (Spot && Radius>1.8f)
-        || (Panel && !bRailStrip && Radius>2.12f && !Reveal) || FixtureRole==TEXT("lift"));
+    const bool ShadowEligible=bPendant || (!Fill && !Covered && (bUnderCabinet || LocalOptic || DeskSource || Botanical || Power>81.f || (Spot && Radius>1.8f)
+        || (Panel && !bRailStrip && Radius>2.12f && !Reveal) || FixtureRole==TEXT("lift")));
     const float Importance=FixtureRole==TEXT("lift")?2.8f:Botanical?2.06f:Optic.Len()>0?1.54f:Panel?1.28f:1.f;
     const bool Broad=Fill || (!Panel && !Spot && Size>.248f && FixtureRole.IsEmpty());
     // Fixed stage colour temperature. Local scene presets still control the cue.
     const float Warmth=Outdoors || Strip || Zone==TEXT("Plant") || Zone==TEXT("Lift") || Zone==TEXT("Music") ? 0.f :
         Zone==TEXT("Kitchen") || Zone==TEXT("Bath") || Zone==TEXT("Studio") ? 128.f :
         Zone==TEXT("Suite") || Zone==TEXT("Guest") || Zone==TEXT("Landing") ? 201.f : 163.f;
-    float Installed=Power;
+    float Installed=bPendant?Power*.955f:Power;
     if(Screen==2)Installed=816.f;
     else if(Screen==3)Installed=318.f;
     else if(Zone==TEXT("Cinema"))Installed*=1.61f;
@@ -589,6 +709,7 @@ void AQilanPawn::BuildLight(const TSharedPtr<FJsonObject>& Data)
 
 void AQilanPawn::BuildWeather()
 {
+    QLight::BackIslandBasin(Site.Get(),Plumbing.Get());
     using namespace QLight;
     // This property has hundreds of photometric emitters in closed rooms.
     // Preserve their cast flags when seen through the garden facade. Request
@@ -1040,7 +1161,9 @@ void AQilanPawn::Clock(float Dt,bool Force)
         for(const FDisplayMaterial& M:Skins)
         {
             if(!M.Item.IsValid())continue;
-            if(M.Transfer)M.Item->SetVectorParameterValue(TEXT("SkyFlux"),Irradiance);
+            // Lumen already solves diffuse skylight through the windows. A second
+            // sky term in the room materials also lit sealed and shaded surfaces.
+            if(M.Transfer)M.Item->SetVectorParameterValue(TEXT("SkyFlux"),FLinearColor::Transparent);
             if(M.Name.StartsWith(TEXT("Hinoki")))
             {
                 // Only these boards are atlas receivers. Respect a diagnostic
@@ -1068,7 +1191,10 @@ void AQilanPawn::Clock(float Dt,bool Force)
         const float Densities[]={.018f,.013f,.015f,.021f};
         SunLux=Lux;
         LunarLux=Stars*2.94f*(1.f-.651f*Cloud);
-        SkyLevel=.167f+1.109f*(1.f-.261f*LightRatio)*Ease(Elevation,-.035f,.246f);
+        // The captured sky follows sun altitude and cloud cover down to zero.
+        // Distance fields leak more sky through thin walls than hardware rays.
+        const float SkyGain=QLight::SoftwareOcclusion(GetWorld())?.265f:1.19f;
+        SkyLevel=SkyGain*1.109f*(1.f-.261f*LightRatio)*Ease(Elevation,-.035f,.246f);
         SkyLevel*=1.f-.149f*Cloud;
         AirDensity=(Season==3?.053f:.031f)*Cloud+Densities[Season]+.011f*Morning+(Hour<11?.009f:0.f)*Morning
             +.033f*WeatherOptics.Mist;
@@ -1474,8 +1600,7 @@ void AQilanPawn::UpdateExposure(float Dt,bool Reset)
     // Software Lumen resolves less occlusion at the deep window reveals.
     // Meter the additional daylight only in above-ground rooms, easing out
     // through open doors. Never alter the independent basement or lift meter.
-    static const IConsoleVariable* HWLighting=IConsoleManager::Get().FindConsoleVariable(TEXT("r.Lumen.HardwareRayTracing"));
-    const bool SoftwareSky=!IsRayTracingEnabled() || !HWLighting || HWLighting->GetInt()==0;
+    const bool SoftwareSky=QLight::SoftwareOcclusion(GetWorld());
     if(SoftwareSky && bBounce && !InCab && (DayWeight>0.f || PorchDay>0.f))
     {
         // The recessed entrance is shaded even on the outside of the

@@ -85,7 +85,9 @@ struct FHaze
         const FVector Forward=Viewer.GetActorForwardVector();
         if(Radius>=590. || FVector::DotProduct(ToVessel,Forward)<-38.){Clear();return;}
         Wait+=Dt;
-        const bool Infused56=K==101 || K==102;
+        // The island cup is the third tea slot. All three cups share the
+        // same fine, short-lived plume. Pan steam has a separate profile.
+        const bool Infused56=K>=101 && K<=103;
         const double Frequency=Infused56?(Radius<248.?48.:22.):
             K==0?(Radius<248.?45.:20.):(Radius<248.?27.:14.);
         if(Wait<1./Frequency)return;
@@ -133,7 +135,11 @@ struct FHaze
             const float Alpha=!Shown?0.f:K==0?float(QCondense::Alpha(P)):
                 FMath::Min(.943f,(Infused56?float((.53+.090*P.Seed)*(1.-.82*QBoil::Smooth((Age56-.34)/.56))):2.09f)*
                     FMath::Sqrt(float(P.Opacity)));
-            const FLinearColor Data(float(P.Seed),float(QBoil::Bound(P.Age/P.Life,0.,1.)),Alpha,1.f);
+            // A steam parcel very close to the lens can fill the whole frame.
+            // Fade only its rendered coverage. Leave the vapour simulation intact.
+            const float Coverage=Infused56 && Shown?
+                float(QBoil::Smooth((FVector::DotProduct(Center-Viewer.GetActorLocation(),Forward)-18.)/68.)):1.f;
+            const FLinearColor Data(float(P.Seed),float(QBoil::Bound(P.Age/P.Life,0.,1.)),Alpha*Coverage,1.f);
             for(int J=0;J<4;++J){Color.Add(Data);N.Add(-Forward);T.Add(FProcMeshTangent(Right,false));}
             if(Create)
             {
