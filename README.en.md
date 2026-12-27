@@ -8,7 +8,7 @@
 <p align="center"><strong>A home for people and robots</strong></p>
 
 <p align="center">
-  <a href="https://www.cvlab.site/mirrorlife/"><img width="78" height="32" src="docs/media/nav/home-visit-en.svg?v=93c5692" alt="Play online"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/README.en.md" title="Windows x64 · 6.87 GB · Download and controls"><img width="78" height="32" src="docs/media/nav/home-windows-en.svg?v=93c5692" alt="Windows"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets"><img width="78" height="32" src="docs/media/nav/home-build-en.svg?v=93c5692" alt="3D assets"></a>
+  <a href="https://www.cvlab.site/mirrorlife/"><img width="78" height="32" src="docs/media/nav/home-visit-en.svg?v=93c5692" alt="Play online"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/playtest/MirrorLife-v0.2.1-Windows-x64.zip?download=true" title="Windows x64 · 8.05 GB · Download ZIP"><img width="78" height="32" src="docs/media/nav/home-windows-en.svg?v=93c5692" alt="Windows"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets"><img width="78" height="32" src="docs/media/nav/home-build-en.svg?v=93c5692" alt="3D assets"></a>
 </p>
 
 [![Qixue and the robots gather for a family portrait. Click to play the full film with English and Chinese subtitles.](docs/media/site/family.webp)](https://mosi-ai.github.io/MirrorLife/)
@@ -19,13 +19,28 @@ MirrorLife is a 3D home you can explore. Niangao comes running across the lawn. 
 
 ### Come in for tea
 
-Join the queue for a ten-minute visit in your browser. To play offline, download the 6.87 GB Windows 0.2.0 Beta ZIP. Allow 16 GB of free space on a 64-bit Windows PC with DirectX 12 and Shader Model 6.
+Join the queue for a ten-minute visit in your browser. To play offline, [download Windows 0.2.1 Beta](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/playtest/MirrorLife-v0.2.1-Windows-x64.zip?download=true) (8.05 GB). Allow 20 GB of free space on a 64-bit Windows PC with DirectX 12 and Shader Model 6.
 
-Extract the ZIP into a new folder and open `MirrorLife.exe`. If the main menu is in Chinese, press `L` to switch to English. Select **Explore the villa** and press `Enter`. Press `Shift + 3` to visit the kitchen. Stay by the stove and press `N` when you see “Tea is ready”. Hold `]` to watch the sun set. Press `L` to resume the day cycle. Qixue’s in-game appearance differs from the film.
+Extract the ZIP into a new folder and open `MirrorLife.exe`. If the main menu is in Chinese, press `L` to switch to English. Select **Explore the villa** and press `Enter`. Press `Shift + 3` to visit the kitchen. Stay by the stove and press `N` when you see “Tea is ready”. Hold `]` to watch the sun set. Press `L` to resume the day cycle.
+
+Press `Shift + 2` to visit Qixue at the piano. Her face, three layers of hair, glasses and outfit come from the film’s R23 piano scenes. Press `Enter` to play, then press it again to let her continue.
+
+[Controls](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/README.en.md) · [Screenshots](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/tree/main/playtest/v0.2.1) · [Terms](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/v0.2.1/TERMS.txt) · [SHA-256](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/v0.2.1/SHA256SUMS)
+
+<details>
+<summary>Verify the Windows ZIP</summary>
+
+`MirrorLife-v0.2.1-Windows-x64.zip` · 8,046,425,656 bytes
+
+SHA-256 `a644dd3246c80c84e4e8a74068a0a4da4b387067a5118b54ee0cc62771a2b42d`
+
+</details>
 
 ### Open the whole home
 
-The [UE 5.9 project](Unreal/README.en.md) includes C++ for the home, robots and interactions. Clone this repository and run `python tools/unreal.py` to install 6.26 GB of matching assets. Build `QilanEditor` and open `Unreal/Qilan.uproject`. The `Entry` map opens empty. Press **Play** to load the villa.
+The [UE 5.9 project](Unreal/README.en.md) includes C++ for the home, robots and interactions. Clone this repository and run `python tools/unreal.py` to install the six matching asset packs (7.03 GB). Build `QilanEditor` and open `Unreal/Qilan.uproject`. The `Entry` map opens empty. Press **Play** to load the villa.
+
+To work on Qixue alone, [download her UE 5.9 character pack](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/unreal/v0.2.1/qixue-r23.zip?download=true). The [character guide](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/characters/Qixue.md) covers the 26 components, animation and terms for each source.
 
 For a first change, move a rooftop fork one centimeter and check that its collision moves with it. The [engine map](docs/engine-map.md) includes a task you can hand to a coding assistant.
 

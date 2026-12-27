@@ -75,6 +75,8 @@ We plan to describe assets, spatial relationships and physical properties in Ope
 
 <p align="center"><a href="https://mosi-ai.github.io/MirrorLife/media/site/rally.mp4"><img src="media/preview/rally-motion.webp" alt="The robot rally" width="49%"></a> <a href="https://mosi-ai.github.io/MirrorLife/media/piano-motion.webp"><img src="media/preview/piano-motion.webp" alt="The music room" width="49%"></a></p>
 
+Press `Shift + 2` to join Qixue at the piano. [See the R23 character and performance data](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/characters/Qixue.md).
+
 ## Roadmap
 
 | Stage | Scope |

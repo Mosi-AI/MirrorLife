@@ -75,6 +75,8 @@
 
 <p align="center"><a href="https://mosi-ai.github.io/MirrorLife/media/site/rally.mp4"><img src="media/preview/rally-motion.webp" alt="机器人对打" width="49%"></a> <a href="https://mosi-ai.github.io/MirrorLife/media/piano-motion.webp"><img src="media/preview/piano-motion.webp" alt="琴房演奏" width="49%"></a></p>
 
+试玩时按 `Shift + 2` 到琴房，和栖雪换手弹一段。[查看 R23 角色与演奏数据](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/characters/Qixue.md)。
+
 ## 发展路线 <sub>Roadmap</sub>
 
 | 阶段 | 进展与目标 |

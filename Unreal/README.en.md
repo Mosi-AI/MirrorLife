@@ -2,11 +2,30 @@
 
 [简体中文](README.md) · [Engine map in Chinese](../docs/engine-map.md)
 
-**v0.2.0 · Windows x64 · Unreal Engine 5.9.0**. GitHub hosts the project, configuration and C++ source. The downloader retrieves the matching assets from Hugging Face. Install UE 5.9.0, a compatible Visual Studio C++ game development toolchain and Windows SDK, and Python 3.10+. Qixue’s appearance in this build differs from the film.
+**v0.2.1 · Windows x64 · Unreal Engine 5.9.0**. GitHub hosts the project, configuration and C++ source. The downloader retrieves the matching assets from Hugging Face. Install UE 5.9.0, a compatible Visual Studio C++ game development toolchain and Windows SDK, and Python 3.10+. The piano scene uses Qixue’s original R23 character from the film.
 
 ## 1. Install assets and check the project
 
-If this is your first visit, install Git and open PowerShell in a folder where you want to keep the project. Skip this block if you are already at the repository root.
+### Upgrade an existing UE project
+
+Use this option only for a **complete, unmodified v0.2.0 installation**. If any files are missing or edited, keep your work and clone into a new folder.
+
+Close Unreal Editor. With the v0.2.1 source in your working tree, preview the changes from the repository root.
+
+```powershell
+python tools/upgrade_unreal.py --dry-run
+```
+
+Review the list. If it matches what you expect, run the upgrade and verify the assets.
+
+```powershell
+python tools/upgrade_unreal.py
+python tools/unreal.py --verify
+```
+
+### Install in a new folder
+
+If this is your first visit, install Git and open PowerShell in a folder where you want to keep the project. For an existing installation, see the upgrade instructions above.
 
 ```powershell
 git clone https://github.com/Mosi-AI/MirrorLife.git
@@ -24,9 +43,15 @@ python tools/unreal.py --verify
 .\tools\BuildWindows.ps1 -ProjectDir .\Unreal
 ```
 
-The full home needs all five packs, **6.26 GB** to download and **6.77 GB** installed. Reserve extra space for the largest ZIP (3.38 GB), the build and shader caches. Repeat the install command to resume. To use local ZIPs, run `python tools/unreal.py --archives ./packs`. The installer skips verified files and stops if it finds local changes.
+The full home needs six packs with 8,362 files, **7.03 GB** to download and **7.70 GB** installed. Reserve extra space for the largest ZIP (3.38 GB), the build and shader caches. Repeat the install command to resume. To use local ZIPs, run `python tools/unreal.py --archives ./packs`. The installer skips verified files and stops if it finds local changes.
 
 `--verify` checks all indexed files offline. The PowerShell preflight checks map settings, modules and required asset paths. Compilation comes next.
+
+### Qixue at the piano
+
+The six packs include [`qixue-r23.zip`](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/unreal/v0.2.1/qixue-r23.zip?download=true). To inspect the character separately, run `python tools/unreal.py --pack qixue-r23` and `python tools/unreal.py --pack qixue-r23 --verify`. Install all six packs to play the villa.
+
+The pack contains 142 UE assets and the performance track `Content/QilanData/QixueR23.bin`. Keep the `Content/Midnight` and `Content/Qixue` folders intact. UE supplies Hair Strands, RigLogic, ACL, Control Rig and MetaHuman Character content. See the [character guide](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/characters/Qixue.md) and `ThirdParty/qixue-r23/NOTICE.md` for credits and terms. If you reimport a component, select the source file manually.
 
 ## 2. Build and explore
 
@@ -36,7 +61,7 @@ if ($LASTEXITCODE) { throw "QilanEditor build failed" }
 & "$env:UE_ROOT\Engine\Binaries\Win64\UnrealEditor.exe" "$PWD\Unreal\Qilan.uproject"
 ```
 
-The editor opens an empty **Entry** map. Keep `/Engine/Maps/Entry` open and press **Play** to assemble the home at runtime. Focus the viewport and press `Shift + 3` to visit the kitchen. In Play, use `End` to leave an activity and `Esc` to stop. Look for `QILAN_SITE` with `missing=0` and then `QILAN_READY` in the Output Log.
+The editor opens an empty **Entry** map. Keep `/Engine/Maps/Entry` open and press **Play** to assemble the home at runtime. Focus the viewport. Press `Shift + 2` for the piano or `Shift + 3` for the kitchen. At the piano, press `Enter` to take over and again to return control to Qixue. In Play, use `End` to leave an activity and `Esc` to stop. Look for `QILAN_SITE` with `missing=0` and then `QILAN_READY` in the Output Log.
 
 For the game menu, close the editor and run the command below. Press `L` for English and `Enter` to start.
 

@@ -2,11 +2,30 @@
 
 [English](README.en.md) · [工程地图](../docs/engine-map.md)
 
-**v0.2.0 · Windows x64 · Unreal Engine 5.9.0**。从 GitHub 获取工程、配置和 C++ 源码，下载器从 Hugging Face 拉取配套资产。请自行安装 UE 5.9.0、匹配的 Visual Studio C++ 游戏开发工具链与 Windows SDK，以及 Python 3.10+。开发版栖雪的造型与影片不同。
+**v0.2.1 · Windows x64 · Unreal Engine 5.9.0**。从 GitHub 获取工程、配置和 C++ 源码，下载器从 Hugging Face 拉取配套资产。请自行安装 UE 5.9.0、匹配的 Visual Studio C++ 游戏开发工具链与 Windows SDK，以及 Python 3.10+。琴房使用《再挤一挤》R23 的原版栖雪。
 
 ## 1. 获取资产并预检
 
-首次使用时，安装 Git，在准备存放工程的目录打开 PowerShell。已有仓库可直接进入根目录。
+### 升级已有的 UE 工程
+
+仅适用于**完整安装且未修改的 v0.2.0 工程**。如果文件有缺失或改动，请保留原工程，另选目录克隆。
+
+关闭虚幻编辑器。将工作区源码更新到 v0.2.1 后，在仓库根目录预览即将变更的文件。
+
+```powershell
+python tools/upgrade_unreal.py --dry-run
+```
+
+核对清单，确认无误后再升级并检查资产。
+
+```powershell
+python tools/upgrade_unreal.py
+python tools/unreal.py --verify
+```
+
+### 在新目录安装
+
+首次使用时，安装 Git，在准备存放工程的目录打开 PowerShell。已有工程请先阅读上面的升级说明。
 
 ```powershell
 git clone https://github.com/Mosi-AI/MirrorLife.git
@@ -24,9 +43,15 @@ python tools/unreal.py --verify
 .\tools\BuildWindows.ps1 -ProjectDir .\Unreal
 ```
 
-完整住宅需要五个包，下载 **6.26 GB**，解压 **6.77 GB**。另给最大单个 ZIP（3.38 GB）、编译和着色器缓存留空间。下载中断可重跑。已有 ZIP 时可用 `python tools/unreal.py --archives ./packs` 离线安装。工具跳过已核验文件，发现改动会停下，原有工作可保留。
+完整住宅需要六个包，共 8,362 个文件，下载 **7.03 GB**，解压 **7.70 GB**。另给最大单个 ZIP（3.38 GB）、编译和着色器缓存留空间。下载中断可重跑。已有 ZIP 时可用 `python tools/unreal.py --archives ./packs` 离线安装。工具跳过已核验文件，发现改动会停下，原有工作可保留。
 
 `--verify` 离线核对清单中的所有文件。PowerShell 预检核对工程设置、入口地图与关键资源路径。此时还没有编译。
+
+### 栖雪的钢琴演奏
+
+六个包已包含 [`qixue-r23.zip`](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/unreal/v0.2.1/qixue-r23.zip?download=true)。只检查人物时，可单独运行 `python tools/unreal.py --pack qixue-r23`，再用 `python tools/unreal.py --pack qixue-r23 --verify` 核对。进入整座别墅仍需装齐六包。
+
+人物包包含 142 个 UE 资产和演奏轨道 `Content/QilanData/QixueR23.bin`。请保留 `Content/Midnight` 和 `Content/Qixue` 的目录结构。Hair Strands、RigLogic、ACL、Control Rig 和 MetaHuman Character 内容由 UE 提供。来源与使用条款见[角色说明](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/characters/Qixue.md)和 `ThirdParty/qixue-r23/NOTICE.md`。如需重新导入部件，请手动选择源文件。
 
 ## 2. 编译并进入别墅
 
@@ -36,7 +61,7 @@ if ($LASTEXITCODE) { throw "QilanEditor build failed" }
 & "$env:UE_ROOT\Engine\Binaries\Win64\UnrealEditor.exe" "$PWD\Unreal\Qilan.uproject"
 ```
 
-初次打开的是 **Entry** 空关卡。保持 `/Engine/Maps/Entry` 打开，点 **Play**，住宅随游戏启动而创建。点击游戏视口后按 `Shift + 3` 到厨房。编辑器内可用 `End` 退出当前互动，`Esc` 结束 Play。加载成功时 Output Log 有 `QILAN_SITE`、`missing=0` 和 `QILAN_READY`。
+初次打开的是 **Entry** 空关卡。保持 `/Engine/Maps/Entry` 打开，点 **Play**，住宅随游戏启动而创建。点击游戏视口后，按 `Shift + 2` 到琴房，或按 `Shift + 3` 到厨房。在琴房按 `Enter` 接手钢琴，再按一次交还给栖雪。编辑器内可用 `End` 退出当前互动，`Esc` 结束 Play。加载成功时 Output Log 有 `QILAN_SITE`、`missing=0` 和 `QILAN_READY`。
 
 想直接看游戏菜单，先关闭编辑器，再执行下面的命令。按 `Enter` 进入。钢琴、乒乓和放映厅的原生声音请用独立 Win64 游戏检查，编辑器的 Play 和 `-game` 模式不会启用这三路声音。
 

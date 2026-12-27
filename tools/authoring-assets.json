@@ -2,13 +2,13 @@
  "schema": 1,
  "engine": "5.9",
  "dataset": "umiskky/MirrorLife-Assets",
- "revision": "28da5e172e2b89796a8a328fc28351e650c49b3e",
+ "revision": "07172557f3a68c5e2491f38c46e4920b71ed04dd",
  "packages": [
   {
    "id": "authoring",
-   "path": "unreal/v0.2.0/authoring.zip",
-   "bytes": 1111835285,
-   "sha256": "ddb0bafe5c73618b141570c70ae466916ffd428d31b0ed2a35327e2c1afe9d9a",
+   "path": "unreal/v0.2.1/authoring.zip",
+   "bytes": 1111826411,
+   "sha256": "4a18757f9f28ba4ed58d7f208adcde0408cab8658e6a93c67a7bdff66f13fe8f",
    "files": [
     {
      "path": "Authoring/README.md",
@@ -52,8 +52,8 @@
     },
     {
      "path": "ThirdParty/authoring/CREDITS.txt",
-     "bytes": 24517,
-     "sha256": "295e6da4ac6e1bcdb0757153cea2f52de8c1eab2f1a672a5caed508c82f08467"
+     "bytes": 24747,
+     "sha256": "45c7292defda18b416d126761f518ba59098ea53d5f3f90954bb63f7396133c7"
     },
     {
      "path": "ThirdParty/authoring/Instrument-Credits.txt",
@@ -62,8 +62,8 @@
     },
     {
      "path": "ThirdParty/authoring/LICENSE.md",
-     "bytes": 2497,
-     "sha256": "cdbf18d9c1670900f8106bd093659d17a549d9437c59e8c4fe1497020a831b8d"
+     "bytes": 2701,
+     "sha256": "d9618ce4fa81915bc5625fec388abee1d22555b34f4123d6c2ad53298b5f4e8f"
     },
     {
      "path": "ThirdParty/authoring/Licenses/Apache-2.0.txt",
@@ -74,11 +74,6 @@
      "path": "ThirdParty/authoring/Licenses/NOTICE.txt",
      "bytes": 942,
      "sha256": "7f5cfccd9fc792fbb61eca6fbf7fa81a5b7bbbdc69734e75622c4377e919b895"
-    },
-    {
-     "path": "ThirdParty/authoring/Licenses/QixuePianist-LICENSE.txt",
-     "bytes": 21276,
-     "sha256": "221d0c6e2f513a9352a3781a9ec14825f030f951c840bc9d70071e93cb28811a"
     },
     {
      "path": "ThirdParty/authoring/Licenses/Robot-Model-Notices.txt",
@@ -92,8 +87,8 @@
     },
     {
      "path": "ThirdParty/authoring/README.md",
-     "bytes": 1885,
-     "sha256": "56db33efb4263c33178bc6791f12fbe9a923d8007a46b0e43c3570f4415861d6"
+     "bytes": 2223,
+     "sha256": "be6b71f7c67d10cff0ff41042e7bb829667f7b1d280ec91dbdae711b0bf2e46d"
     },
     {
      "path": "ThirdParty/authoring/Scene-Credits.md",

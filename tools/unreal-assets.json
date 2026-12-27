@@ -2,13 +2,13 @@
  "schema": 1,
  "engine": "5.9",
  "dataset": "umiskky/MirrorLife-Assets",
- "revision": "28da5e172e2b89796a8a328fc28351e650c49b3e",
+ "revision": "07172557f3a68c5e2491f38c46e4920b71ed04dd",
  "packages": [
   {
    "id": "meshes",
-   "path": "unreal/v0.2.0/meshes.zip",
-   "bytes": 1582107717,
-   "sha256": "8e85ba6215a09c54fc6913521dffd6b07f71eb3b047e441f87de39af9d5e7c43",
+   "path": "unreal/v0.2.1/meshes.zip",
+   "bytes": 1582098849,
+   "sha256": "d377c2575dff09419ce04fd2e52962051aa65015a6f19f514c183311ef8f408a",
    "files": [
     {
      "path": "Content/Qilan/Meshes/SM_Abies.uasset",
@@ -13837,8 +13837,8 @@
     },
     {
      "path": "ThirdParty/meshes/CREDITS.txt",
-     "bytes": 24517,
-     "sha256": "295e6da4ac6e1bcdb0757153cea2f52de8c1eab2f1a672a5caed508c82f08467"
+     "bytes": 24747,
+     "sha256": "45c7292defda18b416d126761f518ba59098ea53d5f3f90954bb63f7396133c7"
     },
     {
      "path": "ThirdParty/meshes/Instrument-Credits.txt",
@@ -13847,13 +13847,8 @@
     },
     {
      "path": "ThirdParty/meshes/LICENSE.md",
-     "bytes": 2497,
-     "sha256": "cdbf18d9c1670900f8106bd093659d17a549d9437c59e8c4fe1497020a831b8d"
-    },
-    {
-     "path": "ThirdParty/meshes/Licenses/QixuePianist-LICENSE.txt",
-     "bytes": 21276,
-     "sha256": "221d0c6e2f513a9352a3781a9ec14825f030f951c840bc9d70071e93cb28811a"
+     "bytes": 2701,
+     "sha256": "d9618ce4fa81915bc5625fec388abee1d22555b34f4123d6c2ad53298b5f4e8f"
     },
     {
      "path": "ThirdParty/meshes/Licenses/Robot-Model-Notices.txt",
@@ -13867,8 +13862,8 @@
     },
     {
      "path": "ThirdParty/meshes/README.md",
-     "bytes": 1885,
-     "sha256": "56db33efb4263c33178bc6791f12fbe9a923d8007a46b0e43c3570f4415861d6"
+     "bytes": 2223,
+     "sha256": "be6b71f7c67d10cff0ff41042e7bb829667f7b1d280ec91dbdae711b0bf2e46d"
     },
     {
      "path": "ThirdParty/meshes/Scene-Credits.md",
@@ -13884,9 +13879,9 @@
   },
   {
    "id": "surfaces",
-   "path": "unreal/v0.2.0/surfaces.zip",
-   "bytes": 3380859840,
-   "sha256": "29644e6f2f1803461d8b4fc8b91e7d12cbe8313cab5b20326c359a5031ad6851",
+   "path": "unreal/v0.2.1/surfaces.zip",
+   "bytes": 3380850956,
+   "sha256": "c053134cc67d7ca82f671dab69e5e04dd609bb73ff808320f946e0b9c9456c49",
    "files": [
     {
      "path": "Content/Qilan/Masters/M_Envelope56_relief.uasset",
@@ -40685,8 +40680,8 @@
     },
     {
      "path": "ThirdParty/surfaces/CREDITS.txt",
-     "bytes": 24517,
-     "sha256": "295e6da4ac6e1bcdb0757153cea2f52de8c1eab2f1a672a5caed508c82f08467"
+     "bytes": 24747,
+     "sha256": "45c7292defda18b416d126761f518ba59098ea53d5f3f90954bb63f7396133c7"
     },
     {
      "path": "ThirdParty/surfaces/Instrument-Credits.txt",
@@ -40695,13 +40690,8 @@
     },
     {
      "path": "ThirdParty/surfaces/LICENSE.md",
-     "bytes": 2497,
-     "sha256": "cdbf18d9c1670900f8106bd093659d17a549d9437c59e8c4fe1497020a831b8d"
-    },
-    {
-     "path": "ThirdParty/surfaces/Licenses/QixuePianist-LICENSE.txt",
-     "bytes": 21276,
-     "sha256": "221d0c6e2f513a9352a3781a9ec14825f030f951c840bc9d70071e93cb28811a"
+     "bytes": 2701,
+     "sha256": "d9618ce4fa81915bc5625fec388abee1d22555b34f4123d6c2ad53298b5f4e8f"
     },
     {
      "path": "ThirdParty/surfaces/Licenses/Robot-Model-Notices.txt",
@@ -40715,8 +40705,8 @@
     },
     {
      "path": "ThirdParty/surfaces/README.md",
-     "bytes": 1885,
-     "sha256": "56db33efb4263c33178bc6791f12fbe9a923d8007a46b0e43c3570f4415861d6"
+     "bytes": 2223,
+     "sha256": "be6b71f7c67d10cff0ff41042e7bb829667f7b1d280ec91dbdae711b0bf2e46d"
     },
     {
      "path": "ThirdParty/surfaces/Scene-Credits.md",
@@ -40732,14 +40722,14 @@
   },
   {
    "id": "world",
-   "path": "unreal/v0.2.0/world.zip",
-   "bytes": 349882471,
-   "sha256": "75c86f4121b30174df68f930b3621224d785d1597e39eee667341fa9a75154a3",
+   "path": "unreal/v0.2.1/world.zip",
+   "bytes": 349842500,
+   "sha256": "69e860c5dfa22a004c6f644a396d272adbcdc49c7dcce5d0695671d1ba20ff98",
    "files": [
     {
      "path": "Content/QilanData/FrontDoor/Journal.png",
-     "bytes": 1068338,
-     "sha256": "07e4ed1ed4ec1a5a264a4a1cf3a4598bf75fd3457a99fa07b613b22929b1373f"
+     "bytes": 1068355,
+     "sha256": "94f7f3689bc84d0442933e4b7206c8527ce42cb110e48cba80ba0a42d34114db"
     },
     {
      "path": "Content/QilanData/FrontDoor/MirrorLife.png",
@@ -40828,8 +40818,8 @@
     },
     {
      "path": "Content/QilanData/FrontDoor/Photos/Recital.png",
-     "bytes": 535042,
-     "sha256": "07d276f751f6bf63fade54507fb8f7eaed42435a4ebd075a028c412b536d3607"
+     "bytes": 506087,
+     "sha256": "1798f49aef1015761fc3f038b38fe2684a6016f52c3616c1b77fa36b5fc01a42"
     },
     {
      "path": "Content/QilanData/FrontDoor/Photos/RoofDrone.png",
@@ -40928,8 +40918,8 @@
     },
     {
      "path": "ThirdParty/world/CREDITS.txt",
-     "bytes": 24517,
-     "sha256": "295e6da4ac6e1bcdb0757153cea2f52de8c1eab2f1a672a5caed508c82f08467"
+     "bytes": 24747,
+     "sha256": "45c7292defda18b416d126761f518ba59098ea53d5f3f90954bb63f7396133c7"
     },
     {
      "path": "ThirdParty/world/Instrument-Credits.txt",
@@ -40938,18 +40928,13 @@
     },
     {
      "path": "ThirdParty/world/LICENSE.md",
-     "bytes": 2497,
-     "sha256": "cdbf18d9c1670900f8106bd093659d17a549d9437c59e8c4fe1497020a831b8d"
+     "bytes": 2701,
+     "sha256": "d9618ce4fa81915bc5625fec388abee1d22555b34f4123d6c2ad53298b5f4e8f"
     },
     {
      "path": "ThirdParty/world/Licenses/Noto-Sans-SC-OFL.txt",
      "bytes": 4388,
      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
-    },
-    {
-     "path": "ThirdParty/world/Licenses/QixuePianist-LICENSE.txt",
-     "bytes": 21276,
-     "sha256": "221d0c6e2f513a9352a3781a9ec14825f030f951c840bc9d70071e93cb28811a"
     },
     {
      "path": "ThirdParty/world/Licenses/Robot-Model-Notices.txt",
@@ -40968,8 +40953,8 @@
     },
     {
      "path": "ThirdParty/world/README.md",
-     "bytes": 1885,
-     "sha256": "56db33efb4263c33178bc6791f12fbe9a923d8007a46b0e43c3570f4415861d6"
+     "bytes": 2223,
+     "sha256": "be6b71f7c67d10cff0ff41042e7bb829667f7b1d280ec91dbdae711b0bf2e46d"
     },
     {
      "path": "ThirdParty/world/Scene-Credits.md",
@@ -40985,20 +40970,10 @@
   },
   {
    "id": "residents",
-   "path": "unreal/v0.2.0/residents.zip",
-   "bytes": 144913699,
-   "sha256": "024983b5b515344c5b51aaecc2bffef3e6301448dc8e938e54e23d57a022c97a",
+   "path": "unreal/v0.2.1/residents.zip",
+   "bytes": 135900840,
+   "sha256": "857dfb04accea70c227d84d9a00a442842243cb49d48651a55a48fc3f5e2bff8",
    "files": [
-    {
-     "path": "Content/QilanData/QixuePianist-LICENSE.txt",
-     "bytes": 21276,
-     "sha256": "221d0c6e2f513a9352a3781a9ec14825f030f951c840bc9d70071e93cb28811a"
-    },
-    {
-     "path": "Content/QilanData/QixuePianist.bin",
-     "bytes": 13982036,
-     "sha256": "38e63c342ff7a1b86046ba05896a2a56dd6088694c1b72686eebd75e5f48d320"
-    },
     {
      "path": "Content/QilanData/score.bin",
      "bytes": 187315216,
@@ -41026,8 +41001,8 @@
     },
     {
      "path": "ThirdParty/residents/CREDITS.txt",
-     "bytes": 24517,
-     "sha256": "295e6da4ac6e1bcdb0757153cea2f52de8c1eab2f1a672a5caed508c82f08467"
+     "bytes": 24747,
+     "sha256": "45c7292defda18b416d126761f518ba59098ea53d5f3f90954bb63f7396133c7"
     },
     {
      "path": "ThirdParty/residents/Instrument-Credits.txt",
@@ -41036,13 +41011,8 @@
     },
     {
      "path": "ThirdParty/residents/LICENSE.md",
-     "bytes": 2497,
-     "sha256": "cdbf18d9c1670900f8106bd093659d17a549d9437c59e8c4fe1497020a831b8d"
-    },
-    {
-     "path": "ThirdParty/residents/Licenses/QixuePianist-LICENSE.txt",
-     "bytes": 21276,
-     "sha256": "221d0c6e2f513a9352a3781a9ec14825f030f951c840bc9d70071e93cb28811a"
+     "bytes": 2701,
+     "sha256": "d9618ce4fa81915bc5625fec388abee1d22555b34f4123d6c2ad53298b5f4e8f"
     },
     {
      "path": "ThirdParty/residents/Licenses/Robot-Model-Notices.txt",
@@ -41056,8 +41026,8 @@
     },
     {
      "path": "ThirdParty/residents/README.md",
-     "bytes": 1885,
-     "sha256": "56db33efb4263c33178bc6791f12fbe9a923d8007a46b0e43c3570f4415861d6"
+     "bytes": 2223,
+     "sha256": "be6b71f7c67d10cff0ff41042e7bb829667f7b1d280ec91dbdae711b0bf2e46d"
     },
     {
      "path": "ThirdParty/residents/Scene-Credits.md",
@@ -41073,9 +41043,9 @@
   },
   {
    "id": "cinema",
-   "path": "unreal/v0.2.0/cinema.zip",
-   "bytes": 805170920,
-   "sha256": "dbd2cc82ae6b28a66500faebbf2768d3a6e579784ffa6bfe9d7c19b93c4f70c5",
+   "path": "unreal/v0.2.1/cinema.zip",
+   "bytes": 805162052,
+   "sha256": "cb2732235b3b6590e37dc3f1b10e7cd38fdb2efb18e86bfbdb509142bbd823b4",
    "files": [
     {
      "path": "Content/Programs/Aurum.rlv",
@@ -41104,8 +41074,8 @@
     },
     {
      "path": "ThirdParty/cinema/CREDITS.txt",
-     "bytes": 24517,
-     "sha256": "295e6da4ac6e1bcdb0757153cea2f52de8c1eab2f1a672a5caed508c82f08467"
+     "bytes": 24747,
+     "sha256": "45c7292defda18b416d126761f518ba59098ea53d5f3f90954bb63f7396133c7"
     },
     {
      "path": "ThirdParty/cinema/Instrument-Credits.txt",
@@ -41114,13 +41084,8 @@
     },
     {
      "path": "ThirdParty/cinema/LICENSE.md",
-     "bytes": 2497,
-     "sha256": "cdbf18d9c1670900f8106bd093659d17a549d9437c59e8c4fe1497020a831b8d"
-    },
-    {
-     "path": "ThirdParty/cinema/Licenses/QixuePianist-LICENSE.txt",
-     "bytes": 21276,
-     "sha256": "221d0c6e2f513a9352a3781a9ec14825f030f951c840bc9d70071e93cb28811a"
+     "bytes": 2701,
+     "sha256": "d9618ce4fa81915bc5625fec388abee1d22555b34f4123d6c2ad53298b5f4e8f"
     },
     {
      "path": "ThirdParty/cinema/Licenses/Robot-Model-Notices.txt",
@@ -41134,8 +41099,8 @@
     },
     {
      "path": "ThirdParty/cinema/README.md",
-     "bytes": 1885,
-     "sha256": "56db33efb4263c33178bc6791f12fbe9a923d8007a46b0e43c3570f4415861d6"
+     "bytes": 2223,
+     "sha256": "be6b71f7c67d10cff0ff41042e7bb829667f7b1d280ec91dbdae711b0bf2e46d"
     },
     {
      "path": "ThirdParty/cinema/Scene-Credits.md",
@@ -41148,6 +41113,754 @@
      "sha256": "f8fe4f25beb359615a00ee99a0f007607ac03996db87233a2f731a68a6dc27e2"
     }
    ]
+  },
+  {
+   "bytes": 771422634,
+   "files": [
+    {
+     "bytes": 7774,
+     "path": "Content/Midnight/Surfaces/M_Acetate.uasset",
+     "sha256": "f4e5748cbd2957dd90be3354b1da5e7517d0081fc4f39caa7a9e8348b991e912"
+    },
+    {
+     "bytes": 8333,
+     "path": "Content/Midnight/Surfaces/M_Aquamarine.uasset",
+     "sha256": "36a3b2dfdaaa295b6011f999a01cc402ed65835847d2522c5e351e299bd145dd"
+    },
+    {
+     "bytes": 7347,
+     "path": "Content/Midnight/Surfaces/M_Brows.uasset",
+     "sha256": "5045039219528618fdafe5e12710d64221de0157fa22e0b82876e9d266ec6c93"
+    },
+    {
+     "bytes": 6875,
+     "path": "Content/Midnight/Surfaces/M_Chain.uasset",
+     "sha256": "39a0212cc0f98d3bfd02789d5d34208fbcdd66dc7dea3eb72b753c6046e9cb69"
+    },
+    {
+     "bytes": 8308,
+     "path": "Content/Midnight/Surfaces/M_China.uasset",
+     "sha256": "8cc478f26bfdfb5c1829463c528f8c51d667e5010db49d64940ff24ef3b13acd"
+    },
+    {
+     "bytes": 10191,
+     "path": "Content/Midnight/Surfaces/M_Cushion.uasset",
+     "sha256": "7c1629373ce9761be75a9c276248e36480cd80607ab817a6d9592b21835b784d"
+    },
+    {
+     "bytes": 7315,
+     "path": "Content/Midnight/Surfaces/M_Cuticle.uasset",
+     "sha256": "df02ca0cd8c278e1717bed1d6b54cf30e868b6a7081e35a0fd01c93a19f6585c"
+    },
+    {
+     "bytes": 10201,
+     "path": "Content/Midnight/Surfaces/M_Gingham.uasset",
+     "sha256": "7c4db0d1c1be99881268b6b06c9d130802ad38f8acee7bf7b67ca2c32cac1c05"
+    },
+    {
+     "bytes": 6875,
+     "path": "Content/Midnight/Surfaces/M_Hinge.uasset",
+     "sha256": "98a2b8864602fff9d057ff9747e9f022ecfc632bcbe8eaa8247a8f262a8d9c65"
+    },
+    {
+     "bytes": 26283,
+     "path": "Content/Midnight/Surfaces/M_HoneyLowlights.uasset",
+     "sha256": "0b255d4ab46acfa13f3fd72e3c1e22753ec4be87c035171ffb0fe15e288d51b0"
+    },
+    {
+     "bytes": 10208,
+     "path": "Content/Midnight/Surfaces/M_IvoryBraid.uasset",
+     "sha256": "2c94f394f67465cc9bef80d42100966f22f2887a6197c6b7d4a5eda401e2edfb"
+    },
+    {
+     "bytes": 10219,
+     "path": "Content/Midnight/Surfaces/M_IvoryCotton.uasset",
+     "sha256": "c0153d8c4f677072eba4cd653188bd57cd885d4a456a1d431260b9388921dca8"
+    },
+    {
+     "bytes": 9352,
+     "path": "Content/Midnight/Surfaces/M_Lacing.uasset",
+     "sha256": "f41183006b1cfa1ed8088a9b006bad0acc0173a6de66ab1e80a437f043075e86"
+    },
+    {
+     "bytes": 7352,
+     "path": "Content/Midnight/Surfaces/M_Lashes.uasset",
+     "sha256": "8a5bca4cf9834522151f96ac627c00d946878494f6bd1585ee2d0cc3b27b8e57"
+    },
+    {
+     "bytes": 10191,
+     "path": "Content/Midnight/Surfaces/M_Leather.uasset",
+     "sha256": "45a774c1c9a09ab11aa03c8863e346e8c67e7d7599a87340834d7f0a962ef7d7"
+    },
+    {
+     "bytes": 7165,
+     "path": "Content/Midnight/Surfaces/M_Lens.uasset",
+     "sha256": "4b4d31259d3c10a929b33cf40e5e61f15cf26666b5feeaa0ced84b8cdbe20651"
+    },
+    {
+     "bytes": 9689,
+     "path": "Content/Midnight/Surfaces/M_Manicure.uasset",
+     "sha256": "2edd434cafd3ce58cae92e7a4144c05ed94aff267b2ad77f7e6d4fa654e82bef"
+    },
+    {
+     "bytes": 8308,
+     "path": "Content/Midnight/Surfaces/M_Pearl.uasset",
+     "sha256": "ec5e25d5bf838f884002b15470698128f814a8471dc761c55db63b27fce98142"
+    },
+    {
+     "bytes": 14010,
+     "path": "Content/Midnight/Surfaces/M_PearlRoots.uasset",
+     "sha256": "34861fa4b4ee2e085befeb8d6153c40d41a5b765d7e9837643240ac7adc6a47c"
+    },
+    {
+     "bytes": 9687,
+     "path": "Content/Midnight/Surfaces/M_Pedicure.uasset",
+     "sha256": "461f5b33c50051d0761c99478984ee6d5ddcd196a8870886e269e71d635b4384"
+    },
+    {
+     "bytes": 6885,
+     "path": "Content/Midnight/Surfaces/M_Pendant.uasset",
+     "sha256": "eea408ff9b8ae5c149915d98154baf4fc6cf2ea2007818b6008cb1951c50b163"
+    },
+    {
+     "bytes": 10173,
+     "path": "Content/Midnight/Surfaces/M_Rib.uasset",
+     "sha256": "b723fbd2f41fc7d9845334fce172a19986a672fdd0ac2eabdbc460234597cf15"
+    },
+    {
+     "bytes": 26233,
+     "path": "Content/Midnight/Surfaces/M_Silk.uasset",
+     "sha256": "0308302bd11520c0919841e3fc525af3e892d1ce9a4905a20998971b97696f70"
+    },
+    {
+     "bytes": 6880,
+     "path": "Content/Midnight/Surfaces/M_Silver.uasset",
+     "sha256": "ac70740958c4ced5d8417ba16d4f5018ae5a608fc1148312bf903c34b9936074"
+    },
+    {
+     "bytes": 10173,
+     "path": "Content/Midnight/Surfaces/M_Sky.uasset",
+     "sha256": "e61409bf873bae071e391613f968702710264e49b0a6a29e4bd9479b37bc4aff"
+    },
+    {
+     "bytes": 10194,
+     "path": "Content/Midnight/Surfaces/M_Sleeve.uasset",
+     "sha256": "bab2f4c34c1c77ea034999d5e000258c2811b64c319376c8f26158637a33eae5"
+    },
+    {
+     "bytes": 10176,
+     "path": "Content/Midnight/Surfaces/M_Sole.uasset",
+     "sha256": "c3ec758bdc18ecc4ae052cc1b07f04b5cd00e2e0eecfcd628e16708d75acb17d"
+    },
+    {
+     "bytes": 6870,
+     "path": "Content/Midnight/Surfaces/M_Stud.uasset",
+     "sha256": "e56c372977489e233ad29d4a449007ec7276fa9364c107639885cefb5ab85280"
+    },
+    {
+     "bytes": 10216,
+     "path": "Content/Midnight/Surfaces/M_ThreadBlue.uasset",
+     "sha256": "f53da97946a9b513b605f574cf16897caf2276545ac153f91a7e699b3b0e2a13"
+    },
+    {
+     "bytes": 10219,
+     "path": "Content/Midnight/Surfaces/M_ThreadCream.uasset",
+     "sha256": "94dd40d479976a21d8e016ee4880d2929b02fdb9ef1300f82341b436a97425ad"
+    },
+    {
+     "bytes": 6336,
+     "path": "Content/Midnight/Surfaces/M_Velvet.uasset",
+     "sha256": "b2830dddc1e39444e30c9c5a6ccec10888a063d2113326b669043b6e5cdb94ba"
+    },
+    {
+     "bytes": 10183,
+     "path": "Content/Midnight/Surfaces/M_Waist.uasset",
+     "sha256": "13d22004f0f266c424516c2cc370340d038e652ab52c6e414919824024e8429a"
+    },
+    {
+     "bytes": 10720,
+     "path": "Content/Midnight/Surfaces/M_Welt.uasset",
+     "sha256": "733f7a05fe395ec32a225d69d7a8e13ed99485373f8837e59071691e62c1c48e"
+    },
+    {
+     "bytes": 13025094,
+     "path": "Content/Midnight/Textures/T_Body_C.uasset",
+     "sha256": "86b847e8c0e59ebafbee40b1c433fe54e4d4cf8c18ebc7f87d5359a96c339e02"
+    },
+    {
+     "bytes": 384547,
+     "path": "Content/Midnight/Textures/T_Body_Cavity.uasset",
+     "sha256": "4cde27c5e9aa2285e6ab3fb72599c6c627ace79c11f47e3b82fa8666e66440a9"
+    },
+    {
+     "bytes": 11408305,
+     "path": "Content/Midnight/Textures/T_Body_N.uasset",
+     "sha256": "30f7b7b358599df03f58abfe6281a2c0faf7abfd279a0777f9cbef9d7827bd15"
+    },
+    {
+     "bytes": 7202156,
+     "path": "Content/Midnight/Textures/T_Body_R.uasset",
+     "sha256": "a00a7e70d04ad1d844a0e88fe2fe2bca07c4c556b0ae446c7840ce4a337c4423"
+    },
+    {
+     "bytes": 116789,
+     "path": "Content/Midnight/Textures/T_Cotton_C.uasset",
+     "sha256": "5771439193ea86fcad955b440f3fb048544b33d1c4eae88588a075f87bf4bd82"
+    },
+    {
+     "bytes": 501672,
+     "path": "Content/Midnight/Textures/T_Cotton_N.uasset",
+     "sha256": "6236d0ea855d88bc714c83745274e1a1a573410ce4df2be1913346af17c4bf26"
+    },
+    {
+     "bytes": 17705540,
+     "path": "Content/Midnight/Textures/T_Face_C.uasset",
+     "sha256": "c1f2fe0bc56e0e21f57b74bcc16d7e2303fa9dfce248ce7bd2e3f9532befe1a0"
+    },
+    {
+     "bytes": 604429,
+     "path": "Content/Midnight/Textures/T_Face_Cavity.uasset",
+     "sha256": "224e53a72e1f872b3fa89403cf7495f8d1ff72cbaa64e550ae8ce750d3f17f75"
+    },
+    {
+     "bytes": 24108198,
+     "path": "Content/Midnight/Textures/T_Face_N.uasset",
+     "sha256": "9183be6c5f1c75a707eaa388eef9b10e3dc2998c3c35cc0df576d5e9d737186d"
+    },
+    {
+     "bytes": 10244547,
+     "path": "Content/Midnight/Textures/T_Face_R.uasset",
+     "sha256": "92a995e581a913cb602c69b33a8d851d86c04056a9191821fcdb2dafa0ead02b"
+    },
+    {
+     "bytes": 65721,
+     "path": "Content/Midnight/Textures/T_Gingham_C.uasset",
+     "sha256": "1215bc97ffc6bfccba4967664d407f9f800392e39a8f85984d657395139fcc33"
+    },
+    {
+     "bytes": 4664,
+     "path": "Content/Midnight/Textures/T_Hide_C.uasset",
+     "sha256": "d8e5aefe530d25330584de4199d1e9be39c41dbd5f73e8e20ccd1ab8aa98ff67"
+    },
+    {
+     "bytes": 5164,
+     "path": "Content/Midnight/Textures/T_Hide_N.uasset",
+     "sha256": "e71d7e389014521f3092f976455276f62828dea5a020b11cab3aee947f9992d9"
+    },
+    {
+     "bytes": 15759,
+     "path": "Content/Midnight/Textures/T_Nails_N.uasset",
+     "sha256": "29e6b79669e4f6750f5977d8043ac29f1ae79aa3de4f952fd6c2e0a9f0e0cee9"
+    },
+    {
+     "bytes": 551131,
+     "path": "Content/Midnight/Textures/T_Rib_N.uasset",
+     "sha256": "ad61dee1a1602765575b4f3e49bbe54fa70ae5435405524841b5bfe00afeb988"
+    },
+    {
+     "bytes": 15753,
+     "path": "Content/Midnight/Textures/T_Toes_N.uasset",
+     "sha256": "f6b512108389899332165f5bbd2c9d6ef19141da7e698749a6dfa6c0d34d9ac4"
+    },
+    {
+     "bytes": 23743848,
+     "path": "Content/QilanData/QixueR23.bin",
+     "sha256": "3384bc4cdc8dbaf6d98c3aef39d428a1ffff36d66447c9952f6609a8ab47d5b3"
+    },
+    {
+     "bytes": 4154,
+     "path": "Content/Qixue/Actor/MI_HoneyLowlights.uasset",
+     "sha256": "caef716a7634a6e14664f40f3a4a1e6e737ecb700cdcc418623704a75d30bcd0"
+    },
+    {
+     "bytes": 4064,
+     "path": "Content/Qixue/Actor/MI_Silk.uasset",
+     "sha256": "f0361fb22e47be13fb3a58828926a3b484bc8c5846528954326e037f9dcb3511"
+    },
+    {
+     "bytes": 16057128,
+     "path": "Content/Qixue/HD/MH_QixueEpic_MaterialsExport/Body/Textures/T_Body_Body_Basecolor.uasset",
+     "sha256": "b5021146581e476ada934b60aa86610d970ff843ea45e9451dc93252a203b211"
+    },
+    {
+     "bytes": 41646281,
+     "path": "Content/Qixue/HD/MH_QixueEpic_MaterialsExport/Body/Textures/T_Body_Body_Cavity.uasset",
+     "sha256": "6e637e3ff9feba20773d8d569a5a6c4a7ed4def7df5ca88bb608254cee286ba5"
+    },
+    {
+     "bytes": 22941754,
+     "path": "Content/Qixue/HD/MH_QixueEpic_MaterialsExport/Body/Textures/T_Body_Body_Normal.uasset",
+     "sha256": "62693a4e64628b769c20d44459ce3a495763171bd5760f555f17064ac7dac06f"
+    },
+    {
+     "bytes": 12103846,
+     "path": "Content/Qixue/HD/MH_QixueEpic_MaterialsExport/Body/Textures/T_Body_Chest_Basecolor.uasset",
+     "sha256": "03fec19c7fea71b1cd165c2c7790b7a0c8e5f9cbb9ff7c9f1b313c3a6438bbc9"
+    },
+    {
+     "bytes": 48186814,
+     "path": "Content/Qixue/HD/MH_QixueEpic_MaterialsExport/Body/Textures/T_Body_Chest_Cavity.uasset",
+     "sha256": "275f87647148c537c23ae847487ae50fdf217760ce9667b9efa62db6c33b69e5"
+    },
+    {
+     "bytes": 26101551,
+     "path": "Content/Qixue/HD/MH_QixueEpic_MaterialsExport/Body/Textures/T_Body_Chest_Normal.uasset",
+     "sha256": "6a6549c1aa984d5b102460e69777eb9cc9ceefaf4781a0eb70d3da0ca130e92c"
+    },
+    {
+     "bytes": 42302069,
+     "path": "Content/Qixue/HD/MH_QixueEpic_MaterialsExport/Face/Textures/T_Face_Cavity.uasset",
+     "sha256": "3e6dd15e3cf85041967c267388868dbcd6fd45bf6bb587a1a01ed66b6543a34e"
+    },
+    {
+     "bytes": 19870868,
+     "path": "Content/Qixue/HD/MH_QixueEpic_MaterialsExport/Face/Textures/T_Face_Normal.uasset",
+     "sha256": "941a362d80faee99cf9c7018a024615fbfa4ca4b3dc9d198d0364bb31c631419"
+    },
+    {
+     "bytes": 4392352,
+     "path": "Content/Qixue/Hair/Breeze/G_Undercoat.uasset",
+     "sha256": "debbb2797a423f3c2b357b1a96cfd57a5c2bfbf2fe6a4d975e2317483f9d7c1a"
+    },
+    {
+     "bytes": 2558632,
+     "path": "Content/Qixue/Keys/AS_Motion06Body.uasset",
+     "sha256": "50ea9da37026ba44ec401a03c8cb49248b6bf23d6d5b86c8688945de36719a31"
+    },
+    {
+     "bytes": 34185981,
+     "path": "Content/Qixue/Keys/AS_Motion06Head.uasset",
+     "sha256": "39ac243de8cdbeeda72ce566bda2ad75383f4d266328efdd7b89de4de3fed6ff"
+    },
+    {
+     "bytes": 34185989,
+     "path": "Content/Qixue/Keys/AS_R18PreludeHead.uasset",
+     "sha256": "8d3c7460b971b1a6dabed5516ceed836f1caae8a5847b12475c7fd58f33e5472"
+    },
+    {
+     "bytes": 2011173,
+     "path": "Content/Qixue/Keys/AS_R20KeyRelax01E03Body.uasset",
+     "sha256": "0e6fec2a211cf6a247ac063091fb2ceb67ccd960adbdc173923b787cd32b5a03"
+    },
+    {
+     "bytes": 1694853,
+     "path": "Content/Qixue/Keys/AS_R20KeyRelax01E04Body.uasset",
+     "sha256": "a56fc04ce5ef09a65e5db1ffebe490e4d2b029e81fe31b9fe9d0e2387f849f9e"
+    },
+    {
+     "bytes": 127478269,
+     "path": "Content/Qixue/Keys/GC_KeysLongLayers_guides_cache.uasset",
+     "sha256": "4079c71d1a95ad4e33e877651eb9186222fdb4525e57d911f19da54d851ac061"
+    },
+    {
+     "bytes": 85802233,
+     "path": "Content/Qixue/Keys/GC_KeysVolume_guides_cache.uasset",
+     "sha256": "8f454f9c8e8edc41074b99f93201fe4ef0edaad74e012fe78a8880af85faf4ac"
+    },
+    {
+     "bytes": 51922063,
+     "path": "Content/Qixue/Keys/GC_R18PreludeFiber01LongLayers_guides_cache.uasset",
+     "sha256": "b4e6e5605b7e7a5c506a4877899dd930e8e845cdbbdddf1d0559b187b553179f"
+    },
+    {
+     "bytes": 34948031,
+     "path": "Content/Qixue/Keys/GC_R18PreludeFiber01Volume_guides_cache.uasset",
+     "sha256": "04306e155eedddee236a54ce6d44508c17794e24cca38be85af023d2890f6538"
+    },
+    {
+     "bytes": 22503121,
+     "path": "Content/Qixue/Keys/G_KeysLongLayers.uasset",
+     "sha256": "83782e4347e2410bce99c974399ddb6471487918722571216497ea1c7bc05d1a"
+    },
+    {
+     "bytes": 12499986,
+     "path": "Content/Qixue/Keys/G_KeysVolume.uasset",
+     "sha256": "9fed098fd83dd6b29a6df0214e8e901ab8c821869fff94b8116d55c53df43eb9"
+    },
+    {
+     "bytes": 83853185,
+     "path": "Content/Qixue/Keys/SK_PlayBlouse.uasset",
+     "sha256": "bea307dcf37b034b015232fd31186e1b2b3ccb34c7fa75df4a0e1167ea7cd3d7"
+    },
+    {
+     "bytes": 10663082,
+     "path": "Content/Qixue/Keys/SK_SeatedCover.uasset",
+     "sha256": "510f4c8d1ed2772032c2f95fd1da78138cfd61bbe889b059f27fdb46e7653804"
+    },
+    {
+     "bytes": 408386,
+     "path": "Content/Qixue/Keys/SM_Pedicure_l.uasset",
+     "sha256": "45ad8a9c9b3d3f3f3621a00d7ac3c3718edccf7008f4f40a09a47192fd1340fe"
+    },
+    {
+     "bytes": 406753,
+     "path": "Content/Qixue/Keys/SM_Pedicure_r.uasset",
+     "sha256": "d5c816ff93c83230b00ce9dadda9dd067b48cff410c29f818302164b8737e655"
+    },
+    {
+     "bytes": 125557,
+     "path": "Content/Qixue/Keys/SM_PlayerNail_l_0.uasset",
+     "sha256": "17169ec5e17687ae5cccb1c73a7dcfac000b74be796590d1e4d8b5ca60a53b1d"
+    },
+    {
+     "bytes": 125375,
+     "path": "Content/Qixue/Keys/SM_PlayerNail_l_1.uasset",
+     "sha256": "66bdffb856d4a41ca40600aae92dee8bbe613d869cd4a68002ae19dd13806200"
+    },
+    {
+     "bytes": 124086,
+     "path": "Content/Qixue/Keys/SM_PlayerNail_l_2.uasset",
+     "sha256": "b32b3c1383f15cd968f27b99a76e0b0305d929f530edb05284534dc3ec35fdb6"
+    },
+    {
+     "bytes": 124323,
+     "path": "Content/Qixue/Keys/SM_PlayerNail_l_3.uasset",
+     "sha256": "c4704df34fcbad7d4336517f2d1c2c2d7e383d8ec4291e45bf46e6bdf9dbb320"
+    },
+    {
+     "bytes": 125355,
+     "path": "Content/Qixue/Keys/SM_PlayerNail_l_4.uasset",
+     "sha256": "718ff732bc3184e46d39bdef837a404d8d0981baac28261668519e6e2092420d"
+    },
+    {
+     "bytes": 125018,
+     "path": "Content/Qixue/Keys/SM_PlayerNail_r_0.uasset",
+     "sha256": "1b6f1703c9514df0c3910ebac2b3bd137fbdc3ff88cb001b3c7616f2ff467465"
+    },
+    {
+     "bytes": 125373,
+     "path": "Content/Qixue/Keys/SM_PlayerNail_r_1.uasset",
+     "sha256": "db1848170757cb920be64d5ad635be7dbbab92688a1e6fa06661d59fb96b653b"
+    },
+    {
+     "bytes": 125617,
+     "path": "Content/Qixue/Keys/SM_PlayerNail_r_2.uasset",
+     "sha256": "5800fbc2c1184b2fa6b713d3e8a374dd85d15116a8f3f9cc8a229b0a5d49d8f4"
+    },
+    {
+     "bytes": 125279,
+     "path": "Content/Qixue/Keys/SM_PlayerNail_r_3.uasset",
+     "sha256": "3bf1ed498c6cb4132e9bcf68d4abb9e161735b415c24fbfce8f4a5c6fadeaf01"
+    },
+    {
+     "bytes": 126404,
+     "path": "Content/Qixue/Keys/SM_PlayerNail_r_4.uasset",
+     "sha256": "53394b305149204c4d4d0f383a3d37d45b0095bc88f5524c9ee483118e6cfabe"
+    },
+    {
+     "bytes": 2127928,
+     "path": "Content/Qixue/Keys/SM_Shoes_l.uasset",
+     "sha256": "c6668120d1308a3e94e4b6ca5f7450f8fe1571e1a1754e00da3d084a4995f001"
+    },
+    {
+     "bytes": 2151529,
+     "path": "Content/Qixue/Keys/SM_Shoes_r.uasset",
+     "sha256": "d108ebb170b30512b117299be9877296bd0ca0748e756216d33db1f786b98824"
+    },
+    {
+     "bytes": 12900564,
+     "path": "Content/Qixue/Keys/SM_Shorts.uasset",
+     "sha256": "81dff059d83be94f7ffb2b07f9f7ceeef253d251460e5da9ec4cae01b16ef5ea"
+    },
+    {
+     "bytes": 9037,
+     "path": "Content/Qixue/Look/Daylight/MI_QX_D0_skin_unified.uasset",
+     "sha256": "8e046be404fe46f2a64a3527ad885a2b9ef65bd5b56addcbdbabe15692035655"
+    },
+    {
+     "bytes": 96304,
+     "path": "Content/Qixue/Look/Daylight/MI_QX_D1_skin_unified_MH_preset.uasset",
+     "sha256": "8d4fefe0d41d3987a53033657ed00f6412de76a74943395e425a23499dd45a16"
+    },
+    {
+     "bytes": 25482,
+     "path": "Content/Qixue/Look/Daylight/MI_QX_D2_Skin_Head_UI_LOD0.uasset",
+     "sha256": "2953abd695cef17cf8f04f094f31d4eb00ae09eada9145630759488a65d64965"
+    },
+    {
+     "bytes": 30564,
+     "path": "Content/Qixue/Look/Daylight/MI_QX_D3_Skin_Body_MHC.uasset",
+     "sha256": "d67da8de66cf6d6a0da36cca1adafbe6cc359651c231661f01088614e830c375"
+    },
+    {
+     "bytes": 18126,
+     "path": "Content/Qixue/Look/Daylight/MI_QX_D4_Body.uasset",
+     "sha256": "79c809d28d314ea5caabf00f026ad49658d4bb49555d400b0fa0ecdfb6251293"
+    },
+    {
+     "bytes": 8202,
+     "path": "Content/Qixue/Look/Daylight/MI_QX_D5_ShirtHem.uasset",
+     "sha256": "4296be879e7db46c7b2658ed1a874272aa8a60554df3c5353d73d00baa711a78"
+    },
+    {
+     "bytes": 10614,
+     "path": "Content/Qixue/Look/Daylight/MI_QX_D6_WillowFineHDBody.uasset",
+     "sha256": "df47c5bc63c9a8d971cf6e15ae2f3d29d5cd71e04e79081a70727f2c01ce0339"
+    },
+    {
+     "bytes": 28709,
+     "path": "Content/Qixue/Look/Daylight/MI_QX_D7_WarmBody.uasset",
+     "sha256": "32cee52436e3c94d9176eca448f653f1ff85185a0135883df0a0197ab10511d0"
+    },
+    {
+     "bytes": 197310,
+     "path": "Content/Qixue/Look/Daylight/M_QX_Regional.uasset",
+     "sha256": "8cd1c97a69c699166166167eba43f0e223327577955b42f58040238c1f175ed2"
+    },
+    {
+     "bytes": 447573,
+     "path": "Content/Qixue/Look/Daylight/T_QX_Daylight.uasset",
+     "sha256": "51c9d6c95ac46139952311360e65ac0bf69b062a9e6ad7621c4700a09349b5b6"
+    },
+    {
+     "bytes": 9161,
+     "path": "Content/Qixue/Look/LipBorder/MI_QX_Veil0_T0_skin_unified.uasset",
+     "sha256": "051ee6d4da97265e7a1f44899731f30c4870f17482154c3a568cff94281d55af"
+    },
+    {
+     "bytes": 96448,
+     "path": "Content/Qixue/Look/LipBorder/MI_QX_Veil1_T1_skin_unified_MH_preset.uasset",
+     "sha256": "ecf62fd25a7d0251f2e79be293ea09d5e15c4884c6aa5b8b9246634bd79b7f5d"
+    },
+    {
+     "bytes": 25626,
+     "path": "Content/Qixue/Look/LipBorder/MI_QX_Veil2_T2_Skin_Head_UI_LOD0.uasset",
+     "sha256": "3a92896a29dd5784e14d8ea592fe156f904d83b72049cd85ea8579c9656c1b68"
+    },
+    {
+     "bytes": 21561,
+     "path": "Content/Qixue/Look/LipBorder/MI_QX_Veil3_T3_Face.uasset",
+     "sha256": "3c501c575910956f4a58701e59f88bcbfe18b3ca315b969d49eb4638a1fa303d"
+    },
+    {
+     "bytes": 25352,
+     "path": "Content/Qixue/Look/LipBorder/MI_QX_Veil4_T4_WillowFineLips.uasset",
+     "sha256": "9801f38f0096abeb509af265e795f3d848009325d779c27402fa5f86d1ec3588"
+    },
+    {
+     "bytes": 16498,
+     "path": "Content/Qixue/Look/LipBorder/MI_QX_Veil5_T5_WillowFineHDFace.uasset",
+     "sha256": "8ff8025d7562e2e2d6ebb756656cbd6ca4d4b9f34f7e504be405df03608623df"
+    },
+    {
+     "bytes": 9957,
+     "path": "Content/Qixue/Look/LipBorder/MI_QX_Veil6_T6_Blossom.uasset",
+     "sha256": "ff4a825d53bcad69703d11af43c92457fe78a12221d95c69f907b0b27736af90"
+    },
+    {
+     "bytes": 12213,
+     "path": "Content/Qixue/Look/LipBorder/MI_QX_Veil7_WisteriaRim.uasset",
+     "sha256": "cce0cb586ec2d9b633ea418ede3ce2053bc5b3179b8aa87f7da98a440d64d81c"
+    },
+    {
+     "bytes": 21650,
+     "path": "Content/Qixue/Look/LipBorder/MI_QX_Veil8_LilacPearlRim.uasset",
+     "sha256": "81c93fa2fc15808cbfe39d8ed1b00368e2291f622b34ee4005226bd693f9a2d2"
+    },
+    {
+     "bytes": 242535,
+     "path": "Content/Qixue/Look/LipBorder/M_QX_CheekVeil.uasset",
+     "sha256": "9eec96f7f0cbc7574c627c808163d4ea0ccc732add9df3aa7e225eefb1acf433"
+    },
+    {
+     "bytes": 55723,
+     "path": "Content/Qixue/Look/LipBorder/T_QX_ArcSlope.uasset",
+     "sha256": "fc999c54bef9f8d11bc559c8529472a56f9531ab16453df8f8df2abc22cee333"
+    },
+    {
+     "bytes": 44763,
+     "path": "Content/Qixue/Look/LipBorder/T_QX_ArcVeil.uasset",
+     "sha256": "45f1775abb7a59c51add055369e6b84318c3ae2809b6054691875829f704bc93"
+    },
+    {
+     "bytes": 42554,
+     "path": "Content/Qixue/Look/LipBorder/T_QX_BloomTone.uasset",
+     "sha256": "0fd087495b4bf4c9a52d450130249b67dc0a24cf6806ff73838bd49652d33d99"
+    },
+    {
+     "bytes": 57865,
+     "path": "Content/Qixue/Look/LipBorder/T_QX_CalmRim.uasset",
+     "sha256": "82c4b46fd701f9e3614937689f3807246f42005f9126837e68f280588ffa7c49"
+    },
+    {
+     "bytes": 48801,
+     "path": "Content/Qixue/Look/LipBorder/T_QX_CheekSlope.uasset",
+     "sha256": "13050de9e0204ed00e899b98ee5694df5d04987366f4dabeb2c3726292170c3a"
+    },
+    {
+     "bytes": 41732,
+     "path": "Content/Qixue/Look/LipBorder/T_QX_CheekVeil.uasset",
+     "sha256": "47ab5ff7efd7b4d8dfa120f01165bf091f4c885b314cf39b9821256e248e413c"
+    },
+    {
+     "bytes": 56665,
+     "path": "Content/Qixue/Look/LipBorder/T_QX_Contour.uasset",
+     "sha256": "486399913146c9ee218f411f1da0722e3eb726b51ad314407e66c447853ac080"
+    },
+    {
+     "bytes": 42197,
+     "path": "Content/Qixue/Look/LipBorder/T_QX_DewFold.uasset",
+     "sha256": "ceaf3820643fdf7c3d60217c0b8553ee09d1d1cda0ee22d836808c0df9fb19b6"
+    },
+    {
+     "bytes": 203277,
+     "path": "Content/Qixue/Look/LipBorder/T_QX_LilacPearlBorder.uasset",
+     "sha256": "21f22106a8711fb275779cbc5f70879d5831edc3114b9aa5a91199716b7baa97"
+    },
+    {
+     "bytes": 263505,
+     "path": "Content/Qixue/Look/LipBorder/T_QX_LilacPearlLight.uasset",
+     "sha256": "d835dacfe236cd145f7585e3ed71cc39ae62fe3da274ec20d9f590070c916cc7"
+    },
+    {
+     "bytes": 18058,
+     "path": "Content/Qixue/Look/MI_QX_Body.uasset",
+     "sha256": "6e13b56a0e72df46a946e8507346e7c32954ecc49f7b292443f0cacc6c858fc6"
+    },
+    {
+     "bytes": 9390,
+     "path": "Content/Qixue/Look/MI_QX_DayBody.uasset",
+     "sha256": "e8e2544f9ddda4e66b2f4fdce8d5119641922342ffb247df6858ac5783906e92"
+    },
+    {
+     "bytes": 18090,
+     "path": "Content/Qixue/Look/MI_QX_EyeLeft.uasset",
+     "sha256": "9994b1472e39f6831d14cb29d69d30f308e8d56e6668ba525c083d0c248c0a02"
+    },
+    {
+     "bytes": 18100,
+     "path": "Content/Qixue/Look/MI_QX_EyeRight.uasset",
+     "sha256": "6e2447c50c12ac3bfe9cebdd687c20070d883078271a9195b8e4bf024b48bee4"
+    },
+    {
+     "bytes": 21349,
+     "path": "Content/Qixue/Look/MI_QX_Face.uasset",
+     "sha256": "b301c1bae05add2e7af7bd067a5e2fb0bfdd92cf3f31f212a5ad57c7c81793c2"
+    },
+    {
+     "bytes": 7567,
+     "path": "Content/Qixue/Look/MI_QX_LinenPearlRim.uasset",
+     "sha256": "ea6f9b800d4df044cbb62f7294bacefdb382a4df4f369da5ecc14d9f6bc7d692"
+    },
+    {
+     "bytes": 7870,
+     "path": "Content/Qixue/Look/MI_QX_Occlusion.uasset",
+     "sha256": "97cef158bcae60e7ee0c940ceebebf2c7f3966ebb398d586495ca73f59e9eaa2"
+    },
+    {
+     "bytes": 10056,
+     "path": "Content/Qixue/Look/MI_QX_PeachToes.uasset",
+     "sha256": "9322fc0090361da1c38c1c348c9c7ffaa60bab535f101e73fae4a8eedb421ee8"
+    },
+    {
+     "bytes": 6081,
+     "path": "Content/Qixue/Look/MI_QX_Tear.uasset",
+     "sha256": "cab58240de7a1b1c61c2a46257b90353a94607606253a1bdba282969cbc03431"
+    },
+    {
+     "bytes": 22403,
+     "path": "Content/Qixue/Look/M_QX_Sheer.uasset",
+     "sha256": "ac05eec3a1a93c037424c1dc820ea6ee4f1b7a176de3fbe6791f24d2f616c895"
+    },
+    {
+     "bytes": 759167,
+     "path": "Content/Qixue/Motion/AS_PoiseFringe.uasset",
+     "sha256": "87c3d6e48f76938a623f35807c1aeef79d40eb8d7bb39b8a7d83b442e29e15c3"
+    },
+    {
+     "bytes": 6523,
+     "path": "Content/Qixue/Motion/MI_LifeBrows.uasset",
+     "sha256": "55d1b1e415a24fea7515ef5476fadef55160052e109272bc6f9547e898b2db80"
+    },
+    {
+     "bytes": 6672,
+     "path": "Content/Qixue/Motion/MI_LifeLashes.uasset",
+     "sha256": "f4983f36d913d1c80a7a244eb70e0115229e933594c23f805382e3d14ccfc26e"
+    },
+    {
+     "bytes": 3355,
+     "path": "Content/Qixue/Motion/MI_QX_PetalDewBrows.uasset",
+     "sha256": "564e268e76d7828d0eff009efa8721fe66858f0f1f478bbaa33afb477a42607d"
+    },
+    {
+     "bytes": 3365,
+     "path": "Content/Qixue/Motion/MI_QX_PetalDewLashes.uasset",
+     "sha256": "c4000d5475f088026fb128739520594821b61f2d44f946bee820052bad377be5"
+    },
+    {
+     "bytes": 13520867,
+     "path": "Content/Qixue/Motion/SK_FringeLife.uasset",
+     "sha256": "afd2a7690fcda51f625ee7c91b5ac292174eeacf0ba29dbf6143bc402c2bca10"
+    },
+    {
+     "bytes": 8955,
+     "path": "Content/Qixue/Motion/SK_FringeLife_Skeleton.uasset",
+     "sha256": "575fb912b09b59219b2c77ef537d67030b093870a020784deac7a85f0033b65e"
+    },
+    {
+     "bytes": 13871133,
+     "path": "Content/Qixue/Motion/SK_QX_PetalDew.uasset",
+     "sha256": "54a95008ab4b4b9e3f07145fa439b857f12ab0440be963f93a9d56698fe1ef24"
+    },
+    {
+     "bytes": 11403012,
+     "path": "Content/Qixue/Motion/SK_QixueBodyGrace.uasset",
+     "sha256": "410e315c9028eae8d49b350957757da65c74d15d3056b4400826580ab5d3afad"
+    },
+    {
+     "bytes": 18281643,
+     "path": "Content/Qixue/Motion/SK_QixueLilacClear.uasset",
+     "sha256": "d8bb6e1c6ef653bb41e43350b5377ad87d112dd4dde65c1912611640a6059d47"
+    },
+    {
+     "bytes": 3204178,
+     "path": "Content/Qixue/Wardrobe/SM_Anklet.uasset",
+     "sha256": "ecc46338ff173a3d0a8c6b778d830075d63919c28a38ff62213b51f71926c700"
+    },
+    {
+     "bytes": 3666056,
+     "path": "Content/Qixue/Wardrobe/SM_Bracelet.uasset",
+     "sha256": "9c48b45fe190900103d5b63d4cc5f6cf1c57da0cd40ac2a346e2cdb8228dbdc2"
+    },
+    {
+     "bytes": 3696125,
+     "path": "Content/Qixue/Wardrobe/SM_Frames.uasset",
+     "sha256": "41ee2903479f7f1e38419a4acb1b8ce3476a56097e58b709ebef214bc41af98f"
+    },
+    {
+     "bytes": 3361881,
+     "path": "Content/Qixue/Wardrobe/SM_Necklace.uasset",
+     "sha256": "a4d76d14b61d6039a9ec20ab086ad00609ba4f35dc4b856878ec5b2ca42be665"
+    },
+    {
+     "bytes": 37901,
+     "path": "ThirdParty/qixue-r23/ASSETS.json",
+     "sha256": "5c83eba1b2a7b5bc3100dea479324792a08285183cbf15f5903a124db2d8caba"
+    },
+    {
+     "bytes": 23978,
+     "path": "ThirdParty/qixue-r23/CAST.json",
+     "sha256": "3dc3b987088ed21d3bb3b3ddec40667278f2645ed54add9df678427b408e9193"
+    },
+    {
+     "bytes": 1120,
+     "path": "ThirdParty/qixue-r23/Humanoit.txt",
+     "sha256": "4f3322589f1c569b12d71d5b611f69aec997c3d72b7bb09f3b1f80133f41a0a4"
+    },
+    {
+     "bytes": 1985,
+     "path": "ThirdParty/qixue-r23/MOTION.md",
+     "sha256": "02e658fed9f1d338fe57fd17078706e806f8900635dd799abb6990f0e33fadff"
+    },
+    {
+     "bytes": 2326,
+     "path": "ThirdParty/qixue-r23/NOTICE.md",
+     "sha256": "2b95553332562552cc5e27b81bbf91a772d322cfda6d8c9aa1855e71141bafd7"
+    }
+   ],
+   "id": "qixue-r23",
+   "path": "unreal/v0.2.1/qixue-r23.zip",
+   "sha256": "7bfb5c1b3457239ea4571794d84c2a34fc12ce6b68594a1b5c39564e04cacbdc"
   }
  ]
 }

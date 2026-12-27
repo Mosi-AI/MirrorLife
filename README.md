@@ -8,7 +8,7 @@
 <p align="center"><strong>和机器人住进同一个家</strong></p>
 
 <p align="center">
-  <a href="https://www.cvlab.site/mirrorlife/"><img width="78" height="32" src="docs/media/nav/home-visit-zh.svg?v=93c5692" alt="在线试玩"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/README.md" title="Windows 64 位 · 6.87 GB · 下载与操作说明"><img width="78" height="32" src="docs/media/nav/home-windows-zh.svg?v=93c5692" alt="下载游戏"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets"><img width="78" height="32" src="docs/media/nav/home-build-zh.svg?v=93c5692" alt="开发资产"></a>
+  <a href="https://www.cvlab.site/mirrorlife/"><img width="78" height="32" src="docs/media/nav/home-visit-zh.svg?v=93c5692" alt="在线试玩"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/playtest/MirrorLife-v0.2.1-Windows-x64.zip?download=true" title="Windows 64 位 · 8.05 GB · 下载 ZIP"><img width="78" height="32" src="docs/media/nav/home-windows-zh.svg?v=93c5692" alt="下载游戏"></a> <a href="https://huggingface.co/datasets/umiskky/MirrorLife-Assets"><img width="78" height="32" src="docs/media/nav/home-build-zh.svg?v=93c5692" alt="开发资产"></a>
 </p>
 
 [![栖雪、年糕和家里的机器人拍了一张全家福。点图观看中文正片《再挤一挤》。](docs/media/site/family.webp)](https://mosi-ai.github.io/MirrorLife/)
@@ -19,13 +19,28 @@ MirrorLife 是一座可以走进去的 3D 别墅。年糕跑来接你，阿木�
 
 ### 先去喝杯茶
 
-浏览器排队入场，每次可玩 10 分钟。想离线玩，下载 Windows 0.2.0 Beta（6.87 GB），请预留 16 GB。需要 64 位 Windows、DirectX 12 和 Shader Model 6。
+浏览器排队入场，每次可玩 10 分钟。想离线玩，可[下载 Windows 0.2.1 Beta](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/playtest/MirrorLife-v0.2.1-Windows-x64.zip?download=true)（8.05 GB）。请预留 20 GB。需要 64 位 Windows、DirectX 12 和 Shader Model 6。
 
-把 ZIP 完整解压到新文件夹，双击 `MirrorLife.exe`，选择「自由探索」并按 `Enter`。`Shift + 3` 直达厨房，留在原位，看到「茶泡好了」后按 `N` 喝一口。按住 `]` 把时间调到傍晚，按 `L` 恢复昼夜变化。游戏里栖雪的造型与影片不同。
+把 ZIP 完整解压到新文件夹，双击 `MirrorLife.exe`，选择「自由探索」并按 `Enter`。`Shift + 3` 直达厨房，留在原位，看到「茶泡好了」后按 `N` 喝一口。按住 `]` 把时间调到傍晚，按 `L` 恢复昼夜变化。
+
+按 `Shift + 2` 去琴房找栖雪。她的面容、三层长发、黑框眼镜和衣着都来自《再挤一挤》R23 的钢琴镜头。按 `Enter` 接手钢琴，再按一次让她接着弹。
+
+[操作说明](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/README.md) · [实机截图](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/tree/main/playtest/v0.2.1) · [试玩条款](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/v0.2.1/TERMS.txt) · [校验值](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/v0.2.1/SHA256SUMS)
+
+<details>
+<summary>核对 Windows 压缩包</summary>
+
+`MirrorLife-v0.2.1-Windows-x64.zip` · 8,046,425,656 字节
+
+SHA-256 `a644dd3246c80c84e4e8a74068a0a4da4b387067a5118b54ee0cc62771a2b42d`
+
+</details>
 
 ### 打开整座别墅
 
-[UE 5.9 工程](Unreal/README.md)包含住宅、机器人和交互系统的 C++ 源码。克隆仓库，运行 `python tools/unreal.py` 下载 6.26 GB 配套资产。编译 `QilanEditor`，打开 `Unreal/Qilan.uproject`。初始关卡 `Entry` 是空的，按 **Play** 后才会载入别墅。
+[UE 5.9 工程](Unreal/README.md)包含住宅、机器人和交互系统的 C++ 源码。克隆仓库，运行 `python tools/unreal.py` 下载六个配套资产包，共 7.03 GB。编译 `QilanEditor`，打开 `Unreal/Qilan.uproject`。初始关卡 `Entry` 是空的，按 **Play** 后才会载入别墅。
+
+只想研究栖雪的演奏，可以单独[下载 UE 5.9 人物包](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/unreal/v0.2.1/qixue-r23.zip?download=true)。[角色说明](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/characters/Qixue.md)介绍了 26 个部件、演奏动作和各项素材的使用条款。
 
 第一次改场景，可以试试把天台餐叉挪动一厘米，看看碰撞有没有跟着走。[工程地图](docs/engine-map.md)里有可以直接交给 AI 助手的任务。
 

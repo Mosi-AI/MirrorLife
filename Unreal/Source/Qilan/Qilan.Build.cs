@@ -6,6 +6,6 @@ public class Qilan : ModuleRules
     {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
         PublicDependencyModuleNames.AddRange(new [] { "Core", "CoreUObject", "Engine", "Json" });
-        PrivateDependencyModuleNames.AddRange(new [] { "InputCore", "ImageWrapper", "PhysicsCore", "Chaos", "RHI", "RenderCore", "ProceduralMeshComponent", "Slate", "SlateCore" });
+        PrivateDependencyModuleNames.AddRange(new [] { "InputCore", "ImageWrapper", "PhysicsCore", "Chaos", "RHI", "RenderCore", "HairStrandsCore", "ProceduralMeshComponent", "Slate", "SlateCore" });
     }
 }

@@ -7,8 +7,17 @@
 从仓库根目录运行下列命令，定位角色加载入口和资产清单。仅此步骤无需下载大文件。
 
 ```sh
-git grep -n QixuePianist -- Unreal/Source/Qilan/QilanPianist.cpp tools/unreal-assets.json
+git grep -n -e QixueR23.bin -e qixue-r23.zip -- Unreal/Source/Qilan/QilanR23.cpp tools/unreal-assets.json
 ```
+
+R23 的[人物包](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/unreal/v0.2.1/qixue-r23.zip?download=true)可独立安装和核验。
+
+```sh
+python tools/unreal.py --pack qixue-r23
+python tools/unreal.py --pack qixue-r23 --verify
+```
+
+安装后从 `Unreal/ThirdParty/qixue-r23/` 下的 `CAST.json` 核对 26 个部件、材质和发丝绑定。对照 `MOTION.md` 检查手腕、手指与琴键的坐标。[角色说明](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/characters/Qixue.md)和 `NOTICE.md` 列出各项来源及适用条款。轻量数据 v0.1.1 的 `residents` 示例仅提供琴房视角与站位。
 
 完整项目按 [UE 工程说明](../../../../Unreal/README.md)获取和验证。与运行数据一起保留相应的许可文件。下面的检查工具面向外部制作素材，不解包游戏。
 

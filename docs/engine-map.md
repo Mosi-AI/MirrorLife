@@ -1,6 +1,6 @@
 # MirrorLife 工程地图
 
-使用 v0.2.0 源码和同版资产。首次运行从[编译与启动](../Unreal/README.md)开始。命令均从仓库根目录执行。
+使用 v0.2.1 源码和同版资产。首次运行从[编译与启动](../Unreal/README.md)开始。命令均从仓库根目录执行。
 
 ## 从问题找到代码
 
@@ -12,9 +12,12 @@
 | 碰撞与抓取 | `QilanDrops.cpp` 的 `ContactDirectory`，`QilanContact.cpp` 的 `LoadContacts`，`QilanHandling.cpp` 的 `Grab` 和 `Release` | 核对 `rigid.bin`，观察物体放下后能否稳定接触 |
 | 阳光、灯具与天气 | `QilanLight.cpp` 的 `Clock`、`UpdateFixtures`、`UpdateExposure`，`QilanSquall.cpp` 的降雨 | 固定 `-QView=G1Kettle -QSeason=1 -QHour=11.5`，只改变一项条件 |
 | 居民与设备 | `QilanPawn.cpp` 的 `VisitResident`，`RobotLifeRig.cpp`、`QilanSystems.cpp`、`QilanRally.cpp` | 试进出互动、再次接管，再检查能否恢复自主行动 |
+| 琴房与栖雪 | `QilanScore.cpp` 的 `FQilanR23::TryLoad`、`QilanR23.cpp`、`QilanR23Cast.inl` 和 `QilanData/QixueR23.bin` | 按 `Shift + 2` 到琴房，检查演奏、按 `Enter` 接手和再次交还时的手腕、琴键与发丝 |
 | 菜单与键盘 | `MLFrontDoor.inl`、`QilanPawn.cpp` 的 `LocalInput`、[中英文菜单字图](../tools/menu/) | 分别检查独立游戏与编辑器 Play 的按键 |
 
-`tools/unreal-assets.json` 记录包名、文件路径、大小与 SHA-256。上述数据路径相对 `Unreal/Content/`。季节参数 `0–3` 对应春夏秋冬，`QHour` 用十进制小时。开发版栖雪由 `QilanPianist.cpp` 加载，造型与电影不同。
+`tools/unreal-assets.json` 记录包名、文件路径、大小与 SHA-256。上述数据路径相对 `Unreal/Content/`。季节参数 `0–3` 对应春夏秋冬，`QHour` 用十进制小时。
+
+栖雪沿用电影 R23 的[人物资产](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/characters/Qixue.md)。在开发版日志中查找 `QILAN_R23 ready parts=26 bones=342 frames=11430`。如未载入，先用 `python tools/unreal.py --pack qixue-r23 --verify` 离线检查，再核对 UE 插件内容。
 
 ## 在同一机位比较灯光
 

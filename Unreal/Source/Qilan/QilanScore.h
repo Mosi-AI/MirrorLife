@@ -12,7 +12,7 @@ class UStaticMeshComponent;
 class UPrimitiveComponent;
 class UQilanEnvelope;
 class UBoxComponent;
-class FQilanPianist;
+class FQilanR23;
 struct FQilanScoreSound;
 namespace QScore { struct FAcoustics; }
 
@@ -149,7 +149,7 @@ private:
 #endif
     bool CanonActive=false;
     FTransform PianoAnchor=FTransform::Identity;
-    TUniquePtr<FQilanPianist> Pianist;
+    TSharedPtr<FQilanR23> Pianist;
     bool AutoPiano=false,Accompanying=false;
     double ResumesAt=0.;
     bool StartPiece(bool PlayCanon=false,bool Automatic=false);

@@ -7,7 +7,7 @@
 | 读场景、调整动作或提交代码 | [$mirrorlife](.agents/skills/mirrorlife/SKILL.md) | [Python 和 C++ 示例](docs/development.md) |
 | 改别墅里的摆件、碰撞或玩法 | [$mirrorlife-unreal](.agents/skills/mirrorlife-unreal/SKILL.md) | [工程地图](docs/engine-map.md) |
 | 比较房间的日照、灯具和反射 | [$mirrorlife-lighting](.agents/skills/mirrorlife-lighting/SKILL.md) | [同机位对照](.agents/skills/mirrorlife-lighting/references/review.md) |
-| 检查开发版角色或自带的模型 | [$mirrorlife-character](.agents/skills/mirrorlife-character/SKILL.md) | [角色资产检查](.agents/skills/mirrorlife-character/references/assets.md) |
+| 检查影片原版栖雪或自带的模型 | [$mirrorlife-character](.agents/skills/mirrorlife-character/SKILL.md) | [角色资产检查](.agents/skills/mirrorlife-character/references/assets.md) |
 
 ## 第一次尝试
 

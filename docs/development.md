@@ -1,6 +1,6 @@
 # 从一个房间开始开发
 
-[返回 MirrorLife](../README.md)　[轻量资产索引](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/manifest.json)　[English](development.en.md)
+[返回 MirrorLife](../README.md)　[轻量资产索引](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/v0.1.1/manifest.json)　[English](development.en.md)
 
 用 Python 读场景、改动作，或用 C++ 复验回球，都能独立运行。要编辑 UE5 游戏，请先看下面的交付范围。
 
@@ -8,15 +8,22 @@
 
 | 内容 | 文件与用途 |
 | --- | --- |
-| [Windows 0.2.0 Beta](https://github.com/Mosi-AI/MirrorLife/releases/tag/v0.2.0) | 6.87 GB 的离线试玩包，含完整别墅、标准和兼容两种启动方式 |
+| [Windows 0.2.1 Beta](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/playtest/MirrorLife-v0.2.1-Windows-x64.zip?download=true) | 8.05 GB 的离线试玩包，含完整别墅、标准和兼容两种启动方式。[操作说明](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/README.md) · [校验值](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/v0.2.1/SHA256SUMS) |
 | [轻量 SDK](https://github.com/Mosi-AI/MirrorLife/releases/download/v0.1.0-beta.1/MirrorLife-v0.1.0-SDK.zip) | 148 KB，Python 和 C++ 示例，使用开发数据 v0.1.1。AI 协作请取整个 GitHub 仓库 |
-| [UE 5.9 工程和 C++](../Unreal/README.md) | v0.2.0 工程和 6.26 GB 配套资产，含室内外、材质、实机机器人、动作与开发版栖雪。光照、天气和物理交互可改源码 |
+| [UE 5.9 工程和 C++](../Unreal/README.md) | v0.2.1 的六个必装包共 7.03 GB，含室内外、材质、实机机器人、动作和原片栖雪。光照、天气和物理交互可改源码 |
+| [原片栖雪](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/unreal/v0.2.1/qixue-r23.zip?download=true) | 六个必装包已含 `qixue-r23.zip`。单独安装用 `python tools/unreal.py --pack qixue-r23`。[角色说明与使用条款](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/characters/Qixue.md) |
 | 原始几何 | 可选 1.11 GB，`python tools/unreal.py --authoring`。含 2,765 个网格及布局、材质与接触数据。可导出 OBJ 或单独导入 UE |
 | 室外与室内 | [建筑与庭院](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/v0.1.1/scenes/residence.glb?download=true) 321.1 MB，[厨房](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/v0.1.1/scenes/kitchen.glb?download=true) 71.5 MB，[琴房](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/v0.1.1/scenes/recital.glb?download=true) 38.5 MB，[球室](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/v0.1.1/scenes/table_tennis.glb?download=true) 20.7 MB。静态 GLB 之间有重叠，不能拼成完整室内 |
 | 物件、材质与 USD | 25 件独立物件和 88 组 PBR 材质。`--pack usd` 下载 29 个 OpenUSD 文件与 264 张贴图。保留 `materials/maps/` 的相对位置 |
-| 机器人与人的动作 | `--pack residents` 提供 5 套开发版机器人与 6 段 60 Hz 仿真动作。琴房提供位置和相机数据，影片中的人物原件未随包分发 |
+| 轻量住户示例 · v0.1.1 | `python tools/download_assets.py --pack residents` 提供 5 套开发版机器人与 6 段 60 Hz 仿真动作。此示例只提供栖雪的站位和机位 |
 | 光照、天气、物理交互 | 在游戏中运行。静态文件只保留场景信息和部分估计碰撞、质量数据。SDK 含球路计算与独立巡扫示例 |
 | 研究数据 | [6 次回球](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/trajectories/rally/README.md) 含 43 个仿真观测与 774 个重建帧，只有球的运动，独立于双机对打动画 |
+
+### 升级已有的 UE 工程
+
+仅适用于**完整安装且未修改的 v0.2.0 工程**。如果文件有缺失或改动，请保留原工程，另选目录克隆。
+
+关闭虚幻编辑器。将工作区源码更新到 v0.2.1 后，在仓库根目录运行 `python tools/upgrade_unreal.py --dry-run`，核对清单后再运行 `python tools/upgrade_unreal.py`。轻量数据 v0.1.1 的 GLB、住户锚点和独立 SDK 保持原样。
 
 ### 先验证一次下载
 
@@ -30,7 +37,7 @@ python examples/load_scene/load_scene.py assets/scenes/table_tennis.glb --node R
 
 第 35 号回球首个落台点的球心坐标为 `[23.7992, -6.25, 0.537]` 米。GLB 的世界坐标系为右手系，Y 轴向上。替换最后三个数，就能[检查另一个落点](../examples/load_scene/)。
 
-`python tools/download_assets.py --list` 列出轻量包的所有分组，UE 配套包用 `python tools/unreal.py --list` 查看。`--pack all` 下载 396 份开发文件，约 806.61 MiB，跳过游戏。只需独立铜壶就选 `--pack objects`，模型在 `assets/objects/kettle.glb`。更多格式和依赖见[场景工具](../tools/scene/)。
+`python tools/download_assets.py --list` 列出轻量包的所有分组，UE 配套包用 `python tools/unreal.py --list` 查看。`python tools/download_assets.py --pack all` 下载 396 份开发文件，约 806.61 MiB，跳过游戏。只需独立铜壶就选 `python tools/download_assets.py --pack objects`，模型在 `assets/objects/kettle.glb`。更多格式和依赖见[场景工具](../tools/scene/)。
 
 ### 改一帧动作
 
@@ -64,6 +71,6 @@ cd ..
 
 ### 许可
 
-工程内第三方文件和放映厅媒体的使用范围见 [Unreal 声明](../Unreal/NOTICE.md)。自研代码使用 [Apache-2.0](../LICENSE)，请保留适用声明和 [NOTICE](../NOTICE)。自研开发数据按 [CC BY 4.0](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/LICENSE.md) 授权，请署名 MirrorLife · Mosi-AI、链接许可并注明改动。第三方、品牌、展示媒体和 [Windows 程序](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/v0.2.0/TERMS.txt) 适用各自条款。
+工程内第三方文件和放映厅媒体的使用范围见 [Unreal 声明](../Unreal/NOTICE.md)。自研代码使用 [Apache-2.0](../LICENSE)，请保留适用声明和 [NOTICE](../NOTICE)。自研开发数据按 [CC BY 4.0](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/LICENSE.md) 授权，请署名 MirrorLife · Mosi-AI、链接许可并注明改动。第三方、品牌、展示媒体和 [Windows 程序](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/playtest/v0.2.1/TERMS.txt) 适用各自条款。
 
 了解[住宅里的实验与开发计划](inside.md)，或浏览[六个区域的 68 个视角](https://mosi-ai.github.io/MirrorLife/house/)。

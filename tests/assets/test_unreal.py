@@ -69,6 +69,19 @@ class TestUnrealAssets(unittest.TestCase):
         self.assertIn("Unknown pack", self.run_tool("--pack", "typo", expected=1))
         self.assertFalse(self.root.exists())
 
+    def test_character_install_refuses_a_mixed_release(self):
+        previous = self.root / "Content/QilanData/QixuePianist.bin"
+        previous.parent.mkdir(parents=True)
+        previous.write_bytes(b"user edits")
+        self.pack["id"] = "qixue-r23"
+        self.pack["files"] = [record("Content/QilanData/QixueR23.bin", b"test")]
+        self.pack["path"] = "unreal/v0.2.1/qixue-r23.zip"
+        for opts in (["--pack", "qixue-r23"], ["--verify"], ["--archives", self.base]):
+            self.assertIn("upgrade_unreal.py", self.run_tool(*opts, expected=1))
+        self.assertEqual(previous.read_bytes(), b"user edits")
+        self.assertFalse((self.root / ".mirrorlife").exists())
+        self.open.assert_not_called()
+
     def test_offline_install_repair_and_skip(self):
         self.run_tool("--archives", self.base, "--pack", "meshes")
         self.run_tool("--verify")

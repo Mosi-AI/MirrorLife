@@ -61,6 +61,6 @@ Linux / macOS · Make or Ninja
 
 ## 范围 · Scope
 
-公开机器人采用原创几何。60 Hz 的 RLC1 文件记录各刚体的世界位姿，位置单位为厘米，旋转顺序为 XYZW。[回放工具](replay.py) 转为 glTF 米制坐标。仅在单独查看机器人时使用 `--local`。回放不改变壶、水或灶台状态，也不下发硬件指令。栖雪仅提供音乐厅视角和站位。
+公开机器人采用原创几何。60 Hz 的 RLC1 文件记录各刚体的世界位姿，位置单位为厘米，旋转顺序为 XYZW。[回放工具](replay.py) 转为 glTF 米制坐标。仅在单独查看机器人时使用 `--local`。回放不改变壶、水或灶台状态，也不下发硬件指令。轻量示例 v0.1.1 只提供栖雪的琴房视角和站位。需要影片中的人物与动作，请看 [UE 5.9 工程](../../Unreal/README.md)和[栖雪人物包说明](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/characters/Qixue.md)。
 
-The public models use original geometry. RLC1 stores world poses at 60 Hz in centimetres with XYZW rotations. [replay.py](replay.py) converts them to glTF metres. Reserve `--local` for standalone previews. Playback leaves the kettle, water and stove unchanged and sends no hardware commands. Qixue’s entry supplies only room views and placement.
+The public models use original geometry. RLC1 stores world poses at 60 Hz in centimetres with XYZW rotations. [replay.py](replay.py) converts them to glTF metres. Reserve `--local` for standalone previews. Playback leaves the kettle, water and stove unchanged and sends no hardware commands. The lightweight v0.1.1 example provides only room views and placement for Qixue. See the [UE 5.9 project](../../Unreal/README.en.md) and [character guide](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/characters/Qixue.md) for her film assets and animation.

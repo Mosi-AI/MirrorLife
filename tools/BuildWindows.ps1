@@ -61,15 +61,18 @@ $photoLine=[regex]::Match((Read-ProjectText 'Source/Qilan/MLType.inl'),'(?s)\bst
 $photoKeys=@([regex]::Matches($photoLine,'TEXT\("([A-Za-z0-9_]+)"\)') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
 if ($photoKeys.Count -ne 26) { $issues.Add('Expected 26 unique directory photograph names.') }
 foreach ($key in $photoKeys) { [void]$ufs.Add("QilanData/FrontDoor/Photos/$key.png") }
-$actor = Read-ProjectText 'Source/Qilan/QilanPianist.cpp'
+$actor = Read-ProjectText 'Source/Qilan/QilanR23.cpp'
+$cast = Read-ProjectText 'Source/Qilan/QilanR23Cast.inl'
 foreach ($match in [regex]::Matches($actor, '"(QilanData/[A-Za-z0-9_./-]+\.bin)"')) {
     [void]$ufs.Add($match.Groups[1].Value)
 }
-if ($ufs.Contains('QilanData/QixuePianist.bin')) {
-    [void]$ufs.Add('QilanData/QixuePianist-LICENSE.txt')
+if (!$ufs.Contains('QilanData/QixueR23.bin') -or [regex]::Matches($cast, '(?m)^    \{[0-3], TEXT').Count -ne 26) {
+    $issues.Add('Expected the R23 animation track and all 26 parts of the original character.')
 }
-if ($actor.Contains('/Game/Qixue/') -and !$game.Contains('+DirectoriesToAlwaysCook=(Path="/Game/Qixue')) {
-    $issues.Add('A newer actor uses Qixue assets. Review and explicitly cook the approved character subdirectories.')
+foreach ($plugin in @('HairStrands','RigLogic','ACLPlugin','MetaHumanCharacter')) {
+    if (!($descriptor.Plugins | Where-Object { $_.Name -eq $plugin -and $_.Enabled })) {
+        $issues.Add("Missing character plugin $plugin")
+    }
 }
 foreach ($key in $ufs) { Confirm-ProjectFile "Content/$key" }
 foreach ($key in @('Source/Qilan.Target.cs','Source/QilanEditor.Target.cs','Source/Qilan/Qilan.Build.cs',
@@ -82,13 +85,27 @@ Write-Output ("Checked {0} UFS paths and the expected map and module settings." 
 # Only copy named notices. Do not ship a user's working tree or local changes by accident.
 $repo = Split-Path -Parent $PSScriptRoot
 $index = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'unreal-assets.json') -Encoding UTF8 -Raw | ConvertFrom-Json
-# UE includes every file under these four directories. Report any additions before a public build.
+# Keep the complete cast, including indirect texture and animation references.
+$character = @($index.packages | Where-Object { $_.id -ceq 'qixue-r23' })
+if ($character.Count -ne 1) { throw 'Expected a single R23 character archive.' }
+$assets = @($character[0].files | Where-Object { $_.path -match '^Content/(Qixue|Midnight)/.+\.uasset$' })
+if ($assets.Count -ne 142) { throw 'Incomplete original character manifest.' }
+$cookDirs = @([regex]::Matches($game, '\+DirectoriesToAlwaysCook=\(Path="/Game(/(?:Qixue|Midnight)/[^"]+)"\)') | ForEach-Object { $_.Groups[1].Value })
+foreach ($item in $assets) {
+    $directory = $item.path.Substring(7,$item.path.LastIndexOf('/')-7)
+    if (!($cookDirs | Where-Object { $directory -ceq $_ -or $directory.StartsWith($_ + '/', [StringComparison]::Ordinal) })) {
+        throw "Missing character cook directory $directory"
+    }
+    Confirm-ProjectFile $item.path
+}
+if ($issues.Count) { throw ($issues -join [Environment]::NewLine) }
+# UE cooks these character directories and stages the four runtime data directories.
 $known = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 foreach ($package in $index.packages) {
     foreach ($item in $package.files) { [void]$known.Add($item.path) }
 }
 $extras = @(
-    foreach ($folder in @('QilanData','RoomKit','RobotLife','Programs')) {
+    foreach ($folder in @('QilanData','RoomKit','RobotLife','Programs','Qixue','Midnight')) {
         $root = Join-Path $site "Content/$folder"
         foreach ($file in Get-ChildItem -LiteralPath $root -Recurse -File -Force) {
             $relative = $file.FullName.Substring($site.TrimEnd('\').Length + 1).Replace('\','/')

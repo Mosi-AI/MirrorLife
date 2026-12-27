@@ -275,6 +275,12 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         default_path = OUTPUT.parent / "source-assets" if args.authoring else OUTPUT
         root = (args.out or default_path).absolute()
+        if any(p["id"] == "qixue-r23" for p in packs):
+            previous = local_path(root, "Content/QilanData/QixuePianist.bin")
+            if previous.exists():
+                raise AssetError("Previous character found. Close Unreal Editor and run "
+                                 "python tools/upgrade_unreal.py --dry-run on the old project, "
+                                 "or install the new edition in a clean folder.")
         # Inspect every selected package for local edits ahead of any downloads.
         plan = [(p, missing(root, p)) for p in packs]
         for pack, needed in plan:

@@ -1,5 +1,5 @@
 #include "QilanScore.h"
-#include "QilanPianist.h"
+#include "QilanR23.h"
 #include "QilanScoreCrown.h"
 #include "QilanScoreTension.h"
 #include "QilanPawn.h"
@@ -414,20 +414,20 @@ bool FQilanScore::Setup()
     AutoPiano=!FParse::Param(Cmd,TEXT("QScoreProbe"))&&!FCString::Stristr(Cmd,TEXT("QCanonFilm="))&&!FParse::Param(Cmd,TEXT("QNoPianist"));
     if(AutoPiano)
     {
-        Pianist=MakeUnique<FQilanPianist>();
-        if(!Pianist->Load(Owner.Site.Get(),PianoAnchor,QProgramme::CanonEnd))
+        Pianist=FQilanR23::TryLoad(Owner.Site.Get(),PianoAnchor,QProgramme::CanonEnd);
+        if(!Pianist)
         {
-            UE_LOG(LogTemp,Display,TEXT("QILAN_QIXUE optional model unavailable, continuing with instrument"));
-            Pianist.Reset();
+            UE_LOG(LogTemp,Error,TEXT("QILAN_R23 required film cast unavailable"));
+            return false;
         }
         for(auto& Station:Owner.Stations)
         {
             // Recital is the resident bookmark. Play() still uses the original
             // seated desk view, calibrated to touchscreen and mouse targets.
             const bool Recital=Station.Name==TEXT("Recital");
-            if(!Recital&&(!Pianist||Station.Name!=Marks[QScore::Piano]))continue;
+            if(!Recital&&Station.Name!=Marks[QScore::Piano])continue;
             Station.Eye=PianoAnchor.TransformPosition(Recital?FVector(15.8,195.4,122.8):FVector(-67.,-98.,141.));
-            const FVector Toward=PianoAnchor.TransformPosition(Pianist?(Recital?FVector(-17.,1.2,96.1):FVector(-24.,0.,100.3)):FVector(5.,0.,80.))-Station.Eye;
+            const FVector Toward=PianoAnchor.TransformPosition(Recital?FVector(-17.,1.2,96.1):FVector(-24.,0.,100.3))-Station.Eye;
             Station.Aim=Toward.Rotation();
             Station.FocusCm=float(Toward.Size());
             Station.Fov=Recital?48.2f:66.f;
