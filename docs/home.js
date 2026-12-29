@@ -5,6 +5,18 @@ const closeFilm = document.querySelector('#close-film')
 const filmError = document.querySelector('#feature-error')
 const toc = document.querySelector('.toc')
 const nav = document.querySelector('#nav')
+
+const community = document.querySelector('#community')
+if (community) {
+  const expires = Date.parse(community.querySelector('time').dateTime)
+  function checkInvite () {
+    const remaining = expires - Date.now()
+    community.hidden = !(remaining > 0)
+    if (!community.hidden) setTimeout(checkInvite, Math.min(remaining, 2147483647))
+  }
+  checkInvite()
+}
+
 const setMenu = open => {
   toc.setAttribute('aria-expanded', String(open))
   toc.textContent = open ? '收起' : '目录'

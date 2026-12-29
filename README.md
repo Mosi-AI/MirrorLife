@@ -67,6 +67,12 @@ python examples/residents/stage.py --assets assets --role tea --output kitchen-t
 
 家里有人午睡，扫地机器人该先打扫哪里？欢迎在 [Issues](https://github.com/Mosi-AI/MirrorLife/issues) 留下一道生活题，或提交你的解法。
 
+<p align="center">
+  <a href="https://mosi-ai.github.io/MirrorLife/media/site/wechat-20270105.png"><img src="docs/media/site/wechat-20270105.png" width="196" height="196" alt="MirrorLife 社区共建微信群二维码，点击查看大图"></a><br>
+  <strong>MirrorLife 社区共建</strong><br>
+  微信扫码进群 · 2027 年 1 月 5 日前有效
+</p>
+
 自研代码和资产可商用，使用时请注明 **MirrorLife · Mosi-AI**。
 
 感谢每一位分享工具、模型和声音的作者。

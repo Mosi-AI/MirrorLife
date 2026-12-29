@@ -67,6 +67,12 @@ To edit a motion yourself, see the [standalone examples](docs/development.en.md)
 
 Someone is napping. Where should the cleaning robot start? Suggest a household task in [Issues](https://github.com/Mosi-AI/MirrorLife/issues) or contribute a solution with a way to test it.
 
+<p align="center">
+  <a href="https://mosi-ai.github.io/MirrorLife/media/site/wechat-20270105.png"><img src="docs/media/site/wechat-20270105.png" width="196" height="196" alt="MirrorLife WeChat group QR code. Click to enlarge."></a><br>
+  <strong>MirrorLife on WeChat</strong><br>
+  Scan to join before January 5, 2027
+</p>
+
 Our original code and assets are available for commercial use. Please credit **MirrorLife · Mosi-AI**.
 
 Thank you to everyone who shared tools, models and recordings.
