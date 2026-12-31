@@ -24,6 +24,8 @@ h1{font:bold clamp(26px,2.4vw,40px)/1.4 Georgia,"Microsoft YaHei",sans-serif;let
 p{margin:6px 0 0;color:#566763}
 .eyebrow,.floor small,.rooms span,.counter{font-size:14px;letter-spacing:.045em;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
 .floor small{white-space:nowrap;padding-bottom:5px}
+#picnic{display:inline-block;margin-top:8px;font-size:15px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:.25em}
+#picnic[hidden]{display:none}
 main{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(10px,1.45vw,28px)}
 .frame,.plan{aspect-ratio:16 / 9;overflow:hidden;position:relative;width:100%;padding:0;display:block;border-radius:10px}
 .frame{background:#152b26;color:white}
@@ -52,7 +54,7 @@ dialog button{color:white;background:#152b26}
 @media(max-width:730px){body{padding-top:10px}.brand{font-size:19px}header{padding-bottom:8px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}nav a{padding:5px 3px;text-align:center;font-size:14px}.floor{margin:17px 0 13px}p{font-size:14px}main{display:flex;flex-direction:column;gap:16px}.rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:16px 0}.rooms button{font-size:14px;gap:7px}.row strong{font-size:16px}.row{gap:6px;padding-top:8px}.foot{gap:10px}.counter{font-size:12px}.tools button{width:44px;height:44px}.expand{font-size:12px}}
 </style>
 <header><a class="brand" href="../index.html" aria-label="返回 MirrorLife 首页"><img src="../media/mirrorlife.svg" alt="MirrorLife"></a><nav aria-label="楼层"></nav></header>
-<section class="floor"><div><h1 id="title"></h1><p id="desc"></p></div><small id="info"></small></section>
+<section class="floor"><div><h1 id="title"></h1><p id="desc"></p><a hidden id="picnic" href="../picnic/index.html">草地野餐 · 互动漫游 ↗</a></div><small id="info"></small></section>
 <main>
 <div><button class="frame" id="photo" aria-label="放大当前实景"><img alt=""><span class="expand">放大 ↗</span></button>
 <div class="row"><strong aria-live="polite" id="current"></strong><div class="tools"><button data-move="-1" aria-label="上一个视角">←</button><span class="counter"></span><button data-move="1" aria-label="下一个视角">→</button></div></div></div>
@@ -77,6 +79,7 @@ function show(){
    level=f;
    $('#title').textContent=f.label+' · '+f.title;
    $('#desc').textContent=f.desc;
+   $('#picnic').hidden=f.key!=='garden';
    $('#info').textContent=f.rooms.length+' 个视角';
    $('#planLink').href=$('#planImg').src=f.key+'.svg';
    $('#planImg').alt=f.label+'平面图';

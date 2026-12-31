@@ -1,0 +1,2 @@
+# Five image data URLs let the WebGL demo run directly from disk.
+textures.js -diff linguist-generated=true
