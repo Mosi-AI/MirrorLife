@@ -31,6 +31,7 @@ Blender 和 Cycles 用于建模与预览。Poly Haven、ambientCG 的作者分�
 <summary>查看场景来源与署名</summary>
 
 - 材质　[Poly Haven](https://polyhaven.com/license)　[ambientCG](https://docs.ambientcg.com/license/)　[材质清单](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/blob/main/materials/manifest.json)
+- 《草地野餐》　篮筐纹理改编自 [MirrorLife · Mosi-AI](https://huggingface.co/datasets/umiskky/MirrorLife-Assets)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），亚麻布纹理来自 [Poly Haven · Rough Linen](https://polyhaven.com/a/rough_linen)。
 - 地形　Federal Office of Topography [swisstopo](https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices)，swissALTI3D 和 SWISSIMAGE
 - 车辆　[Abdul.Hannan](https://sketchfab.com/3d-models/bugatti-veyron-164-f5e9b76a11604276aacd468c8332f4ea)　[Panghu007](https://sketchfab.com/3d-models/bentley-continental-gt-hi-be0eef815fe5423f8b2ebd2906701e07)　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，由 Matt Deitke 等人通过 [Objaverse](https://huggingface.co/datasets/allenai/objaverse) 归档。
 

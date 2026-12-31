@@ -17,6 +17,18 @@
 
 MirrorLife is a 3D home you can explore. Niangao comes running across the lawn. Amu sets out an extra cup. Stay for tea, or bring the kitchen into your own project and change how the robot reaches for the kettle.
 
+### News
+
+**December 2026 · Recreating SeedWorld demos with code**
+
+We recreated the first four demos entirely in Blender. We scripted the scenes and animation, then rendered each frame without AI-generated images or video. In the fifth demo, Meadow Picnic, the camera moves past strawberry shortcake and lemonade toward a patch of daisies.
+
+We'll also publish the **skills** we used to recreate these scenes in this repository.
+
+![A ball bounces on a trampoline, a skier lands a jump, a robot arm fills a cup of coffee, a courier delivers a letter in the rain, and the camera pans across a picnic blanket.](docs/media/preview/seedworld-demos.webp)
+
+Full videos　[Courtyard trampoline](https://mosi-ai.github.io/MirrorLife/media/seedworld/trampoline.mp4) · [Powder snow](https://mosi-ai.github.io/MirrorLife/media/seedworld/powder-snow.mp4) · [Robot barista](https://mosi-ai.github.io/MirrorLife/media/seedworld/robot-coffee.mp4) · [Rainy delivery](https://mosi-ai.github.io/MirrorLife/media/seedworld/rainy-delivery.mp4) · [Meadow picnic](https://mosi-ai.github.io/MirrorLife/media/seedworld/meadow-picnic.mp4)
+
 ### Come in for tea
 
 Join the queue for a ten-minute visit in your browser. To play offline, [download Windows 0.2.1 Beta](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/playtest/MirrorLife-v0.2.1-Windows-x64.zip?download=true) (8.05 GB). Allow 20 GB of free space on a 64-bit Windows PC with DirectX 12 and Shader Model 6.

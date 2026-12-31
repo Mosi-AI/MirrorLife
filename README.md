@@ -17,6 +17,18 @@
 
 MirrorLife 是一座可以走进去的 3D 别墅。年糕跑来接你，阿木在厨房多放了一只杯子。你可以等它沏好茶，也可以把厨房搬进自己的项目，改一改它伸手的动作。
 
+### News
+
+**2026 年 12 月 · 用代码复现 SeedWorld 演示**
+
+从庭院蹦床到雨中送信，我们用 Blender 脚本搭建了前四段演示的场景、编排了动作，并在 Blender 里逐帧渲染，全程没有使用 AI 生成图像或视频。第五段《草地野餐》里，镜头掠过草莓甜点和柠檬水，转向草丛里的雏菊。
+
+我们也会把复现这些场景用到的 **Skill** 同步发布到本仓库。
+
+![从左到右，黄球在蹦床上弹跳，滑雪者腾空落地，机械臂接咖啡，小邮差冒雨送信，野餐布上摆着草莓甜点和柠檬水。](docs/media/preview/seedworld-demos.webp)
+
+完整视频　[庭院蹦床](https://mosi-ai.github.io/MirrorLife/media/seedworld/trampoline.mp4) · [粉雪腾空](https://mosi-ai.github.io/MirrorLife/media/seedworld/powder-snow.mp4) · [机械臂接咖啡](https://mosi-ai.github.io/MirrorLife/media/seedworld/robot-coffee.mp4) · [雨中送信](https://mosi-ai.github.io/MirrorLife/media/seedworld/rainy-delivery.mp4) · [草地野餐](https://mosi-ai.github.io/MirrorLife/media/seedworld/meadow-picnic.mp4)
+
 ### 先去喝杯茶
 
 浏览器排队入场，每次可玩 10 分钟。想离线玩，可[下载 Windows 0.2.1 Beta](https://huggingface.co/datasets/umiskky/MirrorLife-Assets/resolve/main/playtest/MirrorLife-v0.2.1-Windows-x64.zip?download=true)（8.05 GB）。请预留 20 GB。需要 64 位 Windows、DirectX 12 和 Shader Model 6。
